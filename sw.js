@@ -1,6 +1,6 @@
 // Офлайн-режим: все файлы приложения хранятся на устройстве.
-const V = "koshelek-v3";
-const FILES = ["./", "index.html", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
+const V = "koshelek-v4";
+const FILES = ["./", "index.html", "i18n.js", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "vendor/firebase-app-compat.js", "vendor/firebase-auth-compat.js", "vendor/firebase-firestore-compat.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -19,4 +19,10 @@ self.addEventListener("fetch", e => {
     if (r) { e.waitUntil(net.catch(() => {})); return r; }
     return net.catch(() => c.match("index.html"));
   })));
+});
+
+// Нажатие на уведомление открывает приложение
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then(cs => cs.length ? cs[0].focus() : self.clients.openWindow("./#reminders")));
 });
