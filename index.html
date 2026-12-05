@@ -123,6 +123,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .tk .ac{display:flex;justify-content:flex-end;gap:2px;margin-top:4px}
 .tk .ac button{background:none;border:0;color:var(--mute);width:36px;height:36px;border-radius:8px;font-size:17px;cursor:pointer}
 .tk .ac button:hover{background:var(--chip);color:var(--ink)}
+.chips button.add{background:none;border-style:dashed;color:var(--mute)}
+.chips.edit button[data-c]{border-color:var(--mag);color:var(--mag)}
+.catnew{display:flex;gap:6px;margin-top:8px;align-items:center}.catnew input{flex:1}
 .data{margin-top:20px}.data .btns{display:flex;gap:8px;flex-wrap:wrap}
 .data p{color:var(--mute);font-size:14px;margin:0 0 10px}
 @media(max-width:900px){.board{grid-template-columns:repeat(4,minmax(78%,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.col{scroll-snap-align:start}.tbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tbar>div:first-child{grid-column:1/-1}.tbar .go{grid-column:1/-1}.tflt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tflt>div:first-child{grid-column:1/-1}}
@@ -135,9 +138,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
     <div class="mon"><button id="pm" aria-label="Предыдущий месяц">‹</button><span id="ml"></span><button id="nm" aria-label="Следующий месяц">›</button></div>
   </div>
   <div class="sum">
-    <div><small id="sl">Остаток за месяц</small><div class="big" id="bal">0 ₽</div></div>
-    <div><small>Доходы</small><div class="mid inc" id="sin">0 ₽</div></div>
-    <div><small>Расходы</small><div class="mid exp" id="sout">0 ₽</div></div>
+    <div><small id="sl">Остаток за месяц</small><div class="big" id="bal">0</div></div>
+    <div><small>Доходы</small><div class="mid inc" id="sin">0</div></div>
+    <div><small>Расходы</small><div class="mid exp" id="sout">0</div></div>
   </div>
   <div class="meter" aria-hidden="true"><i id="mi" style="background:#6ff0bd;width:0"></i><i id="mo" style="background:#ff7aa8;width:0"></i></div>
   <div class="tabs" role="tablist">
@@ -163,7 +166,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
         <div><label for="ac" id="acl">Карта</label><select id="ac"></select></div>
         <div id="ac2w" hidden><label for="ac2">На карту</label><select id="ac2"></select></div>
       </div>
-      <div id="catw"><label>Статья</label><div class="chips" id="cats"></div></div>
+      <div id="catw"><label>Статья</label><div class="chips" id="cats"></div>
+        <div class="catnew" id="catnew" hidden><input id="cn" placeholder="Название статьи" maxlength="40" aria-label="Название статьи"><button type="button" class="ghost" id="cnb">Добавить</button><button type="button" class="x" id="cnx" aria-label="Отмена">×</button></div></div>
       <div class="row2">
         <div><label for="dt">Дата</label><input id="dt" type="date" required></div>
         <div><label for="nt">Комментарий</label><input id="nt" placeholder="необязательно" maxlength="120"></div>
@@ -200,7 +204,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
       <h2>Настройки</h2>
       <div class="row2">
         <div><label for="lng">Язык</label><select id="lng"><option value="ru">Русский</option><option value="uz">O‘zbekcha</option><option value="en">English</option></select></div>
-        <div><label for="cur">Валюта</label><select id="cur"><option value="₽">₽ рубль</option><option value="сум">сум</option><option value="$">$ доллар</option><option value="€">€ евро</option><option value="₸">₸ тенге</option></select></div>
+        <div><label for="cur">Валюта</label><select id="cur"><option value="сум">сум</option><option value="₽">₽ рубль</option><option value="$">$ доллар</option><option value="€">€ евро</option><option value="₸">₸ тенге</option></select></div>
       </div>
       <label for="snd">Звук напоминаний</label>
       <div class="row2"><select id="snd"><option value="1">Включён</option><option value="0">Выключен</option></select><button class="ghost" type="button" id="sndt">Проверить звук</button></div>
@@ -274,8 +278,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 <script src="vendor/firebase-firestore-compat.js"></script>
 <script>
 {
-const OUT=["Продукты","Кафе","Транспорт","Дом и ЖКХ","Связь","Здоровье","Одежда","Развлечения","Подарки","Другое"];
-const IN=["Зарплата","Подработка","Подарок","Возврат","Другое"];
 const MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
 const COLS=[["todo","Нужно сделать"],["doing","В процессе"],["done","Сделано"],["arch","Архив"]];
 const $=id=>document.getElementById(id);
@@ -295,7 +297,7 @@ const dShort=s=>parse(s).toLocaleDateString(LOC(),{day:"numeric",month:"short"})
 const pref=(k,d)=>{try{return localStorage.getItem("koshelek-"+k)||d}catch(e){return d}};
 const setPref=(k,v)=>{try{localStorage.setItem("koshelek-"+k,v)}catch(e){}};
 let LANG=pref("lang",(navigator.language||"ru").slice(0,2)==="uz"?"uz":(navigator.language||"ru").slice(0,2)==="en"?"en":"ru");
-let CUR=pref("cur","₽");
+let CUR=pref("cur","сум");
 const LOC=()=>({ru:"ru-RU",en:"en-GB",uz:"uz-Latn-UZ"})[LANG];
 const MNL={en:["January","February","March","April","May","June","July","August","September","October","November","December"],
  uz:["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"]};
@@ -311,7 +313,7 @@ function tr(root){if(!root)return;
 function applyLang(){document.documentElement.lang=LANG;tr(document.body);document.title=t_("Мой кошелёк");$("lng").value=LANG;$("cur").value=CUR}
 
 let items={},from="",to="";
-let kind="out",cat=OUT[0],ym=today().slice(0,7),hideDone=false,col=null,local=false,editTask=null;
+let catEdit=false,kind="out",cat="",ym=today().slice(0,7),hideDone=false,col=null,local=false,editTask=null;
 const all=k=>Object.entries(items).filter(([,v])=>v&&v.k===k).map(([id,v])=>({id,...v}));
 
 /* ---------- хранение ----------
@@ -408,12 +410,26 @@ function renderAcc(){
 }
 
 /* ---------- деньги ---------- */
-function chips(){const L=kind==="in"?IN:OUT;if(!L.includes(cat))cat=L[0];
-  $("cats").innerHTML=L.map(c=>`<button type="button" class="${c===cat?"on":""}" data-c="${esc(c)}">${esc(t_(c))}</button>`).join("")}
+/* статьи создаёт сам пользователь: отдельно для расходов и доходов */
+const catList=k=>all("cat").filter(c=>c.type===k).sort((a,b)=>a.ts-b.ts);
+function chips(){const C=catList(kind==="in"?"in":"out"),L=C.map(c=>c.name);if(!L.includes(cat))cat=L[0]||"";
+  if(!C.length)catEdit=false;$("cats").classList.toggle("edit",catEdit);
+  $("cats").innerHTML=C.map(c=>`<button type="button" class="${c.name===cat&&!catEdit?"on":""}" data-c="${esc(c.name)}" data-id="${esc(c.id)}">${esc(c.name)}${catEdit?" ×":""}</button>`).join("")+
+    (catEdit?"":`<button type="button" class="add" data-add="1">+ ${esc(t_(kind==="in"?"Статья дохода":"Статья расхода"))}</button>`)+
+    (C.length?`<button type="button" class="add" data-ed="1">${esc(t_(catEdit?"Готово":"Изменить"))}</button>`:"")}
 function setKind(k){kind=k;$("ko").classList.toggle("on",k==="out");$("ki").classList.toggle("on",k==="in");$("kt").classList.toggle("on",k==="tr");
   $("catw").hidden=k==="tr";$("ac2w").hidden=k!=="tr";$("acl").textContent=k==="tr"?t_("С карты"):t_("Карта");chips()}
 $("ko").onclick=()=>setKind("out");$("ki").onclick=()=>setKind("in");$("kt").onclick=()=>setKind("tr");
-$("cats").onclick=e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;chips()}};
+$("cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.add){$("catnew").hidden=false;$("cn").focus();return}
+  if(b.dataset.ed){catEdit=!catEdit;chips();return}
+  if(catEdit){const id=b.dataset.id,body=items[id];del(id);toast(t_("Статья удалена, записи сохранены"),()=>put(id,body));return}
+  cat=b.dataset.c;chips()};
+function addCat(){const n=$("cn").value.trim();if(!n)return;const k=kind==="in"?"in":"out";
+  if(!catList(k).some(c=>c.name.toLowerCase()===n.toLowerCase()))put(nid("c"),{k:"cat",type:k,name:n,ts:Date.now()});
+  cat=n;$("cn").value="";$("catnew").hidden=true;chips()}
+$("cnb").onclick=addCat;$("cnx").onclick=()=>{$("cn").value="";$("catnew").hidden=true};
+$("cn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addCat()}};
 $("dt").value=today();
 $("f").onsubmit=e=>{e.preventDefault();
   const a=num($("amt").value);if(!(a>0)){$("amt").focus();return}
@@ -440,7 +456,7 @@ function txs(){const y=$("fy").value,c=$("fc").value,a=$("fa").value;
   return all("tx").filter(v=>inPeriod(v.date)&&(!y||v.type===y)&&(!c||v.cat===c)&&(!a||(a==="-"?!v.acc:(v.acc===a||v.to===a))))}
 function catOpts(){const y=$("fy").value,cur=$("fc").value;
   const used=all("tx").filter(v=>v.type!=="tr"&&(!y||v.type===y)).map(v=>v.cat);
-  const L=[...new Set([...(y==="in"?IN:y==="out"?OUT:y==="tr"?[]:[...OUT,...IN]),...used])];
+  const L=[...new Set([...all("cat").filter(c=>!y||c.type===y).sort((a,b)=>a.ts-b.ts).map(c=>c.name),...used])].filter(Boolean);
   $("fc").innerHTML='<option value="">'+t_("Все статьи")+'</option>'+L.map(c=>`<option value="${esc(c)}" ${c===cur?"selected":""}>${esc(t_(c))}</option>`).join("")}
 $("ff").onchange=()=>{from=$("ff").value;render()};$("ft").onchange=()=>{to=$("ft").value;render()};
 $("fy").onchange=()=>{catOpts();render()};$("fc").onchange=render;$("fa").onchange=render;
@@ -464,7 +480,7 @@ function renderMoney(){
   const fl=ranged()||$("fy").value||$("fc").value||$("fa").value||$("q").value;$("fr").classList.toggle("on",!!fl);
   $("sl").textContent=ranged()?t_("Остаток за период"):t_("Остаток за месяц");
   const L=txs();let i=0,o=0;const by={};
-  L.forEach(t=>{const a=Number(t.amt)||0;if(t.type==="in")i+=a;else if(t.type==="out"){o+=a;by[t.cat]=(by[t.cat]||0)+a}});
+  L.forEach(t=>{const a=Number(t.amt)||0;if(t.type==="in")i+=a;else if(t.type==="out"){o+=a;const k=t.cat||t_("Без статьи");by[k]=(by[k]||0)+a}});
   $("bal").textContent=rub(i-o);$("sin").textContent=rub(i);$("sout").textContent=rub(o);
   const tot=i+o||1;$("mi").style.width=(i/tot*100)+"%";$("mo").style.width=(o/tot*100)+"%";
   const cs=Object.entries(by).sort((a,b)=>b[1]-a[1]),mx=cs[0]?.[1]||1;
@@ -480,8 +496,8 @@ function renderMoney(){
     return `<div class="day"><span>${d===today()?t_("Сегодня"):esc(dLong(d))}</span><span class="num">${rub(net)}</span></div>`+
     arr.map(t=>{const c=t.type==="in"?"var(--grn)":t.type==="tr"?"#3b6fe0":"var(--mag)";
       const sub=t.type==="tr"?accName(t.acc)+" → "+accName(t.to):(t.acc?accName(t.acc):"")+(t.acc&&t.note?" · ":"")+(t.note||"");
-      return `<div class="op"><div class="ic" style="color:${c}">${esc(t_(t.cat).slice(0,2))}</div>
-      <div><div class="t">${esc(t.cat)}</div><div class="n">${esc(sub||(t.type==="in"?t_("Доход"):t_("Расход")))}</div></div>
+      return `<div class="op"><div class="ic" style="color:${c}">${esc(String(t_(t.cat)||"·").slice(0,2))}</div>
+      <div><div class="t">${esc(t.cat||t_("Без статьи"))}</div><div class="n">${esc(sub||(t.type==="in"?t_("Доход"):t_("Расход")))}</div></div>
       <div class="num" style="font-weight:600;color:${t.type==="out"?"inherit":c}">${t.type==="in"?"+":t.type==="out"?"−":""}${rub(t.amt)}</div>
       <button class="x" data-del="${esc(t.id)}" aria-label="Удалить">×</button></div>`}).join("")}).join("");
 }
@@ -587,7 +603,7 @@ function tab(n){TABS.forEach(t=>{$("t-"+t).setAttribute("aria-selected",t===n);$
 TABS.forEach(t=>$("t-"+t).onclick=()=>tab(t));
 const h=TABS.find(t=>"#"+HASH[t]===location.hash);if(h)tab(h);
 
-function render(){accOpts();catOpts();renderMoney();renderAcc();renderTasks();renderRem();
+function render(){accOpts();catOpts();chips();renderMoney();renderAcc();renderTasks();renderRem();
   if(LANG!=="ru")["cats","cb","feed","al","board","rl","fc","fy"].forEach(id=>tr($(id)))}
 $("lng").onchange=()=>{LANG=$("lng").value;setPref("lang",LANG);location.reload()};
 $("cur").onchange=()=>{CUR=$("cur").value;setPref("cur",CUR);render()};

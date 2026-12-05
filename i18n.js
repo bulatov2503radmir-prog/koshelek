@@ -84,5 +84,8 @@ window.I18N = {
 "Поделиться приложением":["Share the app","Ilovani ulashish"],
 "Приложение для учёта денег, задач и напоминаний. Откройте ссылку и создайте свой аккаунт:":["An app for money, tasks and reminders. Open the link and create your own account:","Pul, vazifalar va eslatmalar uchun ilova. Havolani oching va o‘z hisobingizni yarating:"],
 "Ссылка скопирована, отправьте её в мессенджере.":["Link copied, send it in a messenger.","Havola nusxalandi, uni messenjerda yuboring."],
+"Статья расхода":["Expense category","Xarajat moddasi"],"Статья дохода":["Income category","Daromad moddasi"],
+"Название статьи":["Category name","Modda nomi"],"Отмена":["Cancel","Bekor qilish"],"Без статьи":["No category","Moddasiz"],
+"Статья удалена, записи сохранены":["Category deleted, entries kept","Modda o‘chirildi, yozuvlar saqlandi"],
 "Дата;Тип;Статья;Сумма;Карта;На карту;Комментарий":["Date;Type;Category;Amount;Card;To card;Comment","Sana;Turi;Modda;Summa;Karta;Kartaga;Izoh"]
 };
