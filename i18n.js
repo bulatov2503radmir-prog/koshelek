@@ -81,5 +81,8 @@ window.I18N = {
 "Не сохранилось, проверьте интернет":["Not saved, check your internet","Saqlanmadi, internetni tekshiring"],"Не удалилось, проверьте интернет":["Not deleted, check your internet","O‘chirilmadi, internetni tekshiring"],
 "Не удалось сохранить на устройстве":["Couldn’t save on the device","Qurilmada saqlab bo‘lmadi"],"Сервер отклонил запись":["The server rejected the change","Server yozuvni rad etdi"],
 "доход":["income","daromad"],"расход":["expense","xarajat"],"перевод":["transfer","o‘tkazma"],"на":["as of","sana:"],
+"Поделиться приложением":["Share the app","Ilovani ulashish"],
+"Приложение для учёта денег, задач и напоминаний. Откройте ссылку и создайте свой аккаунт:":["An app for money, tasks and reminders. Open the link and create your own account:","Pul, vazifalar va eslatmalar uchun ilova. Havolani oching va o‘z hisobingizni yarating:"],
+"Ссылка скопирована, отправьте её в мессенджере.":["Link copied, send it in a messenger.","Havola nusxalandi, uni messenjerda yuboring."],
 "Дата;Тип;Статья;Сумма;Карта;На карту;Комментарий":["Date;Type;Category;Amount;Card;To card;Comment","Sana;Turi;Modda;Summa;Karta;Kartaga;Izoh"]
 };

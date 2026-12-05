@@ -204,7 +204,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
       </div>
       <label for="snd">Звук напоминаний</label>
       <div class="row2"><select id="snd"><option value="1">Включён</option><option value="0">Выключен</option></select><button class="ghost" type="button" id="sndt">Проверить звук</button></div>
-      <div class="btns" style="margin-top:10px"><button class="ghost" type="button" id="ntf">Включить уведомления</button></div>
+      <div class="btns" style="margin-top:10px"><button class="ghost" type="button" id="ntf">Включить уведомления</button><button class="ghost" type="button" id="shr">Поделиться приложением</button></div>
       <p id="ntm" style="margin-top:8px"></p>
     </div>
     <div class="card data" id="syncc">
@@ -606,6 +606,10 @@ $("sndt").onclick=()=>{unlockAudio();setTimeout(beep,50)};
 function ntfState(){const m=$("ntm");if(!("Notification" in window)){m.textContent=t_("Этот браузер не поддерживает уведомления. На iPhone сначала добавьте приложение на экран «Домой».");$("ntf").hidden=true;return}
   if(Notification.permission==="granted"){m.textContent=t_("Уведомления включены.");$("ntf").hidden=true}
   else if(Notification.permission==="denied"){m.textContent=t_("Уведомления запрещены в настройках браузера или телефона.");$("ntf").hidden=true}}
+const APP_URL="https://bulatov2503radmir-prog.github.io/koshelek/";
+$("shr").onclick=async()=>{const text=t_("Приложение для учёта денег, задач и напоминаний. Откройте ссылку и создайте свой аккаунт:");
+  try{if(navigator.share){await navigator.share({title:t_("Мой кошелёк"),text,url:APP_URL});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(text+" "+APP_URL);$("ntm").textContent=t_("Ссылка скопирована, отправьте её в мессенджере.")}catch(e){$("ntm").textContent=APP_URL}};
 $("ntf").onclick=async()=>{try{await Notification.requestPermission()}catch(e){}ntfState()};
 async function notify(r){if(!("Notification" in window)||Notification.permission!=="granted")return;
   const title=t_("Напоминание"),opt={body:r.text,tag:"rm-"+r.id,renotify:true,requireInteraction:true,icon:"icon-192.png",vibrate:[300,150,300]};
