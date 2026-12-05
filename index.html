@@ -360,11 +360,13 @@ const all=k=>Object.entries(items).filter(([,v])=>v&&v.k===k).map(([id,v])=>({id
 let LS="koshelek-v1",fbCol=null,fbUnsub=null,fbUid=null,fbFs=null;
 const VAPID="BErKR2mzaWtWnyOxuiYcIlCnI23N-kk4j81rQwXMIeIvY9cS3RHiyIkN5t_-p3q2oFJ8ET-4oEd0FQWi5g4yoCw";
 /* расписание push-напоминаний для сервера: alarms/{uid}_{id} */
-function syncAlarm(id,r){if(!fbFs||!fbUid)return;const ref=fbFs.collection("alarms").doc(fbUid+"_"+id);
+// Push при закрытом приложении пока выключен (нужен тариф Blaze и развёрнутая функция). Включить: PUSH=true.
+const PUSH=false;
+function syncAlarm(id,r){if(!PUSH||!fbFs||!fbUid)return;const ref=fbFs.collection("alarms").doc(fbUid+"_"+id);
   if(!r||r.k!=="rm"||r.done){ref.delete().catch(()=>{});return}
   ref.set({uid:fbUid,rid:id,title:t_("Напоминание"),body:String(r.text||"").slice(0,250),due:dueAt(r).getTime()}).catch(()=>{})}
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
-async function registerPush(){if(!fbFs||!fbUid||!window.firebase?.messaging||!("Notification" in window)||Notification.permission!=="granted")return;
+async function registerPush(){if(!PUSH||!fbFs||!fbUid||!window.firebase?.messaging||!("Notification" in window)||Notification.permission!=="granted")return;
   try{const reg=await navigator.serviceWorker.ready;const token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
     if(token)await fbFs.collection("users").doc(fbUid).collection("devices").doc(hash(token)).set({token,ts:Date.now(),ua:navigator.userAgent.slice(0,120)});
     $("ntm").textContent=t_("Уведомления включены. Они придут, даже если приложение закрыто.")}
