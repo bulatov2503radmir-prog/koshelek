@@ -1,5 +1,5 @@
 // Офлайн-режим: все файлы приложения хранятся на устройстве.
-const V = "koshelek-v6";
+const V = "koshelek-v7";
 const FILES = ["./", "index.html", "i18n.js", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "vendor/firebase-app-compat.js", "vendor/firebase-auth-compat.js", "vendor/firebase-firestore-compat.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

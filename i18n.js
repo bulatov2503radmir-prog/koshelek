@@ -87,5 +87,9 @@ window.I18N = {
 "Статья расхода":["Expense category","Xarajat moddasi"],"Статья дохода":["Income category","Daromad moddasi"],
 "Название статьи":["Category name","Modda nomi"],"Отмена":["Cancel","Bekor qilish"],"Без статьи":["No category","Moddasiz"],
 "Статья удалена, записи сохранены":["Category deleted, entries kept","Modda o‘chirildi, yozuvlar saqlandi"],
+"Оформление":["Appearance","Ko‘rinish"],"Тема":["Theme","Mavzu"],"Как в системе":["System","Tizimdagidek"],"Светлая":["Light","Yorug‘"],"Тёмная":["Dark","Qorong‘i"],
+"Свой цвет акцента":["Custom accent colour","O‘z urg‘u rangingiz"],"Фото в шапке":["Header photo","Sarlavhadagi rasm"],"Выбрать фото":["Choose photo","Rasm tanlash"],"Убрать фото":["Remove photo","Rasmni olib tashlash"],
+"Фото слишком большое для этого устройства":["The photo is too large for this device","Rasm bu qurilma uchun juda katta"],"Не удалось открыть фото":["Couldn’t open the photo","Rasmni ochib bo‘lmadi"],
+"Синий":["Blue","Ko‘k"],"Изумруд":["Emerald","Zumrad"],"Бордо":["Burgundy","To‘q qizil"],"Графит":["Graphite","Grafit"],"Океан":["Ocean","Okean"],"Терракота":["Terracotta","Terrakota"],"Хвоя":["Pine","Archa"],"Ночь":["Night","Tun"],
 "Дата;Тип;Статья;Сумма;Карта;На карту;Комментарий":["Date;Type;Category;Amount;Card;To card;Comment","Sana;Turi;Modda;Summa;Karta;Kartaga;Izoh"]
 };
