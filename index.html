@@ -30,6 +30,11 @@ h1,h2,.big{font-family:"Red Hat Display",system-ui,sans-serif}
 .wrap{max-width:1180px;margin:0 auto}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .top h1{font-size:22px;margin:0;flex:1}
+.me{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#fff;cursor:pointer;padding:4px;border-radius:14px;min-width:64px;max-width:120px}
+.me .av{width:48px;height:48px;border-radius:50%;background:#ffffff22;display:grid;place-items:center;font:700 20px "Red Hat Display",system-ui,sans-serif;border:2px solid #ffffff55}
+.me .ml{font-size:13px;color:#dfe5f5;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me[aria-selected=true] .av{border-color:var(--mag);background:var(--mag)}
+.me:hover .av{background:#ffffff33}
 .mon{display:flex;align-items:center;gap:4px}
 .mon button{background:#ffffff1a;color:#fff;border:0;border-radius:10px;width:40px;height:40px;font-size:20px;cursor:pointer}
 .mon span{min-width:130px;text-align:center;font-weight:600}
@@ -94,7 +99,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 @media(prefers-reduced-motion:no-preference){.ringbox{animation:shake .5s ease 2}@keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}}
 [hidden]{display:none!important}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.status{order:-1;width:100%;margin:0}.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sum>div:first-child{grid-column:1/-1}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}.flt .pre{padding-top:10px}}
+@media(max-width:600px){.status{order:-1;width:100%;margin:0}.mon{width:100%;justify-content:space-between}.top h1{font-size:20px}.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sum>div:first-child{grid-column:1/-1}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}.flt .pre{padding-top:10px}}
 @media(prefers-reduced-motion:no-preference){.meter i,.cats .bar i{transition:width .4s ease}}
 .seg.s3{grid-template-columns:1fr 1fr 1fr}.seg button.on.tr{color:#3b6fe0}
 .tabs button{max-width:170px;padding:12px 4px}
@@ -142,7 +147,7 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
 </head>
 <body>
 <div class="band"><div class="wrap">
-  <div class="top"><h1>Мой кошелёк</h1>
+  <div class="top"><button class="me" id="t-prof" type="button" aria-selected="false" aria-label="Аккаунт"><span class="av" id="av"></span><span class="ml" id="avl">Аккаунт</span></button><h1>Мой кошелёк</h1>
     <div class="mon"><button id="pm" aria-label="Предыдущий месяц">‹</button><span id="ml"></span><button id="nm" aria-label="Следующий месяц">›</button></div>
   </div>
   <div class="sum">
@@ -199,16 +204,32 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
   </div>
 </section>
 
-<section id="v-acc" class="grid" hidden>
+<section id="v-acc" hidden>
+  <div class="card"><div class="feedhead"><h2>Остатки по картам</h2><button class="ghost" type="button" id="goadd">+ Добавить карту</button></div><div id="al"></div></div>
+</section>
+
+<section id="v-prof" class="grid" hidden>
   <div>
-    <form class="card" id="af">
+    <div class="card" id="syncc">
+      <h2 id="pnm">Аккаунт</h2>
+      <p id="sym">Синхронизация не настроена: данные хранятся только на этом устройстве.</p>
+      <form id="lf" hidden>
+        <label for="le">Почта</label><input id="le" type="email" autocomplete="username" required>
+        <label for="lp">Пароль (не короче 6 символов)</label><input id="lp" type="password" autocomplete="current-password" minlength="6" required>
+        <div class="row2" style="margin-top:12px"><button class="go" style="margin:0" id="li">Войти</button><button class="ghost" type="button" id="lr">Создать аккаунт</button></div>
+      </form>
+      <div class="btns" id="lo" hidden><button class="ghost" type="button" id="lout">Выйти</button></div>
+    </div>
+    <form class="card data" id="af">
       <h2>Новая карта или счёт</h2>
       <label for="an">Название</label><input id="an" placeholder="Например, Сбер дебетовая" required maxlength="60">
       <label for="as">Начальный остаток</label><input id="as" inputmode="decimal" placeholder="0" autocomplete="off">
       <label for="ad">На дату</label><input id="ad" type="date">
       <button class="go">Добавить карту</button>
     </form>
-    <div class="card data">
+  </div>
+  <div>
+    <div class="card">
       <h2>Настройки</h2>
       <div class="row2">
         <div><label for="lng">Язык</label><select id="lng"><option value="ru">Русский</option><option value="uz">O‘zbekcha</option><option value="en">English</option></select></div>
@@ -227,16 +248,6 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
       <div class="btns" style="margin-top:10px"><button class="ghost" type="button" id="ntf">Включить уведомления</button><button class="ghost" type="button" id="shr">Поделиться приложением</button></div>
       <p id="ntm" style="margin-top:8px"></p>
     </div>
-    <div class="card data" id="syncc">
-      <h2>Синхронизация</h2>
-      <p id="sym">Синхронизация не настроена: данные хранятся только на этом устройстве.</p>
-      <form id="lf" hidden>
-        <label for="le">Почта</label><input id="le" type="email" autocomplete="username" required>
-        <label for="lp">Пароль (не короче 6 символов)</label><input id="lp" type="password" autocomplete="current-password" minlength="6" required>
-        <div class="row2" style="margin-top:12px"><button class="go" style="margin:0" id="li">Войти</button><button class="ghost" type="button" id="lr">Создать аккаунт</button></div>
-      </form>
-      <div class="btns" id="lo" hidden><button class="ghost" type="button" id="lout">Выйти</button></div>
-    </div>
     <div class="card data">
       <h2>Резервная копия</h2>
       <p>Сохраните копию в файл на всякий случай или чтобы перенести данные вручную.</p>
@@ -244,7 +255,6 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
       <p id="dm" style="margin-top:10px"></p>
     </div>
   </div>
-  <div class="card"><h2>Остатки по картам</h2><div id="al"></div></div>
 </section>
 
 <section id="v-task" hidden>
@@ -382,6 +392,10 @@ async function del(id){const old=items[id];delete items[id];saveLocal();render()
   if(local)return;
   try{await col.doc(id).delete()}catch(e){status(t_("Не удалилось, проверьте интернет"))}}
 function status(t){$("st").textContent=t}
+const PERSON='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.9-4.4 4.3-7 8.5-7s7.6 2.6 8.5 7z" fill="currentColor"/></svg>';
+function setMe(email){const av=$("av"),l=$("avl");
+  if(email){av.textContent=email[0].toUpperCase();l.textContent=email.split("@")[0];$("pnm").textContent=email}
+  else{av.innerHTML=PERSON;l.textContent=t_("Аккаунт");$("pnm").textContent=t_("Аккаунт")}}
 function goLocal(){local=true;loadLocal();status(navigator.onLine===false?t_("Офлайн · всё сохранено на устройстве"):t_("Сохранено на этом устройстве"));render()}
 
 function initFirebase(){
@@ -394,6 +408,7 @@ function initFirebase(){
   $("lout").onclick=()=>auth.signOut();
   auth.onAuthStateChanged(u=>{
     if(fbUnsub){fbUnsub();fbUnsub=null}fbCol=null;fbUid=u?u.uid:null;
+    setMe(u?u.email:"");
     if(!u){LS="koshelek-v1";loadLocal();$("lf").hidden=false;$("lo").hidden=true;
       $("sym").textContent=t_("Войдите, чтобы данные появлялись на всех ваших устройствах. Без входа всё хранится только здесь.");
       status(t_("Сохранено на этом устройстве"));render();return}
@@ -669,10 +684,11 @@ $("im").onchange=async e=>{const f=e.target.files[0];if(!f)return;
   e.target.value=""};
 
 /* ---------- вкладки ---------- */
-const TABS=["money","acc","task","rem"],HASH={money:"money",acc:"cards",task:"tasks",rem:"reminders"};
+const TABS=["money","acc","task","rem","prof"],HASH={money:"money",acc:"cards",task:"tasks",rem:"reminders",prof:"account"};
 function tab(n){TABS.forEach(t=>{$("t-"+t).setAttribute("aria-selected",t===n);$("v-"+t).hidden=t!==n});
   try{history.replaceState(null,"","#"+HASH[n])}catch(e){}}
 TABS.forEach(t=>$("t-"+t).onclick=()=>tab(t));
+$("goadd").onclick=()=>{tab("prof");$("af").scrollIntoView({behavior:"smooth",block:"start"});$("an").focus()};
 const h=TABS.find(t=>"#"+HASH[t]===location.hash);if(h)tab(h);
 
 function render(){accOpts();catOpts();chips();renderMoney();renderAcc();renderTasks();renderRem();
@@ -716,7 +732,7 @@ $("rsnz").onclick=()=>{const r=items[ringing];$("ring").hidden=true;ringing=null
   if(r){const d=new Date(Date.now()+10*60000);put(r.id,{...r,date:fmtD(d),time:pad(d.getHours())+":"+pad(d.getMinutes())})}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAlarms()});
 
-applyLook();applyLang();setKind("out");render();init();ntfState();
+applyLook();applyLang();setMe("");setKind("out");render();init();ntfState();
 setInterval(()=>{renderRem();renderTasks()},60000);
 setInterval(checkAlarms,15000);setTimeout(checkAlarms,3000);
 addEventListener("online",()=>status(fbCol?t_("Синхронизация…"):t_("Сохранено на этом устройстве")));
