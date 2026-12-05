@@ -1,9 +1,17 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Каждый пользователь видит и меняет только свои данные
-    match /users/{uid}/items/{id} {
+    // Каждый пользователь видит и меняет только свои данные (записи и свои устройства для push)
+    match /users/{uid}/{document=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Расписание push-напоминаний: документ alarms/{uid}_{id}, только свой
+    match /alarms/{id} {
+      allow read, delete: if request.auth != null && id.matches(request.auth.uid + '_.*');
+      allow create, update: if request.auth != null && id.matches(request.auth.uid + '_.*')
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.due is number
+        && request.resource.data.body is string && request.resource.data.body.size() < 300;
     }
   }
 }

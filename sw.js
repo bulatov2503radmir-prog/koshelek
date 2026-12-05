@@ -1,7 +1,12 @@
 // Офлайн-режим: все файлы приложения хранятся на устройстве.
-const V = "koshelek-v8";
+// Push-напоминания: Firebase Cloud Messaging показывает уведомление, даже когда приложение закрыто.
+try {
+  importScripts("config.js", "vendor/firebase-app-compat.js", "vendor/firebase-messaging-compat.js");
+  if (self.FB_CONFIG) { firebase.initializeApp(self.FB_CONFIG); firebase.messaging(); }
+} catch (e) {}
+const V = "koshelek-v9";
 const FILES = ["./", "index.html", "i18n.js", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
-  "vendor/firebase-app-compat.js", "vendor/firebase-auth-compat.js", "vendor/firebase-firestore-compat.js"];
+  "vendor/firebase-app-compat.js", "vendor/firebase-auth-compat.js", "vendor/firebase-firestore-compat.js", "vendor/firebase-messaging-compat.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

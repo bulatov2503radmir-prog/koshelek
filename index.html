@@ -292,6 +292,7 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
+<script src="vendor/firebase-messaging-compat.js"></script>
 <script>
 {
 const MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
@@ -356,14 +357,25 @@ const all=k=>Object.entries(items).filter(([,v])=>v&&v.k===k).map(([id,v])=>({id
    Всегда: копия на устройстве (localStorage), приложение открывается и работает без сети.
    Если настроен Firebase и выполнен вход: Firestore с офлайн-кэшем, правки копятся без сети
    и уходят на сервер, как только появится интернет; изменения с других устройств приходят сами. */
-let LS="koshelek-v1",fbCol=null,fbUnsub=null;
+let LS="koshelek-v1",fbCol=null,fbUnsub=null,fbUid=null,fbFs=null;
+const VAPID="BErKR2mzaWtWnyOxuiYcIlCnI23N-kk4j81rQwXMIeIvY9cS3RHiyIkN5t_-p3q2oFJ8ET-4oEd0FQWi5g4yoCw";
+/* расписание push-напоминаний для сервера: alarms/{uid}_{id} */
+function syncAlarm(id,r){if(!fbFs||!fbUid)return;const ref=fbFs.collection("alarms").doc(fbUid+"_"+id);
+  if(!r||r.k!=="rm"||r.done){ref.delete().catch(()=>{});return}
+  ref.set({uid:fbUid,rid:id,title:t_("Напоминание"),body:String(r.text||"").slice(0,250),due:dueAt(r).getTime()}).catch(()=>{})}
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+async function registerPush(){if(!fbFs||!fbUid||!window.firebase?.messaging||!("Notification" in window)||Notification.permission!=="granted")return;
+  try{const reg=await navigator.serviceWorker.ready;const token=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});
+    if(token)await fbFs.collection("users").doc(fbUid).collection("devices").doc(hash(token)).set({token,ts:Date.now(),ua:navigator.userAgent.slice(0,120)});
+    $("ntm").textContent=t_("Уведомления включены. Они придут, даже если приложение закрыто.")}
+  catch(e){$("ntm").textContent=t_("Push на этом устройстве не подключился:")+" "+(e.code||e.message||e)}}
 function loadLocal(){try{items=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){items={}}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(items))}catch(e){status(t_("Не удалось сохранить на устройстве"))}}
-async function put(id,body){items[id]=body;saveLocal();render();
+async function put(id,body){items[id]=body;saveLocal();render();if(body&&body.k==="rm")syncAlarm(id,body);
   if(fbCol){fbCol.doc(id).set(body).catch(()=>status(t_("Сервер отклонил запись")));return}
   if(local)return;
   try{await col.doc(id).set(body)}catch(e){status(t_("Не сохранилось, проверьте интернет"))}}
-async function del(id){delete items[id];saveLocal();render();
+async function del(id){const old=items[id];delete items[id];saveLocal();render();if(old&&old.k==="rm")syncAlarm(id,null);
   if(fbCol){fbCol.doc(id).delete().catch(()=>{});return}
   if(local)return;
   try{await col.doc(id).delete()}catch(e){status(t_("Не удалилось, проверьте интернет"))}}
@@ -371,7 +383,7 @@ function status(t){$("st").textContent=t}
 function goLocal(){local=true;loadLocal();status(navigator.onLine===false?t_("Офлайн · всё сохранено на устройстве"):t_("Сохранено на этом устройстве"));render()}
 
 function initFirebase(){
-  const app=firebase.initializeApp(window.FB_CONFIG),fs=firebase.firestore(),auth=firebase.auth();
+  const app=firebase.initializeApp(window.FB_CONFIG),fs=firebase.firestore(),auth=firebase.auth();fbFs=fs;
   fs.enablePersistence({synchronizeTabs:true}).catch(()=>{});
   goLocal();$("lf").hidden=false;$("sym").textContent=t_("Войдите, чтобы данные появлялись на всех ваших устройствах. Без входа всё хранится только здесь.");
   const msg=e=>({"auth/invalid-credential":t_("Неверная почта или пароль"),"auth/wrong-password":t_("Неверная почта или пароль"),"auth/user-not-found":t_("Такого аккаунта нет, нажмите «Создать аккаунт»"),"auth/email-already-in-use":t_("Аккаунт уже есть, нажмите «Войти»"),"auth/weak-password":t_("Пароль слишком короткий"),"auth/network-request-failed":t_("Для первого входа нужен интернет"),"auth/invalid-email":t_("Проверьте почту")}[e.code]||t_("Не получилось: ")+e.code);
@@ -379,7 +391,7 @@ function initFirebase(){
   $("lr").onclick=()=>{if(!$("lf").reportValidity())return;auth.createUserWithEmailAndPassword($("le").value.trim(),$("lp").value).catch(er=>$("sym").textContent=msg(er))};
   $("lout").onclick=()=>auth.signOut();
   auth.onAuthStateChanged(u=>{
-    if(fbUnsub){fbUnsub();fbUnsub=null}fbCol=null;
+    if(fbUnsub){fbUnsub();fbUnsub=null}fbCol=null;fbUid=u?u.uid:null;
     if(!u){LS="koshelek-v1";loadLocal();$("lf").hidden=false;$("lo").hidden=true;
       $("sym").textContent=t_("Войдите, чтобы данные появлялись на всех ваших устройствах. Без входа всё хранится только здесь.");
       status(t_("Сохранено на этом устройстве"));render();return}
@@ -394,7 +406,10 @@ function initFirebase(){
         // данные, внесённые до входа, отправляем в аккаунт
         const up=Object.entries(guest).filter(([id])=>!o[id]);
         up.forEach(([id,v])=>{o[id]=v;fbCol.doc(id).set(v).catch(()=>{})});
-        if(up.length){try{localStorage.removeItem("koshelek-v1")}catch(e){}}}
+        if(up.length){try{localStorage.removeItem("koshelek-v1")}catch(e){}}
+        // будущие напоминания — в расписание сервера; push на это устройство
+        const now=Date.now();Object.entries(o).forEach(([id,v])=>{if(v&&v.k==="rm"&&!v.done&&dueAt(v).getTime()>now)syncAlarm(id,v)});
+        registerPush()}
       items=o;saveLocal();
       status(s.metadata.hasPendingWrites?(navigator.onLine?t_("Отправка…"):t_("Офлайн · изменения отправятся при связи")):s.metadata.fromCache?t_("Офлайн · всё сохранено на устройстве"):t_("Синхронизировано ✓"));
       render()},()=>status(t_("Синхронизация недоступна")));
@@ -681,7 +696,7 @@ const APP_URL="https://bulatov2503radmir-prog.github.io/koshelek/";
 $("shr").onclick=async()=>{const text=t_("Приложение для учёта денег, задач и напоминаний. Откройте ссылку и создайте свой аккаунт:");
   try{if(navigator.share){await navigator.share({title:t_("Мой кошелёк"),text,url:APP_URL});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(text+" "+APP_URL);$("ntm").textContent=t_("Ссылка скопирована, отправьте её в мессенджере.")}catch(e){$("ntm").textContent=APP_URL}};
-$("ntf").onclick=async()=>{try{await Notification.requestPermission()}catch(e){}ntfState()};
+$("ntf").onclick=async()=>{try{await Notification.requestPermission()}catch(e){}ntfState();registerPush()};
 async function notify(r){if(!("Notification" in window)||Notification.permission!=="granted")return;
   const title=t_("Напоминание"),opt={body:r.text,tag:"rm-"+r.id,renotify:true,requireInteraction:true,icon:"icon-192.png",vibrate:[300,150,300]};
   try{const reg=await navigator.serviceWorker?.getRegistration();if(reg){reg.showNotification(title,opt);return}}catch(e){}

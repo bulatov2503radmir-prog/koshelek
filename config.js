@@ -1,5 +1,5 @@
 // Настройки Firebase для синхронизации между устройствами (это публичные идентификаторы, не пароль).
-window.FB_CONFIG = {
+self.FB_CONFIG = {
   apiKey: "AIzaSyCq0SwZhPVpg_HcXDIWCz606ORXevsFzwQ",
   authDomain: "koshelek-1d6c7.firebaseapp.com",
   projectId: "koshelek-1d6c7",
