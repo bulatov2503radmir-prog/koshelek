@@ -73,13 +73,13 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .flt .wide{grid-column:span 2}.flt .pre{grid-column:span 2;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
 .flt.on{background:none}.ghost.on{background:var(--band);color:#fff;border-color:var(--band)}
 .day{font-size:14px;color:var(--mute);margin:16px 0 4px;display:flex;justify-content:space-between}
-.op{display:grid;grid-template-columns:40px minmax(0,1fr) auto 40px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.op{display:grid;grid-template-columns:40px minmax(0,1fr) auto 76px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 15px "Red Hat Display",system-ui,sans-serif;background:var(--chip)}
 .op .t{font-weight:600}.op .n{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .x{background:none;border:0;color:var(--mute);font-size:22px;width:40px;height:40px;border-radius:10px;cursor:pointer}
 .x:hover{background:var(--chip);color:var(--mag)}
 .empty{color:var(--mute);padding:24px 0;text-align:center}
-.rm{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rm{display:grid;grid-template-columns:44px minmax(0,1fr) 76px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--mute);background:none;cursor:pointer;margin:auto}
 .rm.done .ck{background:var(--grn);border-color:var(--grn)}
 .rm.done .t{text-decoration:line-through;color:var(--mute)}
@@ -131,6 +131,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .sw button.on{box-shadow:0 0 0 3px var(--ink)}.sw button i{display:block;height:100%}
 input[type=color]{padding:4px;height:44px;cursor:pointer}
 .band.photo{background:linear-gradient(180deg,#000a 0%,#0008 60%,#000c 100%),var(--photo) center/cover no-repeat,var(--band)}
+.acts{display:flex;justify-content:flex-end}.acts .x{width:36px;font-size:18px}
+.editing{outline:3px solid var(--mag);outline-offset:-3px}.cancel{width:100%;margin-top:8px;min-height:44px}
+.acc .nm{font-weight:600;border:0;background:none;padding:2px 0;min-height:32px;font-size:16px}.acc .nm:focus{background:var(--bg);padding:2px 6px}
 .data{margin-top:20px}.data .btns{display:flex;gap:8px;flex-wrap:wrap}
 .data p{color:var(--mute);font-size:14px;margin:0 0 10px}
 @media(max-width:900px){.board{grid-template-columns:repeat(4,minmax(78%,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.col{scroll-snap-align:start}.tbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tbar>div:first-child{grid-column:1/-1}.tbar .go{grid-column:1/-1}.tflt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tflt>div:first-child{grid-column:1/-1}}
@@ -163,7 +166,7 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
 <section id="v-money" class="grid">
   <div>
     <form class="card" id="f">
-      <h2>Новая запись</h2>
+      <h2 id="fhd">Новая запись</h2>
       <div class="seg s3"><button type="button" class="o on" id="ko">Расход</button><button type="button" class="i" id="ki">Доход</button><button type="button" class="tr" id="kt">Перевод</button></div>
       <label for="amt">Сумма</label>
       <input id="amt" class="amt" inputmode="decimal" placeholder="0" autocomplete="off" required>
@@ -177,7 +180,7 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
         <div><label for="dt">Дата</label><input id="dt" type="date" required></div>
         <div><label for="nt">Комментарий</label><input id="nt" placeholder="необязательно" maxlength="120"></div>
       </div>
-      <button class="go" id="sv">Добавить</button>
+      <button class="go" id="sv">Добавить</button><button class="ghost cancel" type="button" id="svx" hidden>Отменить изменение</button>
     </form>
     <div class="card cats" style="margin-top:20px"><h2>Куда ушли деньги</h2><div id="cb"></div></div>
   </div>
@@ -265,7 +268,7 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
 
 <section id="v-rem" class="grid" hidden>
   <form class="card" id="rf">
-    <h2>Новое напоминание</h2>
+    <h2 id="rhd">Новое напоминание</h2>
     <label for="rt">Что сделать</label><input id="rt" placeholder="Оплатить интернет" required maxlength="140">
     <div class="row2">
       <div><label for="rd">Дата</label><input id="rd" type="date" required></div>
@@ -273,7 +276,7 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
     </div>
     <label for="rp">Повтор</label>
     <select id="rp"><option value="">Не повторять</option><option value="d">Каждый день</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option></select>
-    <button class="go">Добавить</button>
+    <button class="go" id="rsv">Добавить</button><button class="ghost cancel" type="button" id="rsx" hidden>Отменить изменение</button>
   </form>
   <div class="card"><div class="feedhead"><h2>Список</h2><button class="ghost" id="hd" type="button">Скрыть выполненные</button></div><div id="rl"></div></div>
 </section>
@@ -428,7 +431,8 @@ $("ad").value=today();
 $("af").onsubmit=e=>{e.preventDefault();const n=$("an").value.trim();if(!n)return;
   put(nid("a"),{k:"acc",name:n,start:num($("as").value)||0,sdate:$("ad").value||today(),ts:Date.now()});
   $("an").value="";$("as").value=""};
-$("al").onchange=e=>{const i=e.target.closest("[data-start]");if(!i)return;const id=i.dataset.start;
+$("al").onchange=e=>{const nm=e.target.closest("[data-name]");if(nm){const v=nm.value.trim();if(v)put(nm.dataset.name,{...items[nm.dataset.name],name:v});else nm.value=items[nm.dataset.name].name;return}
+  const i=e.target.closest("[data-start]");if(!i)return;const id=i.dataset.start;
   const v=num(i.value);put(id,{...items[id],start:isNaN(v)?0:v})};
 $("al").onclick=e=>{const x=e.target.closest("[data-del]");if(!x)return;const id=x.dataset.del,b=items[id];del(id);toast(t_("Карта удалена, операции сохранены"),()=>put(id,b))};
 function renderAcc(){
@@ -437,7 +441,7 @@ function renderAcc(){
   let tot=0;
   $("al").innerHTML=A.map(a=>{const b=accBal(a);tot+=b;
     return `<div class="acc"><div class="ic">${esc(String(a.name).slice(0,2))}</div>
-    <div><div class="t" style="font-weight:600">${esc(a.name)}</div><div class="st">Начальный остаток <input data-start="${esc(a.id)}" inputmode="decimal" value="${esc(a.start)}" aria-label="Начальный остаток"> ${esc(CUR)}${a.sdate?t_(" на ")+esc(dShort(a.sdate)):""}</div></div>
+    <div><input class="nm" data-name="${esc(a.id)}" value="${esc(a.name)}" maxlength="60" aria-label="Название карты"><div class="st">Начальный остаток <input data-start="${esc(a.id)}" inputmode="decimal" value="${esc(a.start)}" aria-label="Начальный остаток"> ${esc(CUR)}${a.sdate?t_(" на ")+esc(dShort(a.sdate)):""}</div></div>
     <div class="bl num ${b<0?"neg":""}">${rub(b)}</div><button class="x" data-del="${esc(a.id)}" aria-label="Удалить карту">×</button></div>`}).join("")+
     `<div class="tot"><span>Всего на картах</span><span class="bl num ${tot<0?"neg":""}">${rub(tot)}</span></div>`;
 }
@@ -471,6 +475,7 @@ $("f").onsubmit=e=>{e.preventDefault();
   try{localStorage.setItem("koshelek-last-acc",acc)}catch(e){}
   const b={k:"tx",type:kind,amt:a,cat:kind==="tr"?"Перевод":cat,note:$("nt").value.trim(),date:$("dt").value||today(),acc,ts:Date.now()};
   if(kind==="tr")b.to=to2;
+  if(editTx&&items[editTx]){put(editTx,{...b,ts:items[editTx].ts||b.ts});endEditTx();return}
   put(nid("t"),b);
   if(!from&&!to)ym=b.date.slice(0,7);
   $("amt").value="";$("nt").value="";$("amt").focus()};
@@ -481,6 +486,15 @@ $("q").oninput=render;
 let undo=null,tt=0;
 function toast(msg,fn){$("tm").textContent=msg;$("toast").hidden=false;undo=fn;clearTimeout(tt);tt=setTimeout(()=>{$("toast").hidden=true;undo=null},6000)}
 $("tu").onclick=()=>{if(undo)undo();undo=null;$("toast").hidden=true};
+let editTx=null;
+function endEditTx(){editTx=null;$("f").classList.remove("editing");$("fhd").textContent=t_("Новая запись");$("sv").textContent=t_("Добавить");$("svx").hidden=true;
+  $("amt").value="";$("nt").value="";$("dt").value=today()}
+$("svx").onclick=endEditTx;
+$("feed").addEventListener("click",e=>{const b=e.target.closest("[data-ed]");if(!b)return;const t=items[b.dataset.ed];if(!t)return;
+  editTx=b.dataset.ed;setKind(t.type);$("amt").value=t.amt;$("ac").value=t.acc||"";if(t.type==="tr")$("ac2").value=t.to||"";
+  if(t.type!=="tr"){cat=t.cat||"";chips()}$("dt").value=t.date;$("nt").value=t.note||"";
+  $("f").classList.add("editing");$("fhd").textContent=t_("Изменить запись");$("sv").textContent=t_("Сохранить");$("svx").hidden=false;
+  $("f").scrollIntoView({behavior:"smooth",block:"start"});$("amt").focus()});
 $("feed").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del,body=items[id];del(id);toast(t_("Запись удалена"),()=>put(id,body))};
 
 const ranged=()=>!!(from||to);
@@ -532,7 +546,7 @@ function renderMoney(){
       return `<div class="op"><div class="ic" style="color:${c}">${esc(String(t_(t.cat)||"·").slice(0,2))}</div>
       <div><div class="t">${esc(t.cat||t_("Без статьи"))}</div><div class="n">${esc(sub||(t.type==="in"?t_("Доход"):t_("Расход")))}</div></div>
       <div class="num" style="font-weight:600;color:${t.type==="out"?"inherit":c}">${t.type==="in"?"+":t.type==="out"?"−":""}${rub(t.amt)}</div>
-      <button class="x" data-del="${esc(t.id)}" aria-label="Удалить">×</button></div>`}).join("")}).join("");
+      <div class="acts"><button class="x" data-ed="${esc(t.id)}" aria-label="Изменить" title="Изменить">✎</button><button class="x" data-del="${esc(t.id)}" aria-label="Удалить" title="Удалить">×</button></div></div>`}).join("")}).join("");
 }
 
 /* ---------- задачи ---------- */
@@ -588,14 +602,22 @@ function renderTasks(){
 
 /* ---------- напоминания ---------- */
 $("rd").value=today();
+let editRm=null;
+function endEditRm(){editRm=null;$("rf").classList.remove("editing");$("rhd").textContent=t_("Новое напоминание");$("rsv").textContent=t_("Добавить");$("rsx").hidden=true;
+  $("rt").value="";$("rh").value="";$("rp").value="";$("rd").value=today()}
+$("rsx").onclick=endEditRm;
 $("rf").onsubmit=e=>{e.preventDefault();const t=$("rt").value.trim();if(!t)return;
+  if(editRm&&items[editRm]){put(editRm,{...items[editRm],text:t,date:$("rd").value||today(),time:$("rh").value||"",rep:$("rp").value,done:false});endEditRm();return}
   put(nid("r"),{k:"rm",text:t,date:$("rd").value||today(),time:$("rh").value||"",rep:$("rp").value,done:false,ts:Date.now()});
   $("rt").value="";$("rh").value="";$("rp").value="";$("rt").focus()};
 $("hd").onclick=()=>{hideDone=!hideDone;$("hd").textContent=hideDone?t_("Показать выполненные"):t_("Скрыть выполненные");render()};
 function next(r){const d=parse(r.date);if(r.rep==="d")d.setDate(d.getDate()+1);if(r.rep==="w")d.setDate(d.getDate()+7);
   if(r.rep==="m"){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}return fmtD(d)}
 $("rl").onclick=e=>{
-  const c=e.target.closest("[data-ck]"),x=e.target.closest("[data-del]");
+  const c=e.target.closest("[data-ck]"),x=e.target.closest("[data-del]"),ed=e.target.closest("[data-ed]");
+  if(ed){const r=items[ed.dataset.ed];if(!r)return;editRm=ed.dataset.ed;$("rt").value=r.text;$("rd").value=r.date;$("rh").value=r.time||"";$("rp").value=r.rep||"";
+    $("rf").classList.add("editing");$("rhd").textContent=t_("Изменить напоминание");$("rsv").textContent=t_("Сохранить");$("rsx").hidden=false;
+    $("rf").scrollIntoView({behavior:"smooth",block:"start"});$("rt").focus();return}
   if(c){const id=c.dataset.ck,r=items[id],prev={...r};
     if(r.rep&&!r.done){put(id,{...r,date:next(r)});toast(t_("Перенесено на")+" "+dShort(next(r)),()=>put(id,prev))}
     else put(id,{...r,done:!r.done})}
@@ -611,7 +633,7 @@ function renderRem(){
   const RP={d:t_("каждый день"),w:t_("каждую неделю"),m:t_("каждый месяц")};
   $("rl").innerHTML=V.length?V.map(r=>`<div class="rm ${r.done?"done":""} ${isLate(r)?"late":""}"><button class="ck" data-ck="${esc(r.id)}" aria-label="Отметить выполненным"></button>
     <div><div class="t">${esc(r.text)}</div><div class="when">${r.date===t?t_("Сегодня"):esc(dLong(r.date))}${r.time?", "+esc(r.time):""}${r.rep?" · "+RP[r.rep]:""}${isLate(r)?t_(" · просрочено"):""}</div></div>
-    <button class="x" data-del="${esc(r.id)}" aria-label="Удалить">×</button></div>`).join("")
+    <div class="acts"><button class="x" data-ed="${esc(r.id)}" aria-label="Изменить" title="Изменить">✎</button><button class="x" data-del="${esc(r.id)}" aria-label="Удалить" title="Удалить">×</button></div></div>`).join("")
     :`<div class="empty">Напоминаний нет. Например: «Оплатить квартиру», 10-го числа, каждый месяц.</div>`;
 }
 

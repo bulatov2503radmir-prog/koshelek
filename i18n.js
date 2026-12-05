@@ -91,5 +91,6 @@ window.I18N = {
 "Свой цвет акцента":["Custom accent colour","O‘z urg‘u rangingiz"],"Фото в шапке":["Header photo","Sarlavhadagi rasm"],"Выбрать фото":["Choose photo","Rasm tanlash"],"Убрать фото":["Remove photo","Rasmni olib tashlash"],
 "Фото слишком большое для этого устройства":["The photo is too large for this device","Rasm bu qurilma uchun juda katta"],"Не удалось открыть фото":["Couldn’t open the photo","Rasmni ochib bo‘lmadi"],
 "Синий":["Blue","Ko‘k"],"Изумруд":["Emerald","Zumrad"],"Бордо":["Burgundy","To‘q qizil"],"Графит":["Graphite","Grafit"],"Океан":["Ocean","Okean"],"Терракота":["Terracotta","Terrakota"],"Хвоя":["Pine","Archa"],"Ночь":["Night","Tun"],
+"Изменить запись":["Edit entry","Yozuvni tahrirlash"],"Изменить напоминание":["Edit reminder","Eslatmani tahrirlash"],"Отменить изменение":["Cancel editing","Tahrirlashni bekor qilish"],"Название карты":["Card name","Karta nomi"],
 "Дата;Тип;Статья;Сумма;Карта;На карту;Комментарий":["Date;Type;Category;Amount;Card;To card;Comment","Sana;Turi;Modda;Summa;Karta;Kartaga;Izoh"]
 };
