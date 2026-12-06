@@ -78,7 +78,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .flt .wide{grid-column:span 2}.flt .pre{grid-column:span 2;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
 .flt.on{background:none}.ghost.on{background:var(--band);color:#fff;border-color:var(--band)}
 .day{font-size:14px;color:var(--mute);margin:16px 0 4px;display:flex;justify-content:space-between}
-.op{display:grid;grid-template-columns:40px minmax(0,1fr) auto 76px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.op{display:grid;grid-template-columns:40px minmax(0,1fr) auto 112px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 15px "Red Hat Display",system-ui,sans-serif;background:var(--chip)}
 .op .t{font-weight:600}.op .n{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .x{background:none;border:0;color:var(--mute);font-size:22px;width:40px;height:40px;border-radius:10px;cursor:pointer}
@@ -143,11 +143,27 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
 .data p{color:var(--mute);font-size:14px;margin:0 0 10px}
 @media(max-width:900px){.board{grid-template-columns:repeat(4,minmax(78%,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.col{scroll-snap-align:start}.tbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tbar>div:first-child{grid-column:1/-1}.tbar .go{grid-column:1/-1}.tflt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tflt>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.tabs button{font-size:14px;max-width:none}}
+/* удобства: лимиты, сравнение месяца, скрытие сумм, калькулятор */
+.cats .r[data-cf]{cursor:pointer;border-radius:8px}.cats .r[data-cf]:hover span:first-child{text-decoration:underline}
+.cats .r.sel span:first-child{font-weight:700;color:var(--mag)}
+.cats .bar i.over{background:repeating-linear-gradient(45deg,var(--mag) 0 6px,#ff4d6d 6px 12px)}
+.cats .bar i.lim{background:var(--grn)}.cats .bar i.warn{background:#d98a00}
+.cats .lt{grid-column:1/-1;font-size:13px;color:var(--mute)}.cats .lt.over{color:var(--mag);font-weight:600}
+.cats .le{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.cats .le input{min-height:38px;padding:6px 10px;text-align:right}
+.cats p{color:var(--mute);font-size:14px;margin:0 0 8px}
+.cmp{font-size:14px;color:#b9c4e4;margin:-8px 0 12px;min-height:21px}.cmp b{color:#fff;font-weight:600}
+.eye{background:#ffffff1a;color:#fff;border:0;border-radius:10px;width:40px;height:40px;cursor:pointer;display:grid;place-items:center}
+.eye[aria-pressed=true]{background:var(--mag)}
+body.hideamt :is(.big,.mid,.num,.bl,.cmp b,.acc .st input){filter:blur(9px);user-select:none}
+.amtv{float:right;color:var(--grn);font-weight:600}
+@media(max-width:600px){.op{grid-template-columns:40px minmax(0,1fr) auto 96px}.op .acts .x{width:32px}}
 </style>
 </head>
 <body>
 <div class="band"><div class="wrap">
   <div class="top"><button class="me" id="t-prof" type="button" aria-selected="false" aria-label="Аккаунт"><span class="av" id="av"></span><span class="ml" id="avl">Аккаунт</span></button><h1>Мой кошелёк</h1>
+    <button class="eye" id="eye" type="button" aria-pressed="false" aria-label="Скрыть суммы" title="Скрыть суммы"></button>
     <div class="mon"><button id="pm" aria-label="Предыдущий месяц">‹</button><span id="ml"></span><button id="nm" aria-label="Следующий месяц">›</button></div>
   </div>
   <div class="sum">
@@ -156,6 +172,7 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
     <div><small>Расходы</small><div class="mid exp" id="sout">0</div></div>
   </div>
   <div class="meter" aria-hidden="true"><i id="mi" style="background:#6ff0bd;width:0"></i><i id="mo" style="background:#ff7aa8;width:0"></i></div>
+  <div class="cmp" id="cmp" style="margin-top:8px"></div>
   <div class="tabs" role="tablist">
     <button role="tab" id="t-money" aria-selected="true">Деньги</button>
     <button role="tab" id="t-acc" aria-selected="false">Карты</button>
@@ -173,8 +190,8 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
     <form class="card" id="f">
       <h2 id="fhd">Новая запись</h2>
       <div class="seg s3"><button type="button" class="o on" id="ko">Расход</button><button type="button" class="i" id="ki">Доход</button><button type="button" class="tr" id="kt">Перевод</button></div>
-      <label for="amt">Сумма</label>
-      <input id="amt" class="amt" inputmode="decimal" placeholder="0" autocomplete="off" required>
+      <label for="amt">Сумма <span class="amtv" id="amtv"></span></label>
+      <input id="amt" class="amt" inputmode="decimal" placeholder="0" autocomplete="off" required title="Можно считать прямо здесь: 1200+350*2">
       <div class="row2">
         <div><label for="ac" id="acl">Карта</label><select id="ac"></select></div>
         <div id="ac2w" hidden><label for="ac2">На карту</label><select id="ac2"></select></div>
@@ -187,7 +204,7 @@ input[type=color]{padding:4px;height:44px;cursor:pointer}
       </div>
       <button class="go" id="sv">Добавить</button><button class="ghost cancel" type="button" id="svx" hidden>Отменить изменение</button>
     </form>
-    <div class="card cats" style="margin-top:20px"><h2>Куда ушли деньги</h2><div id="cb"></div></div>
+    <div class="card cats" style="margin-top:20px"><div class="feedhead"><h2>Куда ушли деньги</h2><button class="ghost" type="button" id="lim">Лимиты</button></div><div id="cb"></div></div>
   </div>
   <div class="card">
     <div class="feedhead"><h2 id="fh">Операции за месяц</h2><button class="ghost" id="cp" type="button">Копировать CSV</button></div>
@@ -316,6 +333,13 @@ const parse=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,
 const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return fmtD(d)};
 const rub=n=>(n<0?"−":"")+Math.abs(Math.round(n*100)/100).toLocaleString("ru-RU",{maximumFractionDigits:2}).replace(/\u00a0|\u202f/g," ")+" "+CUR;
 const num=v=>parseFloat(String(v||"").replace(/\s/g,"").replace(",","."));
+/* сумма может быть выражением: 1200+350*2, (5000-300)/2 */
+function calc(v){const s=String(v||"").replace(/\s/g,"").replace(/,/g,".").replace(/[×xX]/g,"*").replace(/[÷:]/g,"/").replace(/[−–]/g,"-");
+  if(!s)return NaN;if(!/^[\d.+\-*/()]+$/.test(s))return num(v);let i=0;
+  const P=()=>{let x=T();while(s[i]==="+"||s[i]==="-"){const o=s[i++],y=T();x=o==="+"?x+y:x-y}return x},
+    T=()=>{let x=F();while(s[i]==="*"||s[i]==="/"){const o=s[i++],y=F();x=o==="*"?x*y:x/y}return x},
+    F=()=>{if(s[i]==="-"){i++;return-F()}if(s[i]==="("){i++;const x=P();if(s[i]===")")i++;return x}const m=s.slice(i).match(/^\d*\.?\d+|^\d+\./);if(!m)return NaN;i+=m[0].length;return parseFloat(m[0])};
+  const r=P();return i===s.length&&isFinite(r)?Math.round(r*100)/100:NaN}
 const nid=p=>p+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const dLong=s=>parse(s).toLocaleDateString(LOC(),{weekday:"short",day:"numeric",month:"long"});
 const dShort=s=>parse(s).toLocaleDateString(LOC(),{day:"numeric",month:"short"});
@@ -501,7 +525,7 @@ $("cnb").onclick=addCat;$("cnx").onclick=()=>{$("cn").value="";$("catnew").hidde
 $("cn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addCat()}};
 $("dt").value=today();
 $("f").onsubmit=e=>{e.preventDefault();
-  const a=num($("amt").value);if(!(a>0)){$("amt").focus();return}
+  const a=calc($("amt").value);if(!(a>0)){$("amt").focus();return}
   const acc=$("ac").value,to2=$("ac2").value;
   if(kind==="tr"&&(!acc||!to2||acc===to2)){status(t_("Для перевода выберите две разные карты"));return}
   try{localStorage.setItem("koshelek-last-acc",acc)}catch(e){}
@@ -510,29 +534,55 @@ $("f").onsubmit=e=>{e.preventDefault();
   if(editTx&&items[editTx]){put(editTx,{...b,ts:items[editTx].ts||b.ts});endEditTx();return}
   put(nid("t"),b);
   if(!from&&!to)ym=b.date.slice(0,7);
-  $("amt").value="";$("nt").value="";$("amt").focus()};
+  $("amt").value="";$("nt").value="";$("amtv").textContent="";$("amt").focus();limWarn(b)};
+$("amt").addEventListener("input",()=>{const v=$("amt").value,r=calc(v);$("amtv").textContent=/[+\-*/×÷−()]/.test(v.replace(/^\s*-/,""))&&r>0?"= "+rub(r):""});
+$("amt").addEventListener("blur",()=>{const v=$("amt").value,r=calc(v);if(/[+\-*/×÷−()]/.test(v)&&r>0){$("amt").value=String(r).replace(".",",");$("amtv").textContent=""}});
+/* ---------- лимиты по статьям расходов (в месяц) ---------- */
+const limOf=name=>{const c=all("cat").find(c=>c.type==="out"&&c.name===name);return c&&Number(c.lim)>0?Number(c.lim):0};
+const spentIn=(m,name)=>all("tx").filter(t=>t.type==="out"&&t.cat===name&&String(t.date).startsWith(m)).reduce((s,t)=>s+(Number(t.amt)||0),0);
+function limWarn(b){if(b.type!=="out")return;const l=limOf(b.cat);if(!l)return;const sp=spentIn(b.date.slice(0,7),b.cat);
+  if(sp>l)toast(t_("Лимит по статье")+" «"+t_(b.cat)+"» "+t_("превышен на")+" "+rub(sp-l));
+  else if(sp>=l*.8)toast(t_("По статье")+" «"+t_(b.cat)+"» "+t_("осталось")+" "+rub(l-sp)+" "+t_("из лимита"))}
+let limEdit=false;
+$("lim").onclick=()=>{limEdit=!limEdit;$("lim").textContent=t_(limEdit?"Готово":"Лимиты");$("lim").classList.toggle("on",limEdit);render()};
+$("cb").addEventListener("change",e=>{const i=e.target.closest("[data-lim]");if(!i)return;const c=items[i.dataset.lim];if(!c)return;
+  const v=calc(i.value);put(i.dataset.lim,{...c,lim:v>0?v:0})});
+$("cb").addEventListener("click",e=>{const r=e.target.closest("[data-cf]");if(!r)return;const c=r.dataset.cf;
+  if($("fc").value===c){$("fc").value=""}else{$("fy").value="out";catOpts();$("fc").value=c}render();
+  if(innerWidth<900)$("feed").scrollIntoView({behavior:"smooth",block:"start"})});
+/* ---------- скрыть суммы (если рядом посторонние) ---------- */
+const EYE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.5 12c1.2 2.6 5 7 10.5 7s9.3-4.4 10.5-7C21.3 9.4 17.5 5 12 5zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z" fill="currentColor"/></svg>',
+  EYEX='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4.3 4.3 3 21 19.7 19.7 21l-3.2-3.2A11 11 0 0 1 12 19C6.5 19 2.7 14.6 1.5 12a13.7 13.7 0 0 1 4.3-5.1zM12 5c5.5 0 9.3 4.4 10.5 7a13.5 13.5 0 0 1-2.9 3.9l-3.2-3.2A4.5 4.5 0 0 0 11.3 7.6L8.9 5.4C9.9 5.1 10.9 5 12 5zm-4.4 5.3a4.5 4.5 0 0 0 6.1 6.1l-1.8-1.8a2.2 2.2 0 0 1-2.5-2.5z" fill="currentColor"/></svg>';
+function applyHide(){const h=pref("hide","")==="1";document.body.classList.toggle("hideamt",h);$("eye").innerHTML=h?EYEX:EYE;$("eye").setAttribute("aria-pressed",h);
+  const l=t_(h?"Показать суммы":"Скрыть суммы");$("eye").setAttribute("aria-label",l);$("eye").title=l}
+$("eye").onclick=()=>{setPref("hide",pref("hide","")==="1"?"":"1");applyHide()};applyHide();
 $("pm").onclick=()=>shift(-1);$("nm").onclick=()=>shift(1);
 function shift(n){from=to="";const[y,m]=ym.split("-").map(Number);const d=new Date(y,m-1+n,1);ym=d.getFullYear()+"-"+pad(d.getMonth()+1);render()}
 $("q").oninput=render;
 
 let undo=null,tt=0;
-function toast(msg,fn){$("tm").textContent=msg;$("toast").hidden=false;undo=fn;clearTimeout(tt);tt=setTimeout(()=>{$("toast").hidden=true;undo=null},6000)}
+function toast(msg,fn){$("tm").textContent=msg;$("tu").hidden=!fn;$("toast").hidden=false;undo=fn;clearTimeout(tt);tt=setTimeout(()=>{$("toast").hidden=true;undo=null},6000)}
 $("tu").onclick=()=>{if(undo)undo();undo=null;$("toast").hidden=true};
 let editTx=null;
 function endEditTx(){editTx=null;$("f").classList.remove("editing");$("fhd").textContent=t_("Новая запись");$("sv").textContent=t_("Добавить");$("svx").hidden=true;
-  $("amt").value="";$("nt").value="";$("dt").value=today()}
+  $("amt").value="";$("nt").value="";$("dt").value=today();$("amtv").textContent=""}
 $("svx").onclick=endEditTx;
 $("feed").addEventListener("click",e=>{const b=e.target.closest("[data-ed]");if(!b)return;const t=items[b.dataset.ed];if(!t)return;
   editTx=b.dataset.ed;setKind(t.type);$("amt").value=t.amt;$("ac").value=t.acc||"";if(t.type==="tr")$("ac2").value=t.to||"";
   if(t.type!=="tr"){cat=t.cat||"";chips()}$("dt").value=t.date;$("nt").value=t.note||"";
   $("f").classList.add("editing");$("fhd").textContent=t_("Изменить запись");$("sv").textContent=t_("Сохранить");$("svx").hidden=false;
   $("f").scrollIntoView({behavior:"smooth",block:"start"});$("amt").focus()});
+$("feed").addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(!b)return;const t=items[b.dataset.rp];if(!t)return;
+  if(editTx)endEditTx();setKind(t.type);$("amt").value=String(t.amt).replace(".",",");$("ac").value=t.acc||"";if(t.type==="tr")$("ac2").value=t.to||"";
+  if(t.type!=="tr"){cat=t.cat||"";chips()}$("dt").value=today();$("nt").value=t.note||"";
+  $("f").scrollIntoView({behavior:"smooth",block:"start"});$("amt").focus();$("amt").select();
+  toast(t_("Проверьте сумму и нажмите «Добавить»"))});
 $("feed").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del,body=items[id];del(id);toast(t_("Запись удалена"),()=>put(id,body))};
 
 const ranged=()=>!!(from||to);
 function inPeriod(d){d=String(d||"");return ranged()?(!from||d>=from)&&(!to||d<=to):d.startsWith(ym)}
-function txs(){const y=$("fy").value,c=$("fc").value,a=$("fa").value;
-  return all("tx").filter(v=>inPeriod(v.date)&&(!y||v.type===y)&&(!c||v.cat===c)&&(!a||(a==="-"?!v.acc:(v.acc===a||v.to===a))))}
+function txs(per=inPeriod){const y=$("fy").value,c=$("fc").value,a=$("fa").value;
+  return all("tx").filter(v=>per(v.date)&&(!y||v.type===y)&&(!c||v.cat===c)&&(!a||(a==="-"?!v.acc:(v.acc===a||v.to===a))))}
 function catOpts(){const y=$("fy").value,cur=$("fc").value;
   const used=all("tx").filter(v=>v.type!=="tr"&&(!y||v.type===y)).map(v=>v.cat);
   const L=[...new Set([...all("cat").filter(c=>!y||c.type===y).sort((a,b)=>a.ts-b.ts).map(c=>c.name),...used])].filter(Boolean);
@@ -562,9 +612,30 @@ function renderMoney(){
   L.forEach(t=>{const a=Number(t.amt)||0;if(t.type==="in")i+=a;else if(t.type==="out"){o+=a;const k=t.cat||t_("Без статьи");by[k]=(by[k]||0)+a}});
   $("bal").textContent=rub(i-o);$("sin").textContent=rub(i);$("sout").textContent=rub(o);
   const tot=i+o||1;$("mi").style.width=(i/tot*100)+"%";$("mo").style.width=(o/tot*100)+"%";
+  /* сравнение с прошлым месяцем и средний расход в день */
+  let cmp="";
+  if(!ranged()&&$("fy").value!=="in"){const pd=new Date(y,m-2,1),pm=pd.getFullYear()+"-"+pad(pd.getMonth()+1);
+    const po=txs(d=>String(d||"").startsWith(pm)).reduce((s,t)=>s+(t.type==="out"?Number(t.amt)||0:0),0);
+    const tdy=today(),days=ym===tdy.slice(0,7)?+tdy.slice(8):ym<tdy.slice(0,7)?new Date(y,m,0).getDate():0;
+    const parts=[];
+    if(po>0&&o>0){const p=Math.round((o-po)/po*100);parts.push(t_("Расходы")+" <b>"+(p>0?"+":p<0?"−":"")+Math.abs(p)+"%</b> "+esc(t_("к прошлому месяцу")))}
+    if(days&&o>0)parts.push(esc(t_("в среднем"))+" <b>"+rub(o/days)+"</b> "+esc(t_("в день")));
+    cmp=parts.join(" · ")}
+  $("cmp").innerHTML=cmp;
+  /* лимиты по статьям: только для календарного месяца и без фильтра по карте */
+  const useLim=!ranged()&&!$("fa").value&&$("fy").value!=="in",fc=$("fc").value;
+  if(limEdit){const C=catList("out");
+    $("cb").innerHTML=`<p>${esc(t_("Сколько вы готовы тратить в месяц по каждой статье. Пустое поле — без лимита."))}</p>`+
+      (C.length?C.map(c=>`<div class="le"><span>${esc(t_(c.name))}</span><input data-lim="${esc(c.id)}" inputmode="decimal" placeholder="${esc(t_("без лимита"))}" value="${Number(c.lim)>0?esc(c.lim):""}" aria-label="${esc(t_("Лимит на месяц"))}: ${esc(c.name)}"></div>`).join("")
+        :`<div class="empty">${esc(t_("Сначала добавьте статьи расходов в форме «Новая запись»."))}</div>`);return renderFeed(L,fl)}
+  if(useLim)catList("out").forEach(c=>{if(Number(c.lim)>0&&!(c.name in by)&&(!fc||fc===c.name))by[c.name]=0});
   const cs=Object.entries(by).sort((a,b)=>b[1]-a[1]),mx=cs[0]?.[1]||1;
-  $("cb").innerHTML=cs.length?cs.map(([c,a])=>`<div class="r"><span>${esc(c)}</span><span class="num">${rub(a)} · ${Math.round(a/o*100)}%</span><div class="bar"><i style="width:${a/mx*100}%"></i></div></div>`).join("")
+  $("cb").innerHTML=cs.length?cs.map(([c,a])=>{const l=useLim?limOf(c):0,ov=l&&a>l;
+    const w=l?Math.min(a/l,1)*100:a/mx*100,cls=l?(ov?"over":a>=l*.8?"warn":"lim"):"";
+    return `<div class="r${fc===c?" sel":""}" data-cf="${esc(c)}" title="${esc(t_("Показать операции"))}"><span>${esc(c)}</span><span class="num">${l?rub(a)+" "+esc(t_("из"))+" "+rub(l):rub(a)+" · "+Math.round(a/(o||1)*100)+"%"}</span><div class="bar"><i class="${cls}" style="width:${w}%"></i></div>${l?`<div class="lt${ov?" over":""}">${ov?esc(t_("Превышен на"))+" "+rub(a-l):esc(t_("Осталось"))+" "+rub(l-a)}</div>`:""}</div>`}).join("")
     :`<div class="empty">Расходов за выбранное время нет</div>`;
+  renderFeed(L,fl)}
+function renderFeed(L,fl){
   const q=$("q").value.trim().toLowerCase();
   const F=L.filter(t=>!q||(t.cat+" "+(t.note||"")+" "+t.amt).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
   if(!F.length){$("feed").innerHTML=`<div class="empty">${fl?t_("По этим фильтрам ничего не найдено"):t_("Пока нет записей. Добавьте первую трату или доход в форме «Новая запись».")}</div>`;return}
@@ -578,7 +649,7 @@ function renderMoney(){
       return `<div class="op"><div class="ic" style="color:${c}">${esc(String(t_(t.cat)||"·").slice(0,2))}</div>
       <div><div class="t">${esc(t.cat||t_("Без статьи"))}</div><div class="n">${esc(sub||(t.type==="in"?t_("Доход"):t_("Расход")))}</div></div>
       <div class="num" style="font-weight:600;color:${t.type==="out"?"inherit":c}">${t.type==="in"?"+":t.type==="out"?"−":""}${rub(t.amt)}</div>
-      <div class="acts"><button class="x" data-ed="${esc(t.id)}" aria-label="Изменить" title="Изменить">✎</button><button class="x" data-del="${esc(t.id)}" aria-label="Удалить" title="Удалить">×</button></div></div>`}).join("")}).join("");
+      <div class="acts"><button class="x" data-rp="${esc(t.id)}" aria-label="Повторить" title="Повторить">↻</button><button class="x" data-ed="${esc(t.id)}" aria-label="Изменить" title="Изменить">✎</button><button class="x" data-del="${esc(t.id)}" aria-label="Удалить" title="Удалить">×</button></div></div>`}).join("")}).join("");
 }
 
 /* ---------- задачи ---------- */
