@@ -26,7 +26,7 @@ window.I18N = {
 "Пока нет записей. Добавьте первую трату или доход в форме «Новая запись».":["No entries yet. Add your first expense or income in the “New entry” form.","Hozircha yozuvlar yo‘q. Birinchi xarajat yoki daromadni «Yangi yozuv» shaklida qo‘shing."],
 "Новая карта или счёт":["New card or account","Yangi karta yoki hisob"],"Название":["Name","Nomi"],"Например, Сбер дебетовая":["e.g. Debit card","Masalan, Humo karta"],
 "Начальный остаток":["Starting balance","Boshlang‘ich qoldiq"],"На дату":["As of","Sanaga"],"Добавить карту":["Add card","Karta qo‘shish"],
-"Остатки по картам":["Card balances","Kartalardagi qoldiq"],"Всего на картах":["Total on cards","Kartalarda jami"],"Удалить карту":["Delete card","Kartani o‘chirish"],
+"Остатки по картам":["Card balances","Kartalardagi qoldiq"],"Всего на картах":["Total on cards","Kartalarda jami"],"Открыть карты":["Open cards","Kartalarni ochish"],"Удалить карту":["Delete card","Kartani o‘chirish"],
 "Карт пока нет. Добавьте карту и укажите, сколько на ней сейчас денег. Дальше остаток будет считаться сам по расходам, доходам и переводам.":["No cards yet. Add a card and enter how much is on it now. The balance will then update from your expenses, income and transfers.","Hozircha kartalar yo‘q. Karta qo‘shing va undagi joriy summani kiriting. Keyin qoldiq xarajat, daromad va o‘tkazmalardan o‘zi hisoblanadi."],
 "Сначала добавьте карту":["Add a card first","Avval karta qo‘shing"],"удалённая карта":["deleted card","o‘chirilgan karta"],
 "Настройки":["Settings","Sozlamalar"],"Язык":["Language","Til"],"Валюта":["Currency","Valyuta"],
