@@ -94,6 +94,14 @@ window.I18N = {
 "Изменить запись":["Edit entry","Yozuvni tahrirlash"],"Изменить напоминание":["Edit reminder","Eslatmani tahrirlash"],"Отменить изменение":["Cancel editing","Tahrirlashni bekor qilish"],"Название карты":["Card name","Karta nomi"],
 "Уведомления включены. Они придут, даже если приложение закрыто.":["Notifications are on. They arrive even when the app is closed.","Bildirishnomalar yoqildi. Ilova yopiq bo‘lsa ham keladi."],
 "Push на этом устройстве не подключился:":["Push could not be set up on this device:","Bu qurilmada push ulanmadi:"],
+"Лимиты":["Limits","Limitlar"],"Скрыть суммы":["Hide amounts","Summalarni yashirish"],"Показать суммы":["Show amounts","Summalarni ko‘rsatish"],
+"Повторить":["Repeat","Takrorlash"],"Проверьте сумму и нажмите «Добавить»":["Check the amount and press “Add”","Summani tekshiring va «Qo‘shish»ni bosing"],
+"Можно считать прямо здесь: 1200+350*2":["You can calculate right here: 1200+350*2","Shu yerda hisoblash mumkin: 1200+350*2"],
+"Лимит по статье":["Limit for","Modda limiti"],"превышен на":["exceeded by","oshib ketdi:"],"По статье":["For","Modda"],"осталось":["left:","qoldi:"],"из лимита":["of the limit","limitdan"],
+"к прошлому месяцу":["vs last month","o‘tgan oyga nisbatan"],"в среднем":["on average","o‘rtacha"],"в день":["per day","kuniga"],
+"Сколько вы готовы тратить в месяц по каждой статье. Пустое поле — без лимита.":["How much you are ready to spend per month in each category. Empty means no limit.","Har bir modda bo‘yicha oyiga qancha sarflashga tayyorsiz. Bo‘sh maydon — limitsiz."],
+"без лимита":["no limit","limitsiz"],"Лимит на месяц":["Monthly limit","Oylik limit"],"Сначала добавьте статьи расходов в форме «Новая запись».":["First add expense categories in the “New entry” form.","Avval «Yangi yozuv» shaklida xarajat moddalarini qo‘shing."],
+"Показать операции":["Show transactions","Amallarni ko‘rsatish"],"из":["of","dan"],"Превышен на":["Exceeded by","Oshib ketdi:"],"Осталось":["Left","Qoldi"],
 "Аккаунт":["Account","Hisob"],"+ Добавить карту":["+ Add card","+ Karta qo‘shish"],
 "Дата;Тип;Статья;Сумма;Карта;На карту;Комментарий":["Date;Type;Category;Amount;Card;To card;Comment","Sana;Turi;Modda;Summa;Karta;Kartaga;Izoh"]
 };
