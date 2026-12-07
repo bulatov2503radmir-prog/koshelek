@@ -4,7 +4,7 @@ try {
   importScripts("config.js", "vendor/firebase-app-compat.js", "vendor/firebase-messaging-compat.js");
   if (self.FB_CONFIG) { firebase.initializeApp(self.FB_CONFIG); firebase.messaging(); }
 } catch (e) {}
-const V = "koshelek-v12";
+const V = "koshelek-v13";
 const FILES = ["./", "index.html", "i18n.js", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "vendor/firebase-app-compat.js", "vendor/firebase-auth-compat.js", "vendor/firebase-firestore-compat.js", "vendor/firebase-messaging-compat.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
