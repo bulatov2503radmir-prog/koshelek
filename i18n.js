@@ -103,5 +103,9 @@ window.I18N = {
 "без лимита":["no limit","limitsiz"],"Лимит на месяц":["Monthly limit","Oylik limit"],"Сначала добавьте статьи расходов в форме «Новая запись».":["First add expense categories in the “New entry” form.","Avval «Yangi yozuv» shaklida xarajat moddalarini qo‘shing."],
 "Показать операции":["Show transactions","Amallarni ko‘rsatish"],"из":["of","dan"],"Превышен на":["Exceeded by","Oshib ketdi:"],"Осталось":["Left","Qoldi"],
 "Аккаунт":["Account","Hisob"],"+ Добавить карту":["+ Add card","+ Karta qo‘shish"],
+"Доброй ночи":["Good night","Xayrli tun"],"Доброе утро":["Good morning","Xayrli tong"],"Добрый день":["Good afternoon","Xayrli kun"],"Добрый вечер":["Good evening","Xayrli kech"],
+"Планер":["Planner","Rejalashtirgich"],"Деньги и дела":["Money and tasks","Pul va ishlar"],"потрачено":["spent","sarflandi"],"Какая часть доходов потрачена":["Share of income spent","Daromadning qancha qismi sarflandi"],
+"Настроение":["Mood","Kayfiyat"],"Зимний декор (снег на плитках, венок)":["Winter decor (snow on tiles, wreath)","Qishki bezak (plitkalarda qor, gulchambar)"],"Зимой, с декабря по февраль":["In winter, December to February","Qishda, dekabrdan fevralgacha"],"Всегда":["Always","Doim"],
+"Сирень":["Lilac","Nastarin"],"Ягода":["Berry","Rezavor"],"Янтарь":["Amber","Kahrabo"],"Сталь":["Steel","Po‘lat"],"Мята":["Mint","Yalpiz"],
 "Дата;Тип;Статья;Сумма;Карта;На карту;Комментарий":["Date;Type;Category;Amount;Card;To card;Comment","Sana;Turi;Modda;Summa;Karta;Kartaga;Izoh"]
 };
