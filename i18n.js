@@ -85,7 +85,7 @@ window.I18N = {
 "Приложение для учёта денег, задач и напоминаний. Откройте ссылку и создайте свой аккаунт:":["An app for money, tasks and reminders. Open the link and create your own account:","Pul, vazifalar va eslatmalar uchun ilova. Havolani oching va o‘z hisobingizni yarating:"],
 "Ссылка скопирована, отправьте её в мессенджере.":["Link copied, send it in a messenger.","Havola nusxalandi, uni messenjerda yuboring."],
 "Статья расхода":["Expense category","Xarajat moddasi"],"Статья дохода":["Income category","Daromad moddasi"],
-"Название статьи":["Category name","Modda nomi"],"Отмена":["Cancel","Bekor qilish"],"Без статьи":["No category","Moddasiz"],
+"Название статьи":["Category name","Modda nomi"],"Отмена":["Cancel","Bekor qilish"],"Без статьи":["No category","Moddasiz"],"Итого по статье":["Total for category","Modda bo‘yicha jami"],"операций":["transactions","amallar"],"лимит":["limit","limit"],
 "Статья удалена, записи сохранены":["Category deleted, entries kept","Modda o‘chirildi, yozuvlar saqlandi"],
 "Оформление":["Appearance","Ko‘rinish"],"Тема":["Theme","Mavzu"],"Как в системе":["System","Tizimdagidek"],"Светлая":["Light","Yorug‘"],"Тёмная":["Dark","Qorong‘i"],
 "Свой цвет акцента":["Custom accent colour","O‘z urg‘u rangingiz"],"Фото в шапке":["Header photo","Sarlavhadagi rasm"],"Выбрать фото":["Choose photo","Rasm tanlash"],"Убрать фото":["Remove photo","Rasmni olib tashlash"],

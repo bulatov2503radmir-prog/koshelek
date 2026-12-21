@@ -91,6 +91,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .x{background:none;border:0;color:var(--mute);font-size:22px;width:40px;height:40px;border-radius:10px;cursor:pointer}
 .x:hover{background:var(--chip);color:var(--mag)}
 .empty{color:var(--mute);padding:24px 0;text-align:center}
+.fsum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:var(--line)}
+.fsum[hidden]{display:none}.fsum .h{font-weight:600;overflow-wrap:anywhere}.fsum .s{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.fsum .num{font-size:20px;font-weight:700;white-space:nowrap}.fsum .num.in{color:var(--grn)}.fsum .num.out{color:var(--mag)}
 .rm{display:grid;grid-template-columns:44px minmax(0,1fr) 76px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--mute);background:none;cursor:pointer;margin:auto}
 .rm.done .ck{background:var(--grn);border-color:var(--grn)}
@@ -225,6 +228,7 @@ body.hideamt :is(.big,.mid,.num,.bl,.cmp b,.acc .st input){filter:blur(9px);user
       <div class="wide"><label for="q">Поиск по комментарию</label><input id="q" type="search" placeholder="например, аптека"></div>
       <div class="pre"><button type="button" class="ghost" data-p="w">7 дней</button><button type="button" class="ghost" data-p="m">Этот месяц</button><button type="button" class="ghost" data-p="y">Этот год</button><button type="button" class="ghost" id="fr">Сбросить</button></div>
     </div>
+    <div class="fsum" id="fsum" hidden aria-live="polite"></div>
     <div id="feed"></div>
   </div>
 </section>
@@ -654,6 +658,7 @@ function renderMoney(){
 function renderFeed(L,fl){
   const q=$("q").value.trim().toLowerCase();
   const F=L.filter(t=>!q||(t.cat+" "+(t.note||"")+" "+t.amt).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
+  renderFsum(F);
   if(!F.length){$("feed").innerHTML=`<div class="empty">${fl?t_("По этим фильтрам ничего не найдено"):t_("Пока нет записей. Добавьте первую трату или доход в форме «Новая запись».")}</div>`;return}
   const g={};F.forEach(t=>(g[t.date]=g[t.date]||[]).push(t));
   const sg=t=>t.type==="in"?1:t.type==="out"?-1:0;
@@ -667,6 +672,14 @@ function renderFeed(L,fl){
       <div class="num" style="font-weight:600;color:${t.type==="out"?"inherit":c}">${t.type==="in"?"+":t.type==="out"?"−":""}${rub(t.amt)}</div>
       <div class="acts"><button class="x" data-rp="${esc(t.id)}" aria-label="Повторить" title="Повторить">↻</button><button class="x" data-ed="${esc(t.id)}" aria-label="Изменить" title="Изменить">✎</button><button class="x" data-del="${esc(t.id)}" aria-label="Удалить" title="Удалить">×</button></div></div>`}).join("")}).join("");
 }
+
+/* итог по выбранной статье за выбранный период (учитывает карту и поиск) */
+function renderFsum(F){const c=$("fc").value,el=$("fsum");el.hidden=!c;if(!c)return el.innerHTML="";
+  let i=0,o=0;F.forEach(t=>{const a=Number(t.amt)||0;if(t.type==="in")i+=a;else if(t.type==="out")o+=a});
+  const n=F.length,s=i&&o?i-o:i||o,cls=i&&o?"":i?"in":"out",sg=i&&o?"":i?"+":"−";
+  const lim=!ranged()&&!$("fa").value&&!$("q").value.trim()&&o&&!i?limOf(c):0;
+  el.innerHTML=`<div class="h">${esc(t_("Итого по статье"))} «${esc(t_(c))}»</div><div class="num ${cls}">${n?sg+rub(Math.abs(s)):rub(0)}</div>`+
+    `<div class="s">${esc($("ml").textContent)} · ${esc(t_("операций"))}: ${n}${n>1?" · "+esc(t_("в среднем"))+" "+rub((i+o)/n):""}${lim?" · "+esc(t_("лимит"))+" "+rub(lim):""}</div>`}
 
 /* ---------- задачи ---------- */
 function dlInfo(t){if(!t.due)return{c:"",s:""};const td=today();
