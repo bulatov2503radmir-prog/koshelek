@@ -85,7 +85,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .flt .wide{grid-column:span 2}.flt .pre{grid-column:span 2;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
 .flt.on{background:none}.ghost.on{background:var(--band);color:#fff;border-color:var(--band)}
 .day{font-size:14px;color:var(--mute);margin:16px 0 4px;display:flex;justify-content:space-between}
-.op{display:grid;grid-template-columns:40px minmax(0,1fr) auto 112px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.op{display:grid;grid-template-columns:40px minmax(0,1fr) auto 148px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 15px "Red Hat Display",system-ui,sans-serif;background:var(--chip)}
 .op .t{font-weight:600}.op .n{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .x{background:none;border:0;color:var(--mute);font-size:22px;width:40px;height:40px;border-radius:10px;cursor:pointer}
@@ -277,6 +277,42 @@ body.snow .snowfall{display:block}
 .cats .r>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:600px){.card{padding:16px}.cats .r .num{white-space:normal}
   .op{grid-template-columns:40px minmax(0,1fr) auto;row-gap:0}.op .acts{grid-column:2/-1;margin-top:-4px}.sum .tile .big{font-size:30px}}
+/* планы: долги, цели, регулярные платежи; график года, прогноз, фото чека */
+:root{--cin:light-dark(#2a6fdb,#3987e5);--cout:light-dark(#d0105a,#e0457b)}
+.subt{max-width:560px;margin-bottom:20px}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+.pl{padding:14px 0;border-top:1px solid var(--line)}.pl:first-child{border-top:0;padding-top:4px}
+.pl .h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.pl .t{font-weight:600;overflow-wrap:anywhere}.pl .h .num{font:700 18px "Red Hat Display",system-ui,sans-serif}
+.pl .s{font-size:14px;color:var(--mute);overflow-wrap:anywhere}.pl .s.late{color:var(--mag);font-weight:600}
+.pl .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin:8px 0}.pl .bar i{display:block;height:100%;border-radius:4px;background:var(--grn)}
+.pl .ft{display:flex;align-items:center;gap:8px;margin-top:6px}.pl .ft .acts{margin-left:auto}
+.pl.off,.pl.closed{opacity:.65}
+.pl details{font-size:14px;margin-top:4px}.pl summary{cursor:pointer;color:var(--mute);min-height:32px;display:flex;align-items:center}
+.pl .py{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:8px;align-items:center}.pl .py .x{width:36px;height:36px;font-size:18px}
+.tot2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.tot2>div{background:var(--chip);border-radius:14px;padding:12px 14px}
+.tot2 small{display:block;color:var(--mute);font-size:13px}.tot2 .mid{white-space:normal;font-size:20px}
+.ringbox.calm{animation:none;border-top-width:1px;max-height:100%;overflow:auto}.ringbox.calm h2{font-size:20px;margin:0;overflow-wrap:anywhere}
+.photobox{max-width:760px}.photobox img{display:block;max-width:100%;max-height:70vh;margin:0 auto 14px;border-radius:12px}
+.phrow{display:flex;align-items:center;gap:10px;min-height:48px}.phrow img{width:48px;height:48px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.fcv{font:700 30px/1.15 "Red Hat Display",system-ui,sans-serif;margin:2px 0 6px;overflow-wrap:anywhere}
+.fcl{font-size:14px;color:var(--mute);margin:4px 0;display:flex;justify-content:space-between;gap:12px}.fcl .num{color:var(--ink);flex:none}
+.fcn{font-size:14px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.yr{display:flex;align-items:center;gap:2px}.yr button{background:none;border:0;color:var(--ink);width:40px;height:40px;border-radius:10px;font-size:20px;cursor:pointer}.yr button:hover{background:var(--chip)}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-bottom:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.rd{font-size:14px;min-height:84px;margin-bottom:8px}.rd b{display:block}.rd span{color:var(--mute)}
+.plot{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 4px}
+.yax{position:relative;height:150px;font-size:11px;color:var(--mute)}.yax span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+.bars{position:relative;height:150px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  background:linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat}
+.bars button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%;border-radius:6px 6px 0 0}
+.bars button:hover,.bars button[aria-pressed=true]{background:var(--chip)}.bars button:focus-visible{outline:3px solid var(--mag)}
+.bars i{display:block;width:36%;max-width:24px;border-radius:4px 4px 0 0}
+.xax{grid-column:2;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:10px;color:var(--mute);text-align:center;margin-top:4px}.pl summary::after{content:"▾";margin-left:6px}.pl details[open] summary::after{content:"▴"}
+.xax .on{color:var(--ink);font-weight:700}
+.ytab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.ytab th{font-weight:500;color:var(--mute);text-align:right;padding:4px 0}.ytab th:first-child{text-align:left}
+.ytab td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}.ytab tfoot td,.ytab tfoot th{font-weight:700;color:var(--ink);border-top:2px solid var(--line)}
+@media(max-width:600px){.tabs button>span,.me .ml{font-size:10px}.xax{font-size:9px}}
 </style>
 </head>
 <body>
@@ -287,6 +323,7 @@ body.snow .snowfall{display:block}
   <nav class="tabs" role="tablist">
     <button role="tab" id="t-money" aria-selected="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M15.5 13.5h2"/></svg><span>Деньги</span></button>
     <button role="tab" id="t-acc" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg><span>Карты</span></button>
+    <button role="tab" id="t-plan" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Планы</span><b id="xb" hidden></b></button>
     <button role="tab" id="t-task" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12 2.6 2.6L16 9.2"/></svg><span>Задачи</span><b id="tc" hidden></b></button>
     <button role="tab" id="t-rem" aria-selected="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Напоминания</span><b id="rc" hidden></b></button>
     <button role="tab" class="me" id="t-prof" type="button" aria-selected="false" aria-label="Аккаунт"><span class="av" id="av"></span><span class="ml" id="avl">Аккаунт</span></button>
@@ -330,9 +367,13 @@ body.snow .snowfall{display:block}
         <div><label for="dt">Дата</label><input id="dt" type="date" required></div>
         <div><label for="nt">Комментарий</label><input id="nt" placeholder="необязательно" maxlength="120"></div>
       </div>
+      <div id="xfw"><label>Фото чека</label><div class="phrow"><button class="ghost" type="button" id="xfb">Прикрепить фото</button><img id="xfi" alt="Фото чека" hidden><button class="x" type="button" id="xfx" aria-label="Убрать фото" hidden>×</button><input type="file" id="xff" accept="image/*" hidden></div></div>
       <button class="go" id="sv">Добавить</button><button class="ghost cancel" type="button" id="svx" hidden>Отменить изменение</button>
     </form>
+    <div class="card" style="margin-top:20px"><h2>Можно тратить в день</h2><div id="xfc"></div></div>
     <div class="card cats" style="margin-top:20px"><div class="feedhead"><h2>Куда ушли деньги</h2><button class="ghost" type="button" id="lim">Лимиты</button></div><div id="cb"></div></div>
+    <div class="card" style="margin-top:20px"><div class="feedhead"><h2>По месяцам</h2><div class="yr"><button type="button" id="xyp" aria-label="Предыдущий год">‹</button><b id="xyl"></b><button type="button" id="xyn" aria-label="Следующий год">›</button></div></div>
+      <div id="xyc"></div><button class="ghost" type="button" id="xyt" style="margin-top:12px">Показать таблицей</button></div>
   </div>
   <div class="card">
     <div class="feedhead"><h2 id="fh">Операции за месяц</h2><button class="ghost" id="cp" type="button">Копировать CSV</button></div>
@@ -352,6 +393,60 @@ body.snow .snowfall{display:block}
 
 <section id="v-acc" hidden>
   <div class="card"><div class="feedhead"><h2>Остатки по картам</h2><button class="ghost" type="button" id="goadd">+ Добавить карту</button></div><div id="al"></div></div>
+</section>
+
+<section id="v-plan" hidden>
+  <div class="seg s3 subt"><button type="button" class="on" data-pl="debt">Долги</button><button type="button" data-pl="goal">Цели</button><button type="button" data-pl="reg">Платежи</button></div>
+  <div class="grid" id="xv-debt">
+    <form class="card" id="xdf">
+      <h2 id="xdh">Новый долг</h2>
+      <div class="seg"><button type="button" class="on" id="xdm">Мне должны</button><button type="button" id="xdi">Я должен</button></div>
+      <label for="xdw" id="xdwl">Кто должен</label><input id="xdw" required maxlength="60" autocomplete="off">
+      <div class="row2">
+        <div><label for="xda">Сумма</label><input id="xda" inputmode="decimal" placeholder="0" autocomplete="off" required></div>
+        <div><label for="xdc">Карта</label><select id="xdc"></select></div>
+      </div>
+      <div class="row2">
+        <div><label for="xdd">Дата</label><input id="xdd" type="date" required></div>
+        <div><label for="xde">Вернуть до</label><input id="xde" type="date"></div>
+      </div>
+      <label for="xdn">Комментарий</label><input id="xdn" placeholder="необязательно" maxlength="120">
+      <p class="hint">Если выбрать карту, её остаток изменится. В доходы и расходы долг не попадает.</p>
+      <button class="go" id="xds">Добавить</button><button class="ghost cancel" type="button" id="xdx" hidden>Отменить изменение</button>
+    </form>
+    <div class="card"><h2>Долги</h2><div id="xdl"></div></div>
+  </div>
+  <div class="grid" id="xv-goal" hidden>
+    <form class="card" id="xgf">
+      <h2 id="xgh">Новая цель</h2>
+      <label for="xgn">На что копите</label><input id="xgn" required maxlength="60" placeholder="Например, на отпуск" autocomplete="off">
+      <div class="row2">
+        <div><label for="xga">Нужная сумма</label><input id="xga" inputmode="decimal" placeholder="0" autocomplete="off" required></div>
+        <div id="xgsw"><label for="xgs">Уже накоплено</label><input id="xgs" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+      </div>
+      <label for="xge">Накопить к дате</label><input id="xge" type="date">
+      <button class="go" id="xgo">Добавить</button><button class="ghost cancel" type="button" id="xgx" hidden>Отменить изменение</button>
+    </form>
+    <div class="card"><h2>Цели накоплений</h2><div id="xgl"></div></div>
+  </div>
+  <div class="grid" id="xv-reg" hidden>
+    <form class="card" id="xrf">
+      <h2 id="xrh">Новый регулярный платёж</h2>
+      <div class="seg"><button type="button" class="on" id="xro">Расход</button><button type="button" id="xri">Доход</button></div>
+      <label for="xrn">Название</label><input id="xrn" required maxlength="60" placeholder="Например, аренда или интернет" autocomplete="off">
+      <div class="row2">
+        <div><label for="xra">Сумма</label><input id="xra" inputmode="decimal" placeholder="0" autocomplete="off" required></div>
+        <div><label for="xrd">Ближайшая дата</label><input id="xrd" type="date" required></div>
+      </div>
+      <div class="row2">
+        <div><label for="xrc">Статья</label><select id="xrc"></select></div>
+        <div><label for="xrk">Карта</label><select id="xrk"></select></div>
+      </div>
+      <p class="hint">Запись появится в операциях сама в этот день каждого месяца. Если приложение было закрыто, она добавится при следующем открытии.</p>
+      <button class="go" id="xrs">Добавить</button><button class="ghost cancel" type="button" id="xrx" hidden>Отменить изменение</button>
+    </form>
+    <div class="card"><h2>Регулярные платежи</h2><div id="xrl"></div></div>
+  </div>
 </section>
 
 <section id="v-prof" class="grid" hidden>
@@ -439,6 +534,14 @@ body.snow .snowfall{display:block}
 </section>
 </div></main>
 </div></div>
+<div class="ring" id="xp" hidden role="dialog" aria-modal="true" aria-labelledby="xph"><form class="ringbox calm" id="xpf">
+  <h2 id="xph"></h2><p class="hint" id="xpi" style="margin-top:4px"></p>
+  <div class="seg" id="xpg" style="margin-top:12px"><button type="button" class="on" id="xpp">Отложить</button><button type="button" id="xpm">Снять</button></div>
+  <label for="xpa">Сумма</label><input id="xpa" class="amt" inputmode="decimal" placeholder="0" autocomplete="off" required>
+  <div class="row2"><div><label for="xpc">Карта</label><select id="xpc"></select></div><div><label for="xpd">Дата</label><input id="xpd" type="date" required></div></div>
+  <p class="hint late" id="xpe" role="alert" style="color:var(--mag)"></p>
+  <div class="row2" style="margin-top:14px"><button class="go" style="margin:0">Сохранить</button><button class="ghost" type="button" id="xpx" style="min-height:50px">Отмена</button></div></form></div>
+<div class="ring" id="xo" hidden role="dialog" aria-modal="true" aria-label="Фото чека"><div class="ringbox calm photobox"><img id="xoi" alt="Фото чека" hidden><p class="empty" id="xom"></p><button class="ghost" type="button" id="xox" style="width:100%;min-height:48px">Закрыть</button></div></div>
 <div class="ring" id="ring" hidden role="alertdialog" aria-live="assertive">
   <div class="ringbox"><div class="ringt">Напоминание</div><div class="ringx" id="ringx"></div><div class="ringw" id="ringw"></div>
   <div class="row2"><button class="go" style="margin:0" id="rdone">Готово</button><button class="ghost" id="rsnz" style="min-height:50px">Отложить на 10 минут</button></div></div>
@@ -536,6 +639,7 @@ const all=k=>Object.entries(items).filter(([,v])=>v&&v.k===k).map(([id,v])=>({id
    Всегда: копия на устройстве (localStorage), приложение открывается и работает без сети.
    Если настроен Firebase и выполнен вход: Firestore с офлайн-кэшем, правки копятся без сети
    и уходят на сервер, как только появится интернет; изменения с других устройств приходят сами. */
+let regOK=false; /* можно ли записывать регулярные платежи: данные загружены полностью */
 let LS="koshelek-v1",fbCol=null,fbUnsub=null,fbUid=null,fbFs=null;
 const VAPID="BErKR2mzaWtWnyOxuiYcIlCnI23N-kk4j81rQwXMIeIvY9cS3RHiyIkN5t_-p3q2oFJ8ET-4oEd0FQWi5g4yoCw";
 /* расписание push-напоминаний для сервера: alarms/{uid}_{id} */
@@ -576,18 +680,18 @@ function initFirebase(){
   $("lr").onclick=()=>{if(!$("lf").reportValidity())return;auth.createUserWithEmailAndPassword($("le").value.trim(),$("lp").value).catch(er=>$("sym").textContent=msg(er))};
   $("lout").onclick=()=>auth.signOut();
   auth.onAuthStateChanged(u=>{
-    if(fbUnsub){fbUnsub();fbUnsub=null}fbCol=null;fbUid=u?u.uid:null;
+    if(fbUnsub){fbUnsub();fbUnsub=null}fbCol=null;fbUid=u?u.uid:null;regOK=false;
     setMe(u?u.email:"");
     if(!u){LS="koshelek-v1";loadLocal();$("lf").hidden=false;$("lo").hidden=true;
       $("sym").textContent=t_("Войдите, чтобы данные появлялись на всех ваших устройствах. Без входа всё хранится только здесь.");
-      status(t_("Сохранено на этом устройстве"));render();return}
+      status(t_("Сохранено на этом устройстве"));render();regOK=true;runReg();return}
     $("lf").hidden=true;$("lo").hidden=false;$("sym").textContent=t_("Вы вошли как")+" "+u.email+". "+t_("Данные синхронизируются между устройствами.");
     const guest=(()=>{try{return JSON.parse(localStorage.getItem("koshelek-v1")||"{}")||{}}catch(e){return{}}})();
     LS="koshelek-u-"+u.uid;loadLocal();render();
     fbCol=fs.collection("users").doc(u.uid).collection("items");
     let first=true;
     fbUnsub=fbCol.onSnapshot({includeMetadataChanges:true},s=>{
-      const o={};s.docs.forEach(d=>{o[d.id]=d.data()});
+      const o={},fresh=first&&!s.metadata.fromCache;s.docs.forEach(d=>{o[d.id]=d.data()});
       if(first&&!s.metadata.fromCache){first=false;
         // данные, внесённые до входа, отправляем в аккаунт
         const up=Object.entries(guest).filter(([id])=>!o[id]);
@@ -598,21 +702,24 @@ function initFirebase(){
         registerPush()}
       items=o;saveLocal();
       status(s.metadata.hasPendingWrites?(navigator.onLine?t_("Отправка…"):t_("Офлайн · изменения отправятся при связи")):s.metadata.fromCache?t_("Офлайн · всё сохранено на устройстве"):t_("Синхронизировано ✓"));
-      render()},()=>status(t_("Синхронизация недоступна")));
+      render();
+      /* платежи создаём только по свежим данным с сервера, чтобы не вернуть то, что изменено на другом устройстве */
+      if(fresh){regOK=true;syncPhotos()}runReg()},()=>status(t_("Синхронизация недоступна")));
   });
 }
 
 async function init(){
-  if(window.FB_CONFIG&&window.firebase){try{initFirebase()}catch(e){goLocal()}return}
-  if(!window.claude?.use){goLocal();return}
+  const solo=()=>{goLocal();regOK=true;runReg()};
+  if(window.FB_CONFIG&&window.firebase){try{initFirebase()}catch(e){solo()}return}
+  if(!window.claude?.use){solo();return}
   let db=null,user=null;
   try{[db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")])}catch(e){}
   const uid=user?await user.id():null;
-  if(!db||!uid){goLocal();return}
+  if(!db||!uid){solo();return}
   col=db.collection("data/users/"+uid);
   const tm=setTimeout(()=>status(t_("Нет связи, данные могут быть неактуальны")),10000);
   col.onSnapshot(s=>{const o={};s.docs.forEach(d=>{o[d.id]=d.data()});items=o;
-    if(!s.metadata.fromCache){clearTimeout(tm);status(t_("Синхронизировано ✓"))}render()},
+    if(!s.metadata.fromCache){clearTimeout(tm);status(t_("Синхронизировано ✓"));regOK=true}render();runReg()},
     e=>{clearTimeout(tm);status(t_("Синхронизация недоступна"))});
 }
 
@@ -620,7 +727,11 @@ async function init(){
 const accs=()=>all("acc").sort((a,b)=>a.ts-b.ts);
 const accName=id=>items[id]?.name||(id?t_("удалённая карта"):t_("без карты"));
 function accBal(a){let b=Number(a.start)||0;
-  all("tx").forEach(t=>{const x=Number(t.amt)||0;if(t.acc===a.id){b+=t.type==="in"?x:-x}if(t.type==="tr"&&t.to===a.id)b+=x});return b}
+  all("tx").forEach(t=>{const x=Number(t.amt)||0;if(t.acc===a.id){b+=t.type==="in"?x:-x}if(t.type==="tr"&&t.to===a.id)b+=x});
+  /* долги и накопления двигают остаток, только если при записи выбрана карта */
+  all("debt").forEach(d=>{if(d.acc===a.id)b+=(d.dir==="i"?1:-1)*(Number(d.amt)||0)});
+  all("pay").forEach(p=>{const r=items[p.ref];if(p.acc!==a.id||!r)return;b+=(r.k==="debt"&&r.dir!=="i"?1:-1)*(Number(p.amt)||0)});
+  return b}
 function accOpts(){const A=accs();let last="";try{last=localStorage.getItem("koshelek-last-acc")||""}catch(e){}
   const o=A.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
   const keep=(el,html,def)=>{const v=el.value;el.innerHTML=html;el.value=[...el.options].some(x=>x.value===v)&&v?v:def};
@@ -660,7 +771,7 @@ function chips(){const C=catList(kind==="in"?"in":"out"),L=C.map(c=>c.name);if(!
     (catEdit?"":`<button type="button" class="add" data-add="1">+ ${esc(t_(kind==="in"?"Статья дохода":"Статья расхода"))}</button>`)+
     (C.length?`<button type="button" class="add" data-ed="1">${esc(t_(catEdit?"Готово":"Изменить"))}</button>`:"")}
 function setKind(k){kind=k;$("ko").classList.toggle("on",k==="out");$("ki").classList.toggle("on",k==="in");$("kt").classList.toggle("on",k==="tr");
-  $("catw").hidden=k==="tr";$("ac2w").hidden=k!=="tr";$("acl").textContent=k==="tr"?t_("С карты"):t_("Карта");chips()}
+  $("catw").hidden=k==="tr";$("xfw").hidden=k!=="out";$("ac2w").hidden=k!=="tr";$("acl").textContent=k==="tr"?t_("С карты"):t_("Карта");chips()}
 $("ko").onclick=()=>setKind("out");$("ki").onclick=()=>setKind("in");$("kt").onclick=()=>setKind("tr");
 $("cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.add){$("catnew").hidden=false;$("cn").focus();return}
@@ -673,17 +784,19 @@ function addCat(){const n=$("cn").value.trim();if(!n)return;const k=kind==="in"?
 $("cnb").onclick=addCat;$("cnx").onclick=()=>{$("cn").value="";$("catnew").hidden=true};
 $("cn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addCat()}};
 $("dt").value=today();
-$("f").onsubmit=e=>{e.preventDefault();
+$("f").onsubmit=e=>{e.preventDefault();if(phBusy)return;
   const a=calc($("amt").value);if(!(a>0)){$("amt").focus();return}
   const acc=$("ac").value,to2=$("ac2").value;
   if(kind==="tr"&&(!acc||!to2||acc===to2)){status(t_("Для перевода выберите две разные карты"));return}
   try{localStorage.setItem("koshelek-last-acc",acc)}catch(e){}
   const b={k:"tx",type:kind,amt:a,cat:kind==="tr"?"Перевод":cat,note:$("nt").value.trim(),date:$("dt").value||today(),acc,ts:Date.now()};
   if(kind==="tr")b.to=to2;
-  if(editTx&&items[editTx]){put(editTx,{...b,ts:items[editTx].ts||b.ts});endEditTx();return}
+  const old=editTx&&items[editTx];
+  if(kind==="out"){if(phNew){b.photo=nid("p");savePhoto(b.photo,phNew)}else if(phOld)b.photo=phOld}
+  if(old){if(old.reg)b.reg=old.reg;put(editTx,{...b,ts:old.ts||b.ts});if(old.photo&&old.photo!==b.photo)dropPhoto(old.photo);endEditTx();return}
   put(nid("t"),b);
   if(!from&&!to)ym=b.date.slice(0,7);
-  $("amt").value="";$("nt").value="";$("amtv").textContent="";$("amt").focus();limWarn(b)};
+  $("amt").value="";$("nt").value="";$("amtv").textContent="";setPhoto();$("amt").focus();limWarn(b)};
 $("amt").addEventListener("input",()=>{const v=$("amt").value,r=calc(v);$("amtv").textContent=/[+\-*/×÷−()]/.test(v.replace(/^\s*-/,""))&&r>0?"= "+rub(r):""});
 $("amt").addEventListener("blur",()=>{const v=$("amt").value,r=calc(v);if(/[+\-*/×÷−()]/.test(v)&&r>0){$("amt").value=String(r).replace(".",",");$("amtv").textContent=""}});
 /* ---------- лимиты по статьям расходов (в месяц) ---------- */
@@ -714,11 +827,11 @@ function toast(msg,fn){$("tm").textContent=msg;$("tu").hidden=!fn;$("toast").hid
 $("tu").onclick=()=>{if(undo)undo();undo=null;$("toast").hidden=true};
 let editTx=null;
 function endEditTx(){editTx=null;$("f").classList.remove("editing");$("fhd").textContent=t_("Новая запись");$("sv").textContent=t_("Добавить");$("svx").hidden=true;
-  $("amt").value="";$("nt").value="";$("dt").value=today();$("amtv").textContent=""}
+  $("amt").value="";$("nt").value="";$("dt").value=today();$("amtv").textContent="";setPhoto()}
 $("svx").onclick=endEditTx;
 $("feed").addEventListener("click",e=>{const b=e.target.closest("[data-ed]");if(!b)return;const t=items[b.dataset.ed];if(!t)return;
   editTx=b.dataset.ed;setKind(t.type);$("amt").value=t.amt;$("ac").value=t.acc||"";if(t.type==="tr")$("ac2").value=t.to||"";
-  if(t.type!=="tr"){cat=t.cat||"";chips()}$("dt").value=t.date;$("nt").value=t.note||"";
+  if(t.type!=="tr"){cat=t.cat||"";chips()}$("dt").value=t.date;$("nt").value=t.note||"";setPhoto(null,t.photo);
   $("f").classList.add("editing");$("fhd").textContent=t_("Изменить запись");$("sv").textContent=t_("Сохранить");$("svx").hidden=false;
   $("f").scrollIntoView({behavior:"smooth",block:"start"});$("amt").focus()});
 $("feed").addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(!b)return;const t=items[b.dataset.rp];if(!t)return;
@@ -726,7 +839,8 @@ $("feed").addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(
   if(t.type!=="tr"){cat=t.cat||"";chips()}$("dt").value=today();$("nt").value=t.note||"";
   $("f").scrollIntoView({behavior:"smooth",block:"start"});$("amt").focus();$("amt").select();
   toast(t_("Проверьте сумму и нажмите «Добавить»"))});
-$("feed").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del,body=items[id];del(id);toast(t_("Запись удалена"),()=>put(id,body))};
+$("feed").onclick=e=>{const v=e.target.closest("[data-ph]");if(v)return showPhoto(v.dataset.ph);
+  const b=e.target.closest("[data-del]");if(!b)return;const id=b.dataset.del,body=items[id];del(id);if(body.photo)setTimeout(()=>dropPhoto(body.photo),10000);toast(t_("Запись удалена"),()=>put(id,body))};
 
 const ranged=()=>!!(from||to);
 function inPeriod(d){d=String(d||"");return ranged()?(!from||d>=from)&&(!to||d<=to):d.startsWith(ym)}
@@ -800,11 +914,11 @@ function renderFeed(L,fl){
     const net=arr.reduce((s,t)=>s+sg(t)*t.amt,0);
     return `<div class="day"><span>${d===today()?t_("Сегодня"):esc(dLong(d))}</span><span class="num">${rub(net)}</span></div>`+
     arr.map(t=>{const c=t.type==="in"?"var(--grn)":t.type==="tr"?"#3b6fe0":"var(--mag)";
-      const sub=t.type==="tr"?accName(t.acc)+" → "+accName(t.to):(t.acc?accName(t.acc):"")+(t.acc&&t.note?" · ":"")+(t.note||"");
+      const sub=t.type==="tr"?accName(t.acc)+" → "+accName(t.to):(t.acc?accName(t.acc):"")+(t.acc&&t.note?" · ":"")+(t.note||"")+(t.reg?" · "+t_("регулярный"):"");
       return `<div class="op"><div class="ic" style="color:${c}">${esc(String(t_(t.cat)||"·").slice(0,2))}</div>
       <div><div class="t">${esc(t.cat||t_("Без статьи"))}</div><div class="n">${esc(sub||(t.type==="in"?t_("Доход"):t_("Расход")))}</div></div>
       <div class="num" style="font-weight:600;color:${t.type==="out"?"inherit":c}">${t.type==="in"?"+":t.type==="out"?"−":""}${rub(t.amt)}</div>
-      <div class="acts"><button class="x" data-rp="${esc(t.id)}" aria-label="Повторить" title="Повторить">↻</button><button class="x" data-ed="${esc(t.id)}" aria-label="Изменить" title="Изменить">✎</button><button class="x" data-del="${esc(t.id)}" aria-label="Удалить" title="Удалить">×</button></div></div>`}).join("")}).join("");
+      <div class="acts">${t.photo?`<button class="x" data-ph="${esc(t.photo)}" aria-label="${esc(t_("Фото чека"))}" title="${esc(t_("Фото чека"))}">${CAM}</button>`:""}<button class="x" data-rp="${esc(t.id)}" aria-label="Повторить" title="Повторить">↻</button><button class="x" data-ed="${esc(t.id)}" aria-label="Изменить" title="Изменить">✎</button><button class="x" data-del="${esc(t.id)}" aria-label="Удалить" title="Удалить">×</button></div></div>`}).join("")}).join("");
 }
 
 /* итог по выбранной статье за выбранный период (учитывает карту и поиск) */
@@ -893,8 +1007,10 @@ function renderRem(){
   const R=all("rm").sort((a,b)=>(a.done-b.done)||(a.date+a.time).localeCompare(b.date+b.time));
   const t=today(),due=R.filter(r=>!r.done&&r.date<=t);
   $("rc").hidden=!due.length;$("rc").textContent=due.length;
-  $("due").hidden=!due.length;
-  $("due").textContent=due.length?t_("На сегодня: ")+due.map(r=>r.text).slice(0,3).join(", ")+(due.length>3?t_(" и ещё ")+(due.length-3):""):"";
+  const dd=dueDebts();$("xb").hidden=!dd.length;$("xb").textContent=dd.length;
+  const now=[...due.map(r=>r.text),...dd.map(d=>(d.dir==="i"?t_("Вернуть долг"):t_("Должны вернуть"))+": "+d.who)];
+  $("due").hidden=!now.length;
+  $("due").textContent=now.length?t_("На сегодня: ")+now.slice(0,3).join(", ")+(now.length>3?t_(" и ещё ")+(now.length-3):""):"";
   const V=R.filter(r=>!hideDone||!r.done);
   const RP={d:t_("каждый день"),w:t_("каждую неделю"),m:t_("каждый месяц")};
   $("rl").innerHTML=V.length?V.map(r=>`<div class="rm ${r.done?"done":""} ${isLate(r)?"late":""}"><button class="ck" data-ck="${esc(r.id)}" aria-label="Отметить выполненным"></button>
@@ -903,9 +1019,211 @@ function renderRem(){
     :`<div class="empty">Напоминаний нет. Например: «Оплатить квартиру», 10-го числа, каждый месяц.</div>`;
 }
 
+/* ---------- фото чеков ----------
+   Снимки лежат отдельно от записей: на устройстве в IndexedDB, в аккаунте в users/{uid}/photos/{id}.
+   В самой записи хранится только номер снимка (photo). */
+const CAM='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" style="vertical-align:middle"><path d="M4 8h3.2L9 5.5h6L16.8 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>';
+let phNew=null,phOld="",phBusy=false,phSeq=0;
+const isPhoto=d=>typeof d==="string"&&d.startsWith("data:image/");
+const phStore=(mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open("koshelek-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onerror=()=>no(r.error);
+  r.onsuccess=()=>{const d=r.result,t=d.transaction("p",mode),q=fn(t.objectStore("p"));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}});
+const phGet=id=>phStore("readonly",s=>s.get(id)),phPut=(id,v)=>phStore("readwrite",s=>s.put(v,id));
+const phDoc=id=>fbFs&&fbUid?fbFs.collection("users").doc(fbUid).collection("photos").doc(id):null;
+function pushPhoto(id,d){const ref=phDoc(id),uid=fbUid;if(!ref)return;
+  ref.set({d,ts:Date.now()}).then(()=>phPut(id,{d,up:uid})).catch(()=>status(t_("Фото сохранено только на этом устройстве")))}
+async function savePhoto(id,d){try{await phPut(id,{d,up:""})}catch(e){if(!phDoc(id))status(t_("Не удалось сохранить фото на устройстве"))}pushPhoto(id,d)}
+async function loadPhoto(id){try{const r=await phGet(id);if(r&&isPhoto(r.d))return r.d}catch(e){}
+  const ref=phDoc(id);if(!ref)return null;
+  try{const s=await ref.get(),d=s.exists&&s.data().d;if(!isPhoto(d))return null;phPut(id,{d,up:fbUid}).catch(()=>{});return d}catch(e){return null}}
+function dropPhoto(id){if(Object.values(items).some(v=>v&&v.photo===id))return;phStore("readwrite",s=>s.delete(id)).catch(()=>{});phDoc(id)?.delete().catch(()=>{})}
+/* снимки, которые ещё не попали в аккаунт (например, сделаны до входа) */
+async function syncPhotos(){const uid=fbUid;for(const t of all("tx")){if(!t.photo)continue;try{const r=await phGet(t.photo);if(uid!==fbUid)return;if(r&&r.up!==uid)pushPhoto(t.photo,r.d)}catch(e){return}}}
+async function allPhotos(){const o={};for(const t of all("tx"))if(t.photo){const d=await loadPhoto(t.photo);if(d)o[t.photo]=d}return o}
+/* уменьшаем снимок: текст чека читается, а документ помещается в лимит базы (1 МБ) */
+const shrink=f=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(f);img.onerror=()=>{URL.revokeObjectURL(u);no()};
+  img.onload=()=>{URL.revokeObjectURL(u);let side=1600,d;
+    do{const k=Math.min(1,side/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);d=c.toDataURL("image/jpeg",.72);side*=.8}while(d.length>600000&&side>400);
+    ok(d)};img.src=u});
+function setPhoto(d,old){const n=++phSeq;phNew=d||null;phOld=d?"":old||"";phBusy=false;const has=!!(phNew||phOld);
+  $("xfi").hidden=!phNew;$("xfx").hidden=!has;$("xfb").textContent=t_(has?"Заменить фото":"Прикрепить фото");
+  if(phNew)$("xfi").src=phNew;else if(phOld)loadPhoto(phOld).then(s=>{if(s&&n===phSeq){$("xfi").src=s;$("xfi").hidden=false}})}
+$("xfb").onclick=()=>$("xff").click();$("xfx").onclick=()=>setPhoto();
+$("xff").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const n=++phSeq;phBusy=true;$("xfb").textContent=t_("Готовлю фото…");
+  try{const d=await shrink(f);if(n===phSeq)setPhoto(d)}catch(err){if(n===phSeq){setPhoto(phNew,phOld);toast(t_("Не удалось открыть фото"))}}};
+let phView=0;
+async function showPhoto(id){const n=++phView;$("xoi").hidden=true;$("xom").hidden=false;$("xom").textContent=t_("Загрузка…");$("xo").hidden=false;$("xox").focus();
+  const d=await loadPhoto(id);if(n!==phView)return;
+  if(d){$("xoi").src=d;$("xoi").hidden=false;$("xom").hidden=true}else $("xom").textContent=t_("Фото пока нет на этом устройстве. Подключитесь к интернету и попробуйте снова.")}
+const closePhoto=()=>{phView++;$("xo").hidden=true;$("xoi").removeAttribute("src")};
+$("xox").onclick=closePhoto;$("xo").onclick=e=>{if(e.target===$("xo"))closePhoto()};
+
+/* ---------- планы: общее ----------
+   debt {dir: "me" должны мне | "i" должен я, who, amt, date, due, acc, note}
+   goal {name, amt, due}
+   pay  {ref: долг или цель, amt, date, acc}: возврат долга или взнос на цель (минус = снято)
+   reg  {type, name, amt, cat, acc, next: ближайшая дата, day: число месяца, off} */
+const r2=n=>Math.round(n*100)/100;
+const paysOf=id=>all("pay").filter(p=>p.ref===id).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
+const paid=id=>r2(paysOf(id).reduce((s,p)=>s+(Number(p.amt)||0),0));
+const debtLeft=d=>Math.max(0,r2(d.amt-paid(d.id)));
+const dueDebts=()=>{const t=today();return all("debt").filter(d=>d.due&&d.due<=t&&debtLeft(d)>0)};
+let plan="debt";
+document.querySelector(".subt").onclick=e=>{const b=e.target.closest("[data-pl]");if(b)setPlan(b.dataset.pl)};
+function setPlan(p){plan=p;document.querySelectorAll(".subt button").forEach(b=>b.classList.toggle("on",b.dataset.pl===p));["debt","goal","reg"].forEach(x=>$("xv-"+x).hidden=x!==p)}
+const setOpts=(el,html)=>{const v=el.value;el.innerHTML=html;el.value=v;if(el.selectedIndex<0)el.selectedIndex=0};
+/* удаление вместе со всеми платежами и возможностью отменить */
+function delTree(id,msg){const back=[[id,items[id]],...paysOf(id).map(p=>[p.id,items[p.id]])];back.forEach(([i])=>del(i));toast(msg,()=>back.forEach(([i,b])=>put(i,b)))}
+const editing=(form,on,title,h,btn,x)=>{$(form).classList.toggle("editing",on);$(h).textContent=t_(title);$(btn).textContent=t_(on?"Сохранить":"Добавить");$(x).hidden=!on;if(on)$(form).scrollIntoView({behavior:"smooth",block:"start"})};
+const needAmt=el=>{const v=calc(el.value);if(v>0)return v;el.focus();toast(t_("Введите сумму больше нуля"));return 0};
+const ACTS=id=>`<div class="acts"><button class="x" type="button" data-e="${esc(id)}" aria-label="${esc(t_("Изменить"))}" title="${esc(t_("Изменить"))}">✎</button><button class="x" type="button" data-x="${esc(id)}" aria-label="${esc(t_("Удалить"))}" title="${esc(t_("Удалить"))}">×</button></div>`;
+const history_=(id,goal)=>{const P=paysOf(id);return P.length?`<details data-h="${esc(id)}"${openH.has(id)?" open":""}><summary>${esc(t_("История"))}: ${P.length}</summary>${P.map(p=>`<div class="py"><span>${esc(dShort(p.date))}${p.acc?" · "+esc(accName(p.acc)):""}</span><span class="num">${goal&&p.amt>0?"+":""}${rub(p.amt)}</span><button class="x" type="button" data-px="${esc(p.id)}" aria-label="${esc(t_("Удалить"))}">×</button></div>`).join("")}</details>`:""};
+const openH=new Set();
+["xdl","xgl"].forEach(i=>{$(i).addEventListener("toggle",e=>{const h=e.target.dataset.h;if(h)e.target.open?openH.add(h):openH.delete(h)},true);
+  $(i).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.p)openPay(b.dataset.p);
+    if(b.dataset.px){const id=b.dataset.px,body=items[id];del(id);toast(t_("Запись удалена"),()=>put(id,body))}})});
+
+/* окно: возврат долга или взнос на цель */
+let payRef=null,payMinus=false;
+function setMinus(m){payMinus=m;$("xpp").classList.toggle("on",!m);$("xpm").classList.toggle("on",m)}
+function openPay(id){const r=items[id];if(!r)return;payRef=id;const goal=r.k==="goal";setMinus(false);
+  $("xpg").hidden=!goal;$("xph").textContent=goal?r.name:(r.dir==="i"?t_("Вернуть долг"):t_("Мне вернули"))+": "+r.who;
+  $("xpi").textContent=goal?t_("Накоплено")+": "+rub(paid(id)):t_("Осталось вернуть")+": "+rub(debtLeft({...r,id}))+". "+t_("Можно вернуть частями.");
+  $("xpa").value=goal?"":String(debtLeft({...r,id})).replace(".",",");$("xpd").value=today();$("xpc").value=r.acc||"";if($("xpc").selectedIndex<0)$("xpc").value="";$("xpe").textContent="";
+  $("xp").hidden=false;$("xpa").focus();$("xpa").select()}
+const closePay=()=>{$("xp").hidden=true;payRef=null};
+$("xpp").onclick=()=>setMinus(false);$("xpm").onclick=()=>setMinus(true);$("xpx").onclick=closePay;$("xp").onclick=e=>{if(e.target===$("xp"))closePay()};
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("xp").hidden)closePay();if(!$("xo").hidden)closePhoto()});
+$("xpf").onsubmit=e=>{e.preventDefault();const r=items[payRef];if(!r)return closePay();const a=calc($("xpa").value),err=m=>{$("xpe").textContent=m;$("xpa").focus()};
+  if(!(a>0))return err(t_("Введите сумму больше нуля"));
+  if(r.k==="debt"&&a>debtLeft({...r,id:payRef}))return err(t_("Это больше остатка долга")+": "+rub(debtLeft({...r,id:payRef})));
+  if(r.k==="goal"&&payMinus&&a>paid(payRef))return err(t_("Столько ещё не накоплено")+": "+rub(paid(payRef)));
+  const was=paid(payRef),id=payRef;
+  put(nid("y"),{k:"pay",ref:id,amt:payMinus?-a:a,date:$("xpd").value||today(),acc:$("xpc").value,ts:Date.now()});closePay();
+  if(r.k==="debt"&&!debtLeft({...r,id}))toast(t_("Долг закрыт"));
+  if(r.k==="goal"&&was<r.amt&&paid(id)>=r.amt)toast(t_("Цель достигнута")+": "+r.name)};
+
+/* ---------- долги ---------- */
+let dDir="me",editDebt=null;
+function setDir(d){dDir=d;$("xdm").classList.toggle("on",d==="me");$("xdi").classList.toggle("on",d==="i");$("xdwl").textContent=t_(d==="i"?"Кому должен":"Кто должен")}
+$("xdm").onclick=()=>setDir("me");$("xdi").onclick=()=>setDir("i");$("xdd").value=today();
+function endDebt(){editDebt=null;editing("xdf",false,"Новый долг","xdh","xds","xdx");["xdw","xda","xde","xdn"].forEach(i=>$(i).value="");$("xdd").value=today();$("xdc").value=""}
+$("xdx").onclick=endDebt;
+$("xdf").onsubmit=e=>{e.preventDefault();const who=$("xdw").value.trim(),amt=needAmt($("xda"));if(!who||!amt)return;const old=items[editDebt];
+  put(old?editDebt:nid("d"),{k:"debt",dir:dDir,who,amt,date:$("xdd").value||today(),due:$("xde").value||"",acc:$("xdc").value,note:$("xdn").value.trim(),ts:old?.ts||Date.now()});endDebt()};
+$("xdl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.x){if(editDebt===b.dataset.x)endDebt();delTree(b.dataset.x,t_("Долг удалён"))}
+  const d=items[b.dataset.e];if(!d)return;editDebt=b.dataset.e;setDir(d.dir);$("xdw").value=d.who;$("xda").value=String(d.amt).replace(".",",");$("xdd").value=d.date;$("xde").value=d.due||"";$("xdc").value=d.acc||"";$("xdn").value=d.note||"";
+  editing("xdf",true,"Изменить долг","xdh","xds","xdx")});
+function renderDebts(){const td=today(),D=all("debt").map(d=>({...d,left:debtLeft(d)})).sort((a,b)=>(!a.left-!b.left)||(a.due||"9999").localeCompare(b.due||"9999")||a.ts-b.ts);
+  if(!D.length)return $("xdl").innerHTML=`<div class="empty">${esc(t_("Долгов нет. Запишите, кто должен вам или кому должны вы."))}</div>`;
+  const sum=k=>D.filter(d=>d.dir===k).reduce((s,d)=>s+d.left,0);
+  $("xdl").innerHTML=`<div class="tot2"><div><small>${esc(t_("Мне должны"))}</small><div class="mid inc">${rub(sum("me"))}</div></div><div><small>${esc(t_("Я должен"))}</small><div class="mid exp">${rub(sum("i"))}</div></div></div>`+
+  D.map(d=>{const late=d.left&&d.due&&d.due<td,p=d.amt-d.left;
+    return `<div class="pl${d.left?"":" closed"}"><div class="h"><span class="t">${esc(d.who)}</span><span class="num">${d.left?rub(d.left):esc(t_("Закрыт"))+" ✓"}</span></div>
+    <div class="s${late?" late":""}">${esc(t_(d.dir==="i"?"Я должен":"Мне должны"))} · ${d.due?esc(t_(late?"Просрочено: ":"Вернуть до "))+esc(dShort(d.due)):esc(t_("без срока"))}</div>
+    ${d.note?`<div class="s">${esc(d.note)}</div>`:""}
+    ${p>0?`<div class="bar"><i style="width:${p/d.amt*100}%"></i></div><div class="s">${esc(t_("Возвращено"))} <span class="num">${rub(p)}</span> ${esc(t_("из"))} <span class="num">${rub(d.amt)}</span></div>`:""}
+    ${history_(d.id)}<div class="ft">${d.left?`<button class="ghost" type="button" data-p="${esc(d.id)}">${esc(t_(d.dir==="i"?"Вернуть":"Мне вернули"))}</button>`:""}${ACTS(d.id)}</div></div>`}).join("")}
+
+/* ---------- цели ---------- */
+let editGoal=null;
+function endGoal(){editGoal=null;editing("xgf",false,"Новая цель","xgh","xgo","xgx");["xgn","xga","xgs","xge"].forEach(i=>$(i).value="");$("xgsw").hidden=false}
+$("xgx").onclick=endGoal;
+$("xgf").onsubmit=e=>{e.preventDefault();const name=$("xgn").value.trim(),amt=needAmt($("xga"));if(!name||!amt)return;const old=items[editGoal],id=old?editGoal:nid("g"),st=calc($("xgs").value);
+  put(id,{k:"goal",name,amt,due:$("xge").value||"",ts:old?.ts||Date.now()});
+  if(!old&&st>0)put(nid("y"),{k:"pay",ref:id,amt:st,date:today(),acc:"",ts:Date.now()});endGoal()};
+$("xgl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.x){if(editGoal===b.dataset.x)endGoal();delTree(b.dataset.x,t_("Цель удалена"))}
+  const g=items[b.dataset.e];if(!g)return;editGoal=b.dataset.e;$("xgn").value=g.name;$("xga").value=String(g.amt).replace(".",",");$("xge").value=g.due||"";$("xgsw").hidden=true;
+  editing("xgf",true,"Изменить цель","xgh","xgo","xgx")});
+function renderGoals(){const td=today(),G=all("goal").sort((a,b)=>a.ts-b.ts);
+  $("xgl").innerHTML=G.length?G.map(g=>{const s=paid(g.id),left=r2(g.amt-s),pc=Math.max(0,Math.min(100,Math.floor(s/g.amt*100)));let tip="";
+    if(left>0&&g.due){const a=parse(td),b=parse(g.due),m=Math.max(1,(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth());
+      tip=g.due<td?`<div class="s late">${esc(t_("Срок прошёл: "))}${esc(dShort(g.due))}</div>`:`<div class="s">${esc(t_("Чтобы успеть к"))} ${esc(parse(g.due).toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"}))}: <span class="num">${rub(Math.ceil(left/m))}</span> ${esc(t_("в месяц"))}</div>`}
+    return `<div class="pl"><div class="h"><span class="t">${esc(g.name)}</span><span class="num" style="filter:none">${pc}%</span></div><div class="bar" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(g.name)}"><i style="width:${pc}%"></i></div>
+    <div class="s"><span class="num">${rub(s)}</span> ${esc(t_("из"))} <span class="num">${rub(g.amt)}</span> · ${left>0?esc(t_("осталось"))+` <span class="num">${rub(left)}</span>`:esc(t_("Цель достигнута"))+" ✓"}</div>${tip}
+    ${history_(g.id,true)}<div class="ft"><button class="ghost" type="button" data-p="${esc(g.id)}">${esc(t_("Отложить или снять"))}</button>${ACTS(g.id)}</div></div>`}).join("")
+    :`<div class="empty">${esc(t_("Целей пока нет. Добавьте первую: например, на отпуск."))}</div>`}
+
+/* ---------- регулярные платежи ---------- */
+let rType="out",editReg=null;
+const onDay=(y,m,day)=>fmtD(new Date(y,m,Math.min(day,new Date(y,m+1,0).getDate())));
+const nextMonth=(s,day)=>{const d=parse(s);return onDay(d.getFullYear(),d.getMonth()+1,day)};
+function setRType(t){rType=t;$("xro").classList.toggle("on",t==="out");$("xri").classList.toggle("on",t==="in");regCats()}
+const regCats=()=>setOpts($("xrc"),`<option value="">${esc(t_("Без статьи"))}</option>`+catList(rType).map(c=>`<option value="${esc(c.name)}">${esc(t_(c.name))}</option>`).join(""));
+$("xro").onclick=()=>setRType("out");$("xri").onclick=()=>setRType("in");
+function endReg(){editReg=null;editing("xrf",false,"Новый регулярный платёж","xrh","xrs","xrx");["xrn","xra"].forEach(i=>$(i).value="");$("xrd").value=today();$("xrd").min=today()}
+$("xrx").onclick=endReg;
+$("xrf").onsubmit=e=>{e.preventDefault();const name=$("xrn").value.trim(),amt=needAmt($("xra")),nx=$("xrd").value;if(!name||!amt||!nx)return;const old=items[editReg];
+  put(old?editReg:nid("x"),{k:"reg",type:rType,name,amt,cat:$("xrc").value,acc:$("xrk").value,next:nx,day:old&&old.next===nx?old.day:parse(nx).getDate(),off:old?!!old.off:false,ts:Date.now()});endReg();runReg()};
+$("xrl").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.x){if(editReg===b.dataset.x)endReg();const id=b.dataset.x,body=items[id];del(id);toast(t_("Платёж удалён, прошлые записи сохранены"),()=>put(id,body));return}
+  if(b.dataset.o){const r=items[b.dataset.o];let nx=r.next;/* пропущенное за время паузы не записываем */if(r.off)while(nx<today())nx=nextMonth(nx,r.day);put(b.dataset.o,{...r,off:!r.off,next:nx,ts:Date.now()});runReg();return}
+  const r=items[b.dataset.e];if(!r)return;editReg=b.dataset.e;setRType(r.type);$("xrn").value=r.name;$("xra").value=String(r.amt).replace(".",",");$("xrd").min="";$("xrd").value=r.next;
+  $("xrc").value=r.cat||"";if($("xrc").selectedIndex<0)$("xrc").value="";$("xrk").value=r.acc||"";if($("xrk").selectedIndex<0)$("xrk").value="";
+  editing("xrf",true,"Изменить платёж","xrh","xrs","xrx")};
+/* записывает наступившие платежи. Номер записи зависит от платежа и даты, поэтому два устройства не создадут дубль */
+function runReg(){if(!regOK)return;const td=today();let n=0;
+  all("reg").forEach(({id,...r})=>{if(r.off||!r.next||r.next>td)return;let nx=r.next;
+    for(let i=0;i<120&&nx<=td;i++){const tid="t-"+id.slice(2)+"d"+nx.replace(/-/g,"");
+      if(!items[tid]){put(tid,{k:"tx",type:r.type,amt:r.amt,cat:r.cat||"",note:r.name,date:nx,acc:r.acc||"",reg:id,ts:Date.now()+n});n++}
+      nx=nextMonth(nx,r.day)}
+    put(id,{...r,next:nx,ts:Date.now()})});
+  if(n)toast(t_("Записано регулярных платежей")+": "+n)}
+function renderRegs(){const R=all("reg").sort((a,b)=>(!!a.off-!!b.off)||a.next.localeCompare(b.next));
+  if(!R.length)return $("xrl").innerHTML=`<div class="empty">${esc(t_("Платежей пока нет. Добавьте аренду, интернет или зарплату."))}</div>`;
+  const sum=k=>R.filter(r=>r.type===k&&!r.off).reduce((s,r)=>s+r.amt,0);
+  $("xrl").innerHTML=`<div class="tot2"><div><small>${esc(t_("Расходы в месяц"))}</small><div class="mid exp">${rub(sum("out"))}</div></div><div><small>${esc(t_("Доходы в месяц"))}</small><div class="mid inc">${rub(sum("in"))}</div></div></div>`+
+  R.map(r=>`<div class="pl${r.off?" off":""}"><div class="h"><span class="t">${esc(r.name)}</span><span class="num">${r.type==="in"?"+":"−"}${rub(r.amt)}</span></div>
+    <div class="s">${r.off?esc(t_("На паузе")):esc(t_("Следующий"))+": "+esc(dShort(r.next))}${r.cat?" · "+esc(t_(r.cat)):""}${r.acc?" · "+esc(accName(r.acc)):""}</div>
+    <div class="ft"><button class="ghost" type="button" data-o="${esc(r.id)}">${esc(t_(r.off?"Возобновить":"Пауза"))}</button>${ACTS(r.id)}</div></div>`).join("")}
+function renderPlans(){const C=`<option value="">${esc(t_("Не менять остаток"))}</option>`+accs().map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
+  setOpts($("xdc"),C);setOpts($("xpc"),C);setOpts($("xrk"),C.replace(esc(t_("Не менять остаток")),esc(t_("Без карты"))));regCats();renderDebts();renderGoals();renderRegs()}
+endReg();
+
+/* ---------- прогноз до конца месяца ----------
+   Свободные деньги = остаток на картах (или доходы минус расходы месяца, если карт нет)
+   + регулярные доходы − регулярные расходы − мои долги со сроком до конца месяца. */
+function renderForecast(){const td=today(),m=td.slice(0,7),el=+td.slice(8),[y,mo]=m.split("-").map(Number),last=new Date(y,mo,0).getDate(),end=m+"-"+pad(last),left=last-el+1;
+  const A=accs(),T=all("tx"),sg=t=>(t.type==="in"?1:t.type==="out"?-1:0)*(Number(t.amt)||0);
+  if(!A.length&&!T.some(t=>String(t.date).startsWith(m)))return $("xfc").innerHTML=`<div class="empty">${esc(t_("Добавьте карту с остатком или доход за этот месяц, и здесь появится прогноз."))}</div>`;
+  /* операции, записанные заранее на следующие месяцы, в этом месяце не считаем */
+  const base=A.length?A.reduce((s,a)=>s+accBal(a),0)-T.filter(t=>t.date>end&&A.some(a=>a.id===t.acc)).reduce((s,t)=>s+sg(t),0):T.filter(t=>String(t.date).startsWith(m)).reduce((s,t)=>s+sg(t),0);
+  let ro=0,ri=0;all("reg").forEach(r=>{if(r.off)return;for(let nx=r.next,i=0;i<120&&nx<=end;i++,nx=nextMonth(nx,r.day))r.type==="in"?ri+=r.amt:ro+=r.amt});
+  const md=all("debt").filter(d=>d.dir==="i"&&d.due&&d.due<=end).reduce((s,d)=>s+debtLeft(d),0),free=r2(base+ri-ro-md),day=free/left,shown=day>=100?Math.floor(day):Math.floor(day*100)/100;
+  const row=(n,v,s)=>v?`<div class="fcl"><span>${esc(t_(n))}</span><span class="num">${s}${rub(v)}</span></div>`:"",until=dShort(end);
+  const spent=T.filter(t=>t.type==="out"&&!t.reg&&String(t.date).startsWith(m)&&t.date<=td).reduce((s,t)=>s+(Number(t.amt)||0),0),pace=spent/el,proj=free-pace*(left-1);
+  $("xfc").innerHTML=`<div class="fcv num" style="text-align:left;white-space:normal">${free>0?rub(shown):rub(0)}</div>
+    <div class="s hint" style="margin:0 0 10px">${free>0?esc(t_("чтобы не уйти в минус до"))+" "+esc(until):`<b style="color:var(--mag)">${esc(t_("До конца месяца не хватает"))} <span class="num">${rub(-free)}</span></b>`} · ${esc(t_("осталось дней"))}: ${left}</div>`+
+    `<div class="fcl"><span>${esc(t_(A.length?"Сейчас на картах":"Доходы минус расходы"))}</span><span class="num">${rub(base)}</span></div>`+row("Регулярные доходы впереди",ri,"+")+row("Регулярные платежи впереди",ro,"−")+row("Вернуть долги",md,"−")+
+    (el>=3&&spent>0&&left>1?`<p class="fcn">${esc(t_("Сейчас вы тратите в среднем"))} <b class="num">${rub(Math.round(pace))}</b> ${esc(t_("в день"))}. ${esc(t_(proj>=0?"Если так продолжать, к концу месяца останется":"Если так продолжать, к концу месяца не хватит"))} <b class="num">${rub(Math.round(Math.abs(proj)))}</b>.</p>`:"")}
+
+/* ---------- график по месяцам ---------- */
+let yTable=false;
+const short=n=>{const f=(v,u)=>v.toLocaleString("ru-RU",{maximumFractionDigits:1})+(u?" "+t_(u):"");return n>=1e9?f(n/1e9,"млрд"):n>=1e6?f(n/1e6,"млн"):n>=1e4?f(n/1e3,"тыс."):f(n)};
+const niceMax=v=>{if(!(v>0))return 0;const p=10**Math.floor(Math.log10(v));return[1,1.2,1.6,2,3,4,5,6,8,10].map(k=>k*p).find(k=>k>=v)||10*p};
+function yearData(y){const D=Array.from({length:12},()=>({i:0,o:0}));all("tx").forEach(t=>{const d=String(t.date);if(d.slice(0,4)!==y||t.type==="tr")return;const m=D[+d.slice(5,7)-1];if(m)m[t.type==="in"?"i":"o"]+=Number(t.amt)||0});return D}
+const mName=m=>(LANG==="ru"?MN:MNL[LANG])[m];
+function yearRead(m){const y=ym.slice(0,4),d=yearData(y)[m];if($("xrdx"))$("xrdx").innerHTML=`<b>${esc(mName(m))} ${y}</b><span>${esc(t_("Доходы"))}</span> <span class="num" style="color:var(--ink)">${rub(d.i)}</span><br><span>${esc(t_("Расходы"))}</span> <span class="num" style="color:var(--ink)">${rub(d.o)}</span><br><span>${esc(t_("Разница"))}</span> <span class="num" style="color:var(--ink)">${rub(d.i-d.o)}</span>`}
+function renderYear(){const y=ym.slice(0,4),D=yearData(y),mx=niceMax(Math.max(...D.map(d=>Math.max(d.i,d.o)))),cur=+ym.slice(5)-1;$("xyl").textContent=y;$("xyt").hidden=!mx;$("xyt").textContent=t_(yTable?"Показать графиком":"Показать таблицей");
+  if(!mx)return $("xyc").innerHTML=`<div class="empty">${esc(t_("За этот год записей нет"))}</div>`;
+  if(yTable){const I=D.reduce((s,d)=>s+d.i,0),O=D.reduce((s,d)=>s+d.o,0),n=v=>rub(v).slice(0,-CUR.length-1),tr_=(h,d)=>`<th scope="row">${esc(h)}</th><td class="num">${n(d.i)}</td><td class="num">${n(d.o)}</td><td class="num">${n(d.i-d.o)}</td>`;
+    return $("xyc").innerHTML=`<table class="ytab"><thead><tr><th>${esc(CUR)}</th><th>${esc(t_("Доходы"))}</th><th>${esc(t_("Расходы"))}</th><th>${esc(t_("Разница"))}</th></tr></thead><tbody>${D.map((d,m)=>d.i||d.o?`<tr>${tr_(mName(m).slice(0,3),d)}</tr>`:"").join("")}</tbody><tfoot><tr>${tr_(t_("Итого"),{i:I,o:O})}</tr></tfoot></table>`}
+  const bar=(v,c)=>`<i style="height:${v/mx*100}%;background:var(--${c})"></i>`;
+  $("xyc").innerHTML=`<div class="leg"><span><i style="background:var(--cin)"></i>${esc(t_("Доходы"))}</span><span><i style="background:var(--cout)"></i>${esc(t_("Расходы"))}</span></div><div class="rd" id="xrdx" aria-live="polite"></div>
+    <div class="plot"><div class="yax"><span class="num" style="top:0">${short(mx)}</span><span class="num" style="top:50%">${short(mx/2)}</span><span style="top:100%">0</span></div>
+    <div class="bars">${D.map((d,m)=>`<button type="button" data-m="${m}" aria-pressed="${m===cur}" aria-label="${esc(mName(m))}: ${esc(t_("Доходы"))} ${esc(rub(d.i))}, ${esc(t_("Расходы"))} ${esc(rub(d.o))}">${bar(d.i,"cin")}${bar(d.o,"cout")}</button>`).join("")}</div>
+    <div class="xax" aria-hidden="true">${D.map((d,m)=>`<span class="${m===cur?"on":""}">${esc(mName(m).slice(0,3))}</span>`).join("")}</div></div>`;yearRead(cur)}
+$("xyp").onclick=()=>shift(-12);$("xyn").onclick=()=>shift(12);$("xyt").onclick=()=>{yTable=!yTable;renderYear()};
+["pointerover","focusin"].forEach(n=>$("xyc").addEventListener(n,e=>{const b=e.target.closest("[data-m]");if(b)yearRead(+b.dataset.m)}));
+$("xyc").addEventListener("pointerleave",()=>yearRead(+ym.slice(5)-1));
+$("xyc").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;from=to="";ym=ym.slice(0,5)+pad(+b.dataset.m+1);render();$("xyc").querySelector(`[data-m="${b.dataset.m}"]`)?.focus({preventScroll:true})});
+
 /* ---------- резервная копия ---------- */
-const backup=()=>JSON.stringify({app:"koshelek",v:1,saved:new Date().toISOString(),items},null,1);
-$("ex").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([backup()],{type:"application/json"}));
+const backup=photos=>JSON.stringify({app:"koshelek",v:1,saved:new Date().toISOString(),items,photos},null,1);
+$("ex").onclick=async()=>{try{const ph=await allPhotos(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([backup(ph)],{type:"application/json"}));
   a.download="koshelek-"+today()+".json";document.body.appendChild(a);a.click();a.remove();$("dm").textContent=t_("Файл сохранён в загрузки.")}
   catch(e){$("dm").textContent=t_("Скачать не получилось, используйте «Скопировать копию».")}};
 $("exc").onclick=async()=>{try{await navigator.clipboard.writeText(backup());$("dm").textContent=t_("Копия в буфере обмена. Вставьте её в заметку или файл.")}catch(e){$("dm").textContent=t_("Не удалось скопировать.")}};
@@ -913,19 +1231,20 @@ $("im").onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{const d=JSON.parse(await f.text());const it=d&&d.items;if(!it||typeof it!=="object")throw 0;
     let n=0;for(const[id,v]of Object.entries(it)){if(!/^[a-z]-[a-z0-9]+$/.test(id)||!v||typeof v!=="object")continue;
       if(!items[id]||(v.ts||0)>=(items[id].ts||0)){await put(id,v);n++}}
+    for(const[id,v]of Object.entries(d.photos||{}))if(/^p-[a-z0-9]+$/.test(id)&&isPhoto(v)&&Object.values(items).some(x=>x&&x.photo===id))await savePhoto(id,v);
     $("dm").textContent=t_("Загружено записей:")+" "+n+". "+t_("Существующие данные сохранены.")}
   catch(err){$("dm").textContent=t_("Это не похоже на файл копии приложения.")}
   e.target.value=""};
 
 /* ---------- вкладки ---------- */
-const TABS=["money","acc","task","rem","prof"],HASH={money:"money",acc:"cards",task:"tasks",rem:"reminders",prof:"account"};
+const TABS=["money","acc","plan","task","rem","prof"],HASH={money:"money",acc:"cards",plan:"plans",task:"tasks",rem:"reminders",prof:"account"};
 function tab(n){TABS.forEach(t=>{$("t-"+t).setAttribute("aria-selected",t===n);$("v-"+t).hidden=t!==n});
   try{history.replaceState(null,"","#"+HASH[n])}catch(e){}}
 TABS.forEach(t=>$("t-"+t).onclick=()=>tab(t));
 $("goadd").onclick=()=>{tab("prof");$("af").scrollIntoView({behavior:"smooth",block:"start"});$("an").focus()};
 const h=TABS.find(t=>"#"+HASH[t]===location.hash);if(h)tab(h);
 
-function render(){accOpts();catOpts();chips();renderMoney();renderAcc();renderCardsTotal();renderTasks();renderRem();
+function render(){accOpts();catOpts();chips();renderMoney();renderAcc();renderCardsTotal();renderTasks();renderRem();renderForecast();renderYear();renderPlans();
   if(LANG!=="ru")["cats","cb","feed","al","board","rl","fc","fy"].forEach(id=>tr($(id)))}
 $("lng").onchange=()=>{LANG=$("lng").value;setPref("lang",LANG);location.reload()};
 $("cur").onchange=()=>{CUR=$("cur").value;setPref("cur",CUR);render()};
@@ -967,7 +1286,7 @@ $("rsnz").onclick=()=>{const r=items[ringing];$("ring").hidden=true;ringing=null
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAlarms()});
 
 applyLook();greet();applyLang();setMe("");setKind("out");render();init();ntfState();
-setInterval(()=>{renderRem();renderTasks()},60000);
+setInterval(()=>{renderRem();renderTasks();renderForecast();runReg()},60000);
 setInterval(checkAlarms,15000);setTimeout(checkAlarms,3000);
 addEventListener("online",()=>status(fbCol?t_("Синхронизация…"):t_("Сохранено на этом устройстве")));
 addEventListener("offline",()=>status(t_("Офлайн · всё сохранено на устройстве")));
