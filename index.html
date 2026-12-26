@@ -313,6 +313,15 @@ body.snow .snowfall{display:block}
 .ytab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.ytab th{font-weight:500;color:var(--mute);text-align:right;padding:4px 0}.ytab th:first-child{text-align:left}
 .ytab td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}.ytab tfoot td,.ytab tfoot th{font-weight:700;color:var(--ink);border-top:2px solid var(--line)}
 @media(max-width:600px){.tabs button>span,.me .ml{font-size:10px}.xax{font-size:9px}}
+/* время намаза: кнопка в углу шапки и расписание на день */
+.nmz{display:flex;align-items:center;gap:9px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:5px 12px 5px 10px;min-height:46px;cursor:pointer;text-align:left;font:500 12px/1.25 "Red Hat Text",system-ui,sans-serif;backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass)}
+.nmz:hover{border-color:color-mix(in srgb,var(--mag) 50%,transparent)}.nmz svg{flex:none;color:var(--mag)}
+.nmz b{display:block;font:700 15px/1.25 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.nmz span span{color:var(--mute);white-space:nowrap}
+.nmh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}.nmh b{text-align:center}.nmh button{background:var(--chip);border:0;color:var(--ink);width:44px;height:44px;border-radius:12px;font-size:20px;cursor:pointer;flex:none}
+.nml{list-style:none;margin:0;padding:0}.nml li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 12px;border-radius:12px;font-size:17px}
+.nml li b{font:700 19px "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}.nml li.sun,.nml li.past{color:var(--mute)}.nml li.sun{font-size:15px}.nml li.sun b{font-size:16px}
+.nml li.next{background:color-mix(in srgb,var(--mag) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mag) 45%,transparent)}.nml li small{color:var(--mute);margin-left:8px;font-size:13px}
+@media(max-width:600px){.nmz{padding:4px 10px}.nmz svg{display:none}.top{gap:10px 8px}.top h1{font-size:22px}}
 </style>
 </head>
 <body>
@@ -333,6 +342,7 @@ body.snow .snowfall{display:block}
 <div class="content">
 <div class="band"><div class="wrap">
   <div class="top"><div class="hello"><small id="greet"></small><h1>Мой кошелёк</h1><span class="status" id="st">Загрузка…</span></div>
+    <button class="nmz" id="nmz" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/></svg><span><b id="nmt"></b><span id="nmc"></span></span></button>
     <button class="eye" id="eye" type="button" aria-pressed="false" aria-label="Скрыть суммы" title="Скрыть суммы"></button>
     <div class="mon"><button id="pm" aria-label="Предыдущий месяц">‹</button><span id="ml"></span><button id="nm" aria-label="Следующий месяц">›</button></div>
   </div>
@@ -542,6 +552,10 @@ body.snow .snowfall{display:block}
   <p class="hint late" id="xpe" role="alert" style="color:var(--mag)"></p>
   <div class="row2" style="margin-top:14px"><button class="go" style="margin:0">Сохранить</button><button class="ghost" type="button" id="xpx" style="min-height:50px">Отмена</button></div></form></div>
 <div class="ring" id="xo" hidden role="dialog" aria-modal="true" aria-label="Фото чека"><div class="ringbox calm photobox"><img id="xoi" alt="Фото чека" hidden><p class="empty" id="xom"></p><button class="ghost" type="button" id="xox" style="width:100%;min-height:48px">Закрыть</button></div></div>
+<div class="ring" id="nmd" hidden role="dialog" aria-modal="true" aria-labelledby="nmdh"><div class="ringbox calm"><h2 id="nmdh">Время намаза, Ташкент</h2>
+  <div class="nmh"><button type="button" id="nmp" aria-label="Предыдущий день">‹</button><b id="nmday"></b><button type="button" id="nmn" aria-label="Следующий день">›</button></div>
+  <ul class="nml" id="nml"></ul><p class="hint">Рассчитано на устройстве, работает без интернета. Аср по ханафитскому мазхабу. С расписанием вашей мечети возможна разница в 1–2 минуты.</p>
+  <button class="ghost" type="button" id="nmx" style="width:100%;min-height:48px;margin-top:14px">Закрыть</button></div></div>
 <div class="ring" id="ring" hidden role="alertdialog" aria-live="assertive">
   <div class="ringbox"><div class="ringt">Напоминание</div><div class="ringx" id="ringx"></div><div class="ringw" id="ringw"></div>
   <div class="row2"><button class="go" style="margin:0" id="rdone">Готово</button><button class="ghost" id="rsnz" style="min-height:50px">Отложить на 10 минут</button></div></div>
@@ -1285,7 +1299,38 @@ $("rsnz").onclick=()=>{const r=items[ringing];$("ring").hidden=true;ringing=null
   if(r){const d=new Date(Date.now()+10*60000);put(r.id,{...r,date:fmtD(d),time:pad(d.getHours())+":"+pad(d.getMinutes())})}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAlarms()});
 
-applyLook();greet();applyLang();setMe("");setKind("out");render();init();ntfState();
+/* ---------- время намаза в Ташкенте ----------
+   Считается по положению солнца, поэтому работает без интернета и на любой год.
+   Параметры подобраны по расписанию Ташкента namoz-vaqti.uz за 2026–2027 (расхождение до 1 минуты):
+   бомдод и хуфтон при солнце на 15,5° под горизонтом, аср по ханафитскому мазхабу, шом через 4 минуты после захода.
+   Дата и время всегда ташкентские (UTC+5), даже если часы устройства в другом поясе. */
+const NMZ=["Бомдод","Восход","Пешин","Аср","Шом","Хуфтон"],TZ=5*36e5,DAY=864e5;
+function sunAt(ms){const R=Math.PI/180,d=ms/DAY-10957.5,g=(357.529+.98560028*d)*R,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*d)*R;
+  let eq=q/15-Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;eq-=24*Math.round(eq/24);return [Math.asin(Math.sin(e)*Math.sin(L)),eq]}
+/* day — номер ташкентских суток от 1970-01-01; возвращает шесть моментов (мс), округлённых до минуты */
+function namaz(day){const R=Math.PI/180,la=41.31*R,lon=69.24,mid=day*DAY-TZ;
+  const at=(f,side,add=0)=>{let h=12;for(let i=0;i<4;i++){const [D,eq]=sunAt(mid+h*36e5),noon=17-lon/15-eq;
+    h=side?noon+side*Math.acos((Math.sin(f(D))-Math.sin(la)*Math.sin(D))/(Math.cos(la)*Math.cos(D)))/R/15:noon}
+    return mid+(Math.round(h*60)+add)*60000};
+  return [at(()=>-15.5*R,-1),at(()=>-.833*R,-1),at(null,0),at(D=>Math.atan(1/(2+Math.tan(la-D))),1),at(()=>-.833*R,1,4),at(()=>-15.5*R,1)]}
+const tDay=()=>Math.floor((Date.now()+TZ)/DAY),tHM=ms=>new Date(ms+TZ).toISOString().slice(11,16);
+function nextNamaz(){const now=Date.now(),d=tDay();for(const k of [d,d+1]){const T=namaz(k),i=T.findIndex((t,n)=>n!==1&&t>now);if(i>=0)return {day:k,i,t:T[i]}}}
+function leftTxt(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return t_("через")+" "+(h?h+" "+t_("ч")+(m%60?" ":""):"")+(m%60||!h?m%60+" "+t_("мин"):"")}
+let nmOff=0;
+function renderNamaz(){const n=nextNamaz(),a=t_(NMZ[n.i])+" "+tHM(n.t),b=leftTxt(n.t-Date.now());
+  if($("nmt").textContent!==a)$("nmt").textContent=a;if($("nmc").textContent!==b)$("nmc").textContent=b;
+  $("nmz").setAttribute("aria-label",t_("Время намаза, Ташкент")+": "+a+", "+b);$("nmz").title=t_("Время намаза, Ташкент");
+  if($("nmd").hidden)return;
+  const day=tDay()+nmOff,now=Date.now();$("nmday").textContent=(nmOff===0?t_("Сегодня")+", ":nmOff===1?t_("Завтра")+", ":"")+dLong(new Date(day*DAY).toISOString().slice(0,10));
+  $("nml").innerHTML=namaz(day).map((t,i)=>{const nx=day===n.day&&i===n.i;return `<li class="${i===1?"sun ":""}${nx?"next":t<=now?"past":""}"><span>${t_(NMZ[i])}${nx?`<small>${b}</small>`:""}</span><b>${tHM(t)}</b></li>`}).join("")}
+const nmClose=()=>{$("nmd").hidden=true;$("nmz").focus()};
+$("nmz").onclick=()=>{nmOff=0;$("nmd").hidden=false;renderNamaz();$("nmx").focus()};
+$("nmp").onclick=()=>{nmOff--;renderNamaz()};$("nmn").onclick=()=>{nmOff++;renderNamaz()};$("nmx").onclick=nmClose;
+$("nmd").onclick=e=>{if(e.target===$("nmd"))nmClose()};
+$("nmd").onkeydown=e=>{if(e.key==="Escape")nmClose()};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderNamaz()});setInterval(renderNamaz,5000);
+
+applyLook();greet();applyLang();renderNamaz();setMe("");setKind("out");render();init();ntfState();
 setInterval(()=>{renderRem();renderTasks();renderForecast();runReg()},60000);
 setInterval(checkAlarms,15000);setTimeout(checkAlarms,3000);
 addEventListener("online",()=>status(fbCol?t_("Синхронизация…"):t_("Сохранено на этом устройстве")));

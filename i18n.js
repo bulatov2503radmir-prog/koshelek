@@ -135,5 +135,19 @@ window.I18N = {
 "Фото чека":["Receipt photo","Chek rasmi"],"Прикрепить фото":["Attach photo","Rasm biriktirish"],"Заменить фото":["Replace photo","Rasmni almashtirish"],"Готовлю фото…":["Preparing photo…","Rasm tayyorlanmoqda…"],"Закрыть":["Close","Yopish"],
 "Фото сохранено только на этом устройстве":["Photo is saved only on this device","Rasm faqat shu qurilmada saqlandi"],"Не удалось сохранить фото на устройстве":["Couldn’t save the photo on the device","Rasmni qurilmada saqlab bo‘lmadi"],
 "Фото пока нет на этом устройстве. Подключитесь к интернету и попробуйте снова.":["This photo isn’t on this device yet. Connect to the internet and try again.","Bu rasm hali shu qurilmada yo‘q. Internetga ulanib, qayta urinib ko‘ring."],
-"Дата;Тип;Статья;Сумма;Карта;На карту;Комментарий":["Date;Type;Category;Amount;Card;To card;Comment","Sana;Turi;Modda;Summa;Karta;Kartaga;Izoh"]
+"Дата;Тип;Статья;Сумма;Карта;На карту;Комментарий":["Date;Type;Category;Amount;Card;To card;Comment","Sana;Turi;Modda;Summa;Karta;Kartaga;Izoh"],
+"Время намаза, Ташкент":["Prayer times, Tashkent","Namoz vaqtlari, Toshkent"],
+"Бомдод":["Fajr","Bomdod"],
+"Восход":["Sunrise","Quyosh"],
+"Пешин":["Dhuhr","Peshin"],
+"Аср":["Asr","Asr"],
+"Шом":["Maghrib","Shom"],
+"Хуфтон":["Isha","Xufton"],
+"через":["in","qoldi:"],
+"ч":["h","soat"],
+"мин":["min","daq"],
+"Завтра":["Tomorrow","Ertaga"],
+"Предыдущий день":["Previous day","Oldingi kun"],
+"Следующий день":["Next day","Keyingi kun"],
+"Рассчитано на устройстве, работает без интернета. Аср по ханафитскому мазхабу. С расписанием вашей мечети возможна разница в 1–2 минуты.":["Calculated on your device, works offline. Asr follows the Hanafi school. Your mosque’s timetable may differ by 1–2 minutes.","Qurilmada hisoblanadi, internetsiz ishlaydi. Asr hanafiy mazhabi bo‘yicha. Masjidingiz jadvalidan 1–2 daqiqa farq qilishi mumkin."]
 };
