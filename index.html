@@ -337,6 +337,25 @@ body.snow .snowfall{display:block}
 .zk .fcl{font-size:15px;padding:6px 0}.zk .fcl.t{border-top:1px solid var(--line);font-weight:700}.zk .fcl.t span{color:var(--ink)}
 .ramb{background:color-mix(in srgb,var(--mag) 16%,transparent);border-radius:14px;padding:12px 14px;margin-top:12px}.ramb b{font:700 20px "Red Hat Display",system-ui,sans-serif}.ramb span{display:block;font-size:14px;color:var(--mute)}
 .ramd summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:40px;display:flex;align-items:center}
+/* итоги года, голос, чек по статьям, импорт, привычки, отметки намаза, кибла */
+.ysb{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;min-height:54px;padding:0 18px;border:0;border-radius:18px;color:#fff;cursor:pointer;font:700 17px "Red Hat Display",system-ui,sans-serif;background:linear-gradient(135deg,var(--mag),color-mix(in srgb,var(--mag) 45%,var(--band)))}
+.say{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:8px;margin-top:12px}.say button{border:0;border-radius:12px;background:var(--chip);color:var(--ink);cursor:pointer;display:grid;place-items:center;min-height:46px}.say button[aria-pressed=true]{background:var(--mag);color:#fff}
+@media(prefers-reduced-motion:no-preference){.say button[aria-pressed=true]{animation:pulse 1.2s ease infinite}@keyframes pulse{50%{opacity:.6}}}
+.spl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 40px;gap:8px;margin-top:8px;align-items:center}
+.wide2{max-width:720px}.bim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+.bio{display:grid;grid-template-columns:24px minmax(0,1fr) auto 150px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.bio.off{opacity:.5}.bio .t{font-weight:600;overflow-wrap:anywhere}.bio .s{font-size:13px;color:var(--mute)}.bio input{width:22px;height:22px;min-height:0;accent-color:var(--mag)}.bio select{min-height:40px;padding:6px 8px;font-size:15px}
+@media(max-width:600px){.bim{grid-template-columns:repeat(2,minmax(0,1fr))}.bio{grid-template-columns:24px minmax(0,1fr) auto}.bio select{grid-column:2/-1}}
+.go:disabled{opacity:.5;cursor:not-allowed}
+.sbl{margin-top:6px}.sbl button{display:flex;gap:8px;align-items:flex-start;width:100%;background:none;border:0;color:var(--ink);font:500 14px/1.35 "Red Hat Text",system-ui,sans-serif;text-align:left;padding:6px 0;min-height:34px;cursor:pointer;overflow-wrap:anywhere}
+.sbl i{flex:none;width:18px;height:18px;border:2px solid var(--mute);border-radius:6px;display:grid;place-items:center;font:700 12px/1 system-ui;color:#fff}.sbl [aria-pressed=true]{color:var(--mute);text-decoration:line-through}.sbl [aria-pressed=true] i{background:var(--grn);border-color:var(--grn)}
+.kst{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;margin-top:8px}
+.hw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}.hw button{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:12px;padding:6px 0;min-height:54px;cursor:pointer}.hw small{display:block;font:500 12px "Red Hat Text",system-ui,sans-serif;color:var(--mute)}.hw b{font:700 16px "Red Hat Display",system-ui,sans-serif}
+.hw .td{border-color:var(--mag)}.hw [aria-pressed=true]{background:var(--grn);border-color:var(--grn);color:light-dark(#fff,#06281c)}.hw [aria-pressed=true] small{color:inherit}
+.nml li{align-items:center}.nml li>b{margin-left:auto}.mk{display:flex;gap:4px;width:84px;flex:none}.mk button,.st button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);font-size:17px;cursor:pointer}
+.mk [aria-pressed=true]{background:var(--grn);border-color:var(--grn);color:light-dark(#fff,#06281c)}.mk .q[aria-pressed=true]{background:#c77700;border-color:#c77700;color:#fff}
+.nml .st{display:flex;align-items:center;gap:8px}.nml .st b{min-width:44px;text-align:center}.st button{color:var(--ink);background:var(--chip);font-size:20px}.st button:disabled{opacity:.35;cursor:default}
+.qbs{display:block;width:min(240px,70vw);margin:14px auto;color:var(--ink)}.qbs .ar{fill:var(--mag)}.qbs.ok .ar{fill:var(--grn)}
+#nmseg{grid-template-columns:auto auto auto}#nmseg button{padding:0 6px}@media(max-width:600px){#nmseg button{font-size:14px}.nml li small{display:block;margin-left:0}}#bi summary::after{content:"▾";margin-left:6px}
 /* вход по PIN-коду */
 .lock{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);place-items:center;padding:16px;overflow:auto}
 .locked .lock,.lock.open{display:grid}.locked :is(.app,.ring,.toast,.fab){visibility:hidden!important}
@@ -385,6 +404,7 @@ body.snow .snowfall{display:block}
 
 <section id="v-money" class="grid">
   <div>
+    <button class="ysb" id="ysb" type="button" hidden><span></span><span aria-hidden="true">›</span></button>
     <form class="card" id="f">
       <h2 id="fhd">Новая запись</h2>
       <div class="seg s3"><button type="button" class="o on" id="ko">Расход</button><button type="button" class="i" id="ki">Доход</button><button type="button" class="tr" id="kt">Перевод</button></div>
@@ -397,6 +417,7 @@ body.snow .snowfall{display:block}
       <div id="am2w" hidden><label for="am2">Зачислено<span id="am2c"></span></label><input id="am2" inputmode="decimal" placeholder="0" autocomplete="off"></div>
       <div id="catw"><label>Статья</label><div class="chips" id="cats"></div>
         <div class="catnew" id="catnew" hidden><input id="cn" placeholder="Название статьи" maxlength="40" aria-label="Название статьи"><button type="button" class="ghost" id="cnb">Добавить</button><button type="button" class="x" id="cnx" aria-label="Отмена">×</button></div></div>
+      <div id="spw"><div id="spr"></div><p class="hint" id="spi" aria-live="polite" hidden></p><button class="ghost" type="button" id="spb" style="margin-top:10px"></button></div>
       <div class="row2">
         <div><label for="dt">Дата</label><input id="dt" type="date" required></div>
         <div><label for="nt">Комментарий</label><input id="nt" placeholder="необязательно" maxlength="120"></div>
@@ -407,10 +428,10 @@ body.snow .snowfall{display:block}
     <div class="card" style="margin-top:20px"><h2>Можно тратить в день</h2><div id="xfc"></div></div>
     <div class="card cats" style="margin-top:20px"><div class="feedhead"><h2>Куда ушли деньги</h2><button class="ghost" type="button" id="lim">Лимиты</button></div><div id="cb"></div></div>
     <div class="card" style="margin-top:20px"><div class="feedhead"><h2>По месяцам</h2><div class="yr"><button type="button" id="xyp" aria-label="Предыдущий год">‹</button><b id="xyl"></b><button type="button" id="xyn" aria-label="Следующий год">›</button></div></div>
-      <div id="xyc"></div><button class="ghost" type="button" id="xyt" style="margin-top:12px">Показать таблицей</button></div>
+      <div id="xyc"></div><div class="data btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="ghost" type="button" id="xyt">Показать таблицей</button><button class="ghost" type="button" id="yso">Итоги года</button></div></div>
   </div>
   <div class="card">
-    <div class="feedhead"><h2 id="fh">Операции за месяц</h2><button class="ghost" id="cp" type="button">Копировать CSV</button></div>
+    <div class="feedhead"><h2 id="fh">Операции за месяц</h2><button class="ghost" id="bib" type="button">Импорт выписки</button><button class="ghost" id="cp" type="button">Копировать CSV</button></div>
     <div class="flt">
       <div><label for="ff">С даты</label><input id="ff" type="date"></div>
       <div><label for="ft">По дату</label><input id="ft" type="date"></div>
@@ -563,6 +584,8 @@ body.snow .snowfall{display:block}
 </section>
 
 <section id="v-task" hidden>
+  <div class="seg" id="tkseg" style="max-width:420px;margin-bottom:20px"><button type="button" class="on" data-tk="list">Задачи</button><button type="button" data-tk="hab">Привычки</button></div>
+  <div id="tk-list">
   <form class="card" id="kf">
     <h2 id="kh">Новая задача</h2>
     <div class="tbar">
@@ -571,7 +594,9 @@ body.snow .snowfall{display:block}
       <div><label for="kp">Важность</label><select id="kp"><option value="">Обычная</option><option value="1">Важная</option></select></div>
       <button class="go" id="ks">Добавить</button>
     </div>
-    <label for="kn">Подробности</label><input id="kn" placeholder="необязательно" maxlength="300">
+    <div class="row2"><div><label for="kn">Подробности</label><input id="kn" placeholder="необязательно" maxlength="300"></div>
+      <div><label for="krp">Повтор</label><select id="krp"><option value="">Не повторять</option><option value="d">Каждый день</option><option value="w">Каждую неделю</option><option value="m">Каждый месяц</option></select></div></div>
+    <div id="kst"></div><button class="ghost" type="button" id="ksb" style="margin-top:10px">+ Добавить шаг</button>
     <div class="tflt" style="margin-top:14px;border-top:1px solid var(--line);padding-top:4px">
       <div><label for="kq">Поиск</label><input id="kq" type="search" placeholder="по названию и подробностям"></div>
       <div><label for="kfd">Дедлайн</label><select id="kfd"><option value="">Любой</option><option value="late">Просрочено</option><option value="today">Сегодня</option><option value="week">В ближайшие 7 дней</option><option value="month">В этом месяце</option><option value="none">Без дедлайна</option></select></div>
@@ -579,6 +604,12 @@ body.snow .snowfall{display:block}
     </div>
   </form>
   <div class="board" id="board"></div>
+  </div>
+  <div class="grid" id="tk-hab" hidden>
+    <form class="card" id="hf"><h2 id="hfh">Новая привычка</h2><label for="hfn">Что делать каждый день</label><input id="hfn" required maxlength="60" placeholder="Например, читать 20 минут" autocomplete="off">
+      <button class="go" id="hfs">Добавить</button><button class="ghost cancel" type="button" id="hfx" hidden>Отменить изменение</button></form>
+    <div class="card"><h2>Привычки</h2><div id="hl"></div></div>
+  </div>
 </section>
 
 <section id="v-rem" class="grid" hidden>
@@ -606,14 +637,21 @@ body.snow .snowfall{display:block}
   <p class="hint late" id="xpe" role="alert" style="color:var(--mag)"></p>
   <div class="row2" style="margin-top:14px"><button class="go" style="margin:0">Сохранить</button><button class="ghost" type="button" id="xpx" style="min-height:50px">Отмена</button></div></form></div>
 <div class="ring" id="xo" hidden role="dialog" aria-modal="true" aria-label="Фото чека"><div class="ringbox calm photobox"><img id="xoi" alt="Фото чека" hidden><p class="empty" id="xom"></p><button class="ghost" type="button" id="xox" style="width:100%;min-height:48px">Закрыть</button></div></div>
-<div class="ring" id="nmd" hidden role="dialog" aria-modal="true" aria-labelledby="nmdh"><div class="ringbox calm"><h2 id="nmdh">Время намаза, Ташкент</h2>
+<div class="ring" id="nmd" hidden role="dialog" aria-modal="true" aria-labelledby="nmdh"><div class="ringbox calm"><h2 id="nmdh">Намаз</h2>
+  <label for="nmcity">Город</label><select id="nmcity"></select><p class="hint" id="nmcm" role="status" style="margin:4px 0 0"></p>
+  <div class="seg s3" id="nmseg" style="margin-top:12px"><button type="button" class="on" data-nt="t">Время</button><button type="button" data-nt="q">Восполнить</button><button type="button" data-nt="k">Кибла</button></div>
+  <div id="nt-t">
   <div class="nmh"><button type="button" id="nmp" aria-label="Предыдущий день">‹</button><b id="nmday"></b><button type="button" id="nmn" aria-label="Следующий день">›</button></div>
   <ul class="nml" id="nml"></ul>
   <div class="ramb" id="ramb" hidden></div>
-  <details class="ramd"><summary>Даты Рамадана</summary><div class="row2"><div><label for="rams">Первый день поста</label><input id="rams" type="date"></div><div><label for="rame">Последний день</label><input id="rame" type="date"></div></div><p class="hint">Даты посчитаны по календарю и могут сдвинуться на день. Когда их объявят официально, исправьте здесь.</p></details><p class="hint">Рассчитано на устройстве, работает без интернета. Аср по ханафитскому мазхабу. С расписанием вашей мечети возможна разница в 1–2 минуты.</p>
+  <details class="ramd"><summary>Даты Рамадана</summary><div class="row2"><div><label for="rams">Первый день поста</label><input id="rams" type="date"></div><div><label for="rame">Последний день</label><input id="rame" type="date"></div></div><p class="hint">Даты посчитаны по календарю и могут сдвинуться на день. Когда их объявят официально, исправьте здесь.</p></details><p class="hint">✓ намаз совершён, ↺ нужно восполнить. Отмечать можно и прошлые дни.</p><p class="hint" id="nmh2"></p></div>
+  <div id="nt-q" hidden><p class="hint" id="qzs" style="font-size:15px;color:var(--ink)"></p><ul class="nml" id="qzl"></ul><p class="hint">Сюда попадают намазы и дни поста с отметкой ↺. Восполнили: нажмите «−». Старые долги добавьте кнопкой «+».</p></div>
+  <div id="nt-k" hidden><svg class="qbs" id="qbs" viewBox="0 0 200 200" role="img" aria-label="Направление на Мекку"><g id="qbd"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M100 8v12M192 100h-12M100 192v-12M8 100h12" stroke="currentColor" stroke-width="2"/><text x="100" y="38" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">С</text><text x="170" y="106" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">В</text><text x="100" y="178" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">Ю</text><text x="30" y="106" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">З</text><g id="qba"><path class="ar" d="M100 20 118 62 104 57V128H96V57L82 62z"/><rect x="90" y="122" width="20" height="20" rx="2" class="ar"/></g></g></svg>
+    <p id="qbt" aria-live="polite" style="text-align:center;font-weight:600;margin:0"></p><button class="go" type="button" id="qbc">Включить компас</button><p class="hint" id="qbm">Стрелка показывает направление, если буква «С» смотрит на север.</p></div>
   <button class="ghost" type="button" id="nmx" style="width:100%;min-height:48px;margin-top:14px">Закрыть</button></div></div>
 <div class="ring" id="qa" hidden role="dialog" aria-modal="true" aria-labelledby="qah"><form class="ringbox calm" id="qaf">
   <h2 id="qah">Быстрая запись</h2>
+  <div class="say"><input id="qvt" placeholder="Такси 25 тысяч" autocomplete="off" maxlength="160" aria-label="Фраза с суммой"><button type="button" id="qvb" aria-pressed="false" aria-label="Записать голосом" title="Записать голосом"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div><p class="hint" id="qvm" role="status" style="margin:4px 0 0"></p>
   <div class="seg" style="margin-top:12px"><button type="button" class="o on" id="qao">Расход</button><button type="button" class="i" id="qai">Доход</button></div>
   <label for="qaa">Сумма<span id="qac"></span> <span class="amtv" id="qav"></span></label><input id="qaa" class="amt" inputmode="decimal" placeholder="0" autocomplete="off" required>
   <label>Статья</label><div class="chips" id="qat"></div>
@@ -621,6 +659,17 @@ body.snow .snowfall{display:block}
   <label for="qan">Комментарий</label><input id="qan" placeholder="необязательно" maxlength="120">
   <div class="row2" style="margin-top:14px"><button class="go" style="margin:0">Добавить</button><button class="ghost" type="button" id="qax" style="min-height:50px">Отмена</button></div>
   <button class="lnk" type="button" id="qam" style="width:100%">Дата, фото чека или перевод</button></form></div>
+<div class="ring" id="ys" hidden role="dialog" aria-modal="true" aria-labelledby="ysh"><div class="ringbox calm"><h2 id="ysh">Итоги года</h2>
+  <div class="nmh"><button type="button" id="ysp" aria-label="Предыдущий год">‹</button><b id="ysl"></b><button type="button" id="ysn" aria-label="Следующий год">›</button></div><div id="ysc"></div>
+  <button class="ghost" type="button" id="ysx" style="width:100%;min-height:48px;margin-top:14px">Закрыть</button></div></div>
+<div class="ring" id="bi" hidden role="dialog" aria-modal="true" aria-labelledby="bih"><div class="ringbox calm wide2"><h2 id="bih">Импорт выписки</h2>
+  <p class="hint" style="margin-top:4px">Подойдёт файл Excel (.xlsx) или CSV из банка. Файл читается на устройстве и никуда не отправляется.</p>
+  <button class="go" type="button" id="bif">Выбрать файл</button><input type="file" id="bifi" accept=".csv,.txt,.tsv,.xlsx,.xls,.html,.htm" hidden><p class="hint" id="bie" role="status"></p>
+  <div id="bi2" hidden><div class="row2"><div><label for="bia">Карта</label><select id="bia"></select></div><div><label for="bis">Как понимать суммы</label><select id="bis"><option value="">С минусом расход, без минуса доход</option><option value="out">Все расходы</option><option value="in">Все доходы</option></select></div></div>
+    <details><summary class="hint" style="cursor:pointer;min-height:40px;display:flex;align-items:center;margin:4px 0 0">Столбцы файла</summary><div class="bim" id="bim"></div></details>
+    <p class="warn" id="biw" hidden>В файле нет сумм с минусом. Если это расходы, выберите «Все расходы».</p><p class="hint" id="bii" role="status"></p><div id="bil"></div>
+    <button class="go" type="button" id="big">Добавить</button></div>
+  <button class="ghost" type="button" id="bix" style="width:100%;min-height:48px;margin-top:10px">Закрыть</button></div></div>
 <div class="ring" id="ck" hidden role="dialog" aria-modal="true" aria-labelledby="ckh"><form class="ringbox calm" id="ckf">
   <h2 id="ckh"></h2><p class="hint" id="cki" style="margin-top:4px"></p>
   <label for="cka">Сколько на самом деле<span id="ckc"></span></label><input id="cka" class="amt" inputmode="decimal" placeholder="0" autocomplete="off" required>
@@ -906,9 +955,9 @@ function chips(){const C=catList(kind==="in"?"in":"out"),L=C.map(c=>c.name);if(!
     /* при изменении старой записи её удалённая статья остаётся в списке */
     :[...C.map(c=>c.name),...(cat&&!L.includes(cat)?[cat]:[])].map(n=>`<button type="button" class="${n===cat?"on":""}" data-c="${esc(n)}">${esc(n)}</button>`)).join("")+
     (catEdit?"":`<button type="button" class="add" data-add="1">+ ${esc(t_(kind==="in"?"Статья дохода":"Статья расхода"))}</button>`)+
-    (C.length?`<button type="button" class="add" data-ed="1">${esc(t_(catEdit?"Готово":"Изменить"))}</button>`:"")}
+    (C.length?`<button type="button" class="add" data-ed="1">${esc(t_(catEdit?"Готово":"Изменить"))}</button>`:"");splitInfo()}
 function setKind(k){kind=k;$("ko").classList.toggle("on",k==="out");$("ki").classList.toggle("on",k==="in");$("kt").classList.toggle("on",k==="tr");
-  $("catw").hidden=k==="tr";$("xfw").hidden=k!=="out";$("ac2w").hidden=k!=="tr";$("acl").textContent=k==="tr"?t_("С карты"):t_("Карта");chips();txCur()}
+  $("catw").hidden=k==="tr";$("xfw").hidden=$("spw").hidden=k!=="out";$("ac2w").hidden=k!=="tr";$("acl").textContent=k==="tr"?t_("С карты"):t_("Карта");chips();txCur()}
 $("ko").onclick=()=>setKind("out");$("ki").onclick=()=>setKind("in");$("kt").onclick=()=>setKind("tr");
 $("cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.add){$("catnew").hidden=false;$("cn").focus();return}
@@ -939,13 +988,17 @@ $("f").onsubmit=e=>{e.preventDefault();if(phBusy)return;
   if(kind==="tr"&&(!acc||!to2||acc===to2)){status(t_("Для перевода выберите две разные карты"));return}
   const two=txCur(),a2=two?calc($("am2").value):0;if(two&&!(a2>0)){$("am2").focus();toast(t_("Укажите, сколько зачислено на вторую карту"));return}
   try{localStorage.setItem("koshelek-last-acc",acc)}catch(e){}
+  const parts=kind==="out"?splitParts(a):[];if(!parts)return;
   const b={k:"tx",type:kind,amt:a,cat:kind==="tr"?"Перевод":cat,note:$("nt").value.trim(),date:$("dt").value||today(),acc,ts:Date.now(),...stamp(acc)};
   if(kind==="tr")b.to=to2;if(two)b.amt2=a2;
   const old=editTx&&items[editTx];
   if(kind==="out"){if(phNew){b.photo=nid("p");savePhoto(b.photo,phNew)}else if(phOld)b.photo=phOld}
-  if(old){if(old.reg)b.reg=old.reg;if(old.rt&&old.cur===b.cur)b.rt=old.rt;put(editTx,{...b,ts:old.ts||b.ts});if(old.photo&&old.photo!==b.photo)dropPhoto(old.photo);endEditTx();return}
-  addTx(b);am2Own=false;
-  $("amt").value="";$("am2").value="";$("nt").value="";$("amtv").textContent="";setPhoto();$("amt").focus();limWarn(b)};
+  if(old&&old.grp)b.grp=old.grp;if(old?.imp)b.imp=1;
+  /* остаток чека идёт в главную статью, части становятся отдельными записями */
+  const more={};if(parts.length){b.grp=b.grp||nid("g").slice(2);b.amt=r2(a-spSum());parts.forEach((p,i)=>{more[nid("t")+i.toString(36)]={...b,cat:p.cat,amt:p.amt,ts:b.ts-i-1}})}
+  if(old){if(old.reg)b.reg=old.reg;if(old.rt&&old.cur===b.cur){b.rt=old.rt;Object.values(more).forEach(m=>m.rt=old.rt)}putMany({[editTx]:{...b,ts:old.ts||b.ts},...more});if(old.photo&&old.photo!==b.photo)dropPhoto(old.photo);endEditTx();return}
+  if(parts.length){if(!from&&!to)ym=b.date.slice(0,7);putMany({[nid("t")]:b,...more});setSplit([])}else addTx(b);am2Own=false;
+  $("amt").value="";$("am2").value="";$("nt").value="";$("amtv").textContent="";setPhoto();$("amt").focus();[...Object.values(more),b].forEach(limWarn)};
 $("amt").addEventListener("input",()=>{const v=$("amt").value,r=calc(v);$("amtv").textContent=/[+\-*/×÷−()]/.test(v.replace(/^\s*-/,""))&&r>0?"= "+rub(r,curAcc($("ac").value)||CUR):"";txCur()});
 $("amt").addEventListener("blur",()=>{const v=$("amt").value,r=calc(v);if(/[+\-*/×÷−()]/.test(v)&&r>0){$("amt").value=String(r).replace(".",",");$("amtv").textContent=""}});
 /* ---------- лимиты по статьям расходов (в месяц) ---------- */
@@ -976,10 +1029,10 @@ function toast(msg,fn){$("tm").textContent=msg;$("tu").hidden=!fn;$("toast").hid
 $("tu").onclick=()=>{if(undo)undo();undo=null;$("toast").hidden=true};
 let editTx=null;
 function endEditTx(){editTx=editCat=null;am2Own=false;$("am2").value="";chips();$("f").classList.remove("editing");$("fhd").textContent=t_("Новая запись");$("sv").textContent=t_("Добавить");$("svx").hidden=true;
-  $("amt").value="";$("nt").value="";$("dt").value=today();$("amtv").textContent="";setPhoto()}
+  $("amt").value="";$("nt").value="";$("dt").value=today();$("amtv").textContent="";setPhoto();setSplit([])}
 $("svx").onclick=endEditTx;
 $("feed").addEventListener("click",e=>{const b=e.target.closest("[data-ed]");if(!b)return;const t=items[b.dataset.ed];if(!t)return;
-  editTx=b.dataset.ed;editCat=[t.type,t.cat];setKind(t.type);$("amt").value=t.amt;$("ac").value=t.acc||"";if(t.type==="tr")$("ac2").value=t.to||"";
+  setSplit([]);editTx=b.dataset.ed;editCat=[t.type,t.cat];setKind(t.type);$("amt").value=t.amt;$("ac").value=t.acc||"";if(t.type==="tr")$("ac2").value=t.to||"";
   am2Own=t.amt2!=null;$("am2").value=am2Own?String(t.amt2).replace(".",","):"";txCur();
   if(t.type!=="tr"){cat=t.cat||"";chips()}$("dt").value=t.date;$("nt").value=t.note||"";setPhoto(null,t.photo);
   $("f").classList.add("editing");$("fhd").textContent=t_("Изменить запись");$("sv").textContent=t_("Сохранить");$("svx").hidden=false;
@@ -1064,7 +1117,7 @@ function renderFeed(L,fl){
     const net=arr.reduce((s,t)=>s+sg(t)*base(t),0);
     return `<div class="day"><span>${d===today()?t_("Сегодня"):esc(dLong(d))}</span><span class="num">${rub(net)}</span></div>`+
     arr.map(t=>{const c=t.type==="in"?"var(--grn)":t.type==="tr"?"#3b6fe0":"var(--mag)";
-      const sub=t.type==="tr"?accName(t.acc)+" → "+accName(t.to):(t.acc?accName(t.acc):"")+(t.acc&&t.note?" · ":"")+(t.note||"")+(t.reg?" · "+t_("регулярный"):"")+(t.amt2!=null?" · +"+rub(t.amt2,curAcc(t.to)||CUR):curT(t)!==CUR&&base(t)?" · ≈ "+rub(base(t)):"");
+      const sub=t.type==="tr"?accName(t.acc)+" → "+accName(t.to):(t.acc?accName(t.acc):"")+(t.acc&&t.note?" · ":"")+(t.note||"")+(t.reg?" · "+t_("регулярный"):"")+(t.grp?" · "+t_("часть чека"):"")+(t.amt2!=null?" · +"+rub(t.amt2,curAcc(t.to)||CUR):curT(t)!==CUR&&base(t)?" · ≈ "+rub(base(t)):"");
       return `<div class="op"><div class="ic" style="color:${c}">${esc(String(t_(t.cat)||"·").slice(0,2))}</div>
       <div><div class="t">${esc(t.cat||t_("Без статьи"))}</div><div class="n${curT(t)!==CUR||t.amt2!=null?" num":""}" style="text-align:left">${esc(sub||(t.type==="in"?t_("Доход"):t_("Расход")))}</div></div>
       <div class="num" style="font-weight:600;color:${t.type==="out"?"inherit":c}">${t.type==="in"?"+":t.type==="out"?"−":""}${rub(t.amt,curT(t))}</div>
@@ -1087,19 +1140,36 @@ function dlInfo(t){if(!t.due)return{c:"",s:""};const td=today();
   if(t.due<=addD(td,2))return{c:"soon",s:t_("Дедлайн ")+dShort(t.due)};
   return{c:"",s:t_("Дедлайн ")+dShort(t.due)}}
 $("kf").onsubmit=e=>{e.preventDefault();const t=$("kt1").value.trim();if(!t)return;
-  const b={k:"task",title:t,note:$("kn").value.trim(),due:$("kd").value||"",imp:$("kp").value==="1"};
+  const b={k:"task",title:t,note:$("kn").value.trim(),due:$("kd").value||"",imp:$("kp").value==="1",rep:$("krp").value,sub:ksub.map(x=>({t:x.t.trim(),d:!!x.d})).filter(x=>x.t)};
+  if(b.rep){b.due=b.due||today();b.day=items[editTask]?.day&&items[editTask].due===b.due?items[editTask].day:parse(b.due).getDate()}
   if(editTask&&items[editTask])put(editTask,{...items[editTask],...b});
   else put(nid("k"),{...b,st:"todo",ts:Date.now()});
   editTask=null;$("kh").textContent=t_("Новая задача");$("ks").textContent=t_("Добавить");
-  $("kt1").value="";$("kn").value="";$("kd").value="";$("kp").value="";$("kt1").focus()};
+  $("kt1").value="";$("kn").value="";$("kd").value="";$("kp").value="";$("krp").value="";setSteps([]);$("kt1").focus()};
+/* шаги внутри задачи */
+let ksub=[];
+function setSteps(L){ksub=L;$("kst").innerHTML=L.map((x,i)=>`<div class="kst"><input data-i="${i}" value="${esc(x.t)}" maxlength="140" placeholder="${esc(t_("Шаг"))} ${i+1}" aria-label="${esc(t_("Шаг"))} ${i+1}"><button type="button" class="x" data-i="${i}" aria-label="${esc(t_("Удалить"))}">×</button></div>`).join("")}
+const addStep=()=>{setSteps([...ksub,{t:"",d:false}]);$("kst").querySelector(".kst:last-child input").focus()};
+$("ksb").onclick=addStep;$("kst").oninput=e=>{const x=ksub[e.target.dataset.i];if(x)x.t=e.target.value};
+$("kst").onkeydown=e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();if(e.target.value.trim())addStep()}};
+$("kst").onclick=e=>{const b=e.target.closest("button");if(b)setSteps(ksub.filter((_,i)=>i!==+b.dataset.i))};
 ["kq","kfd","kfp"].forEach(id=>$(id).addEventListener("input",render));
 function moveTask(id,st){const t=items[id];if(!t||t.st===st)return;const prev={...t};
+  /* повтор: сделанная задача остаётся в «Сделано», а следующая появляется с новым сроком.
+     Номер следующей зависит от срока, поэтому два устройства не создадут дубль */
+  if(st==="done"&&t.rep&&!(t.rnx&&items[t.rnx])){const nx=nextTask(t),nk="k-"+(t.root||id.slice(2))+"d"+nx.replace(/-/g,"");
+    const n={k:"task",title:t.title,note:t.note||"",due:nx,imp:!!t.imp,rep:t.rep,day:t.day||parse(nx).getDate(),root:t.root||id.slice(2),sub:(t.sub||[]).map(x=>({t:x.t,d:false})),st:"todo",ts:Date.now()};
+    putMany({[id]:{...t,st,moved:Date.now(),rnx:nk},...(items[nk]?{}:{[nk]:n})});toast(t_("Следующий раз")+": "+dShort(nx),()=>{del(nk);put(id,prev)});return}
+  /* вернули в работу: ещё не начатый следующий повтор убираем */
+  if(t.rnx&&(st==="todo"||st==="doing")){const n=items[t.rnx],b={...t,st,moved:Date.now()};delete b.rnx;if(n&&n.st==="todo"&&!(n.sub||[]).some(x=>x.d))del(t.rnx);put(id,b);return}
   put(id,{...t,st,moved:Date.now()});if(st==="arch")toast(t_("Задача в архиве"),()=>put(id,prev))}
-$("board").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const id=b.closest(".tk").dataset.id,t=items[id];
+function nextTask(t){const td=today();let d=t.due||td;do{d=t.rep==="m"?nextMonth(d,t.day||parse(d).getDate()):addD(d,t.rep==="w"?7:1)}while(d<=td);return d}
+$("board").onclick=e=>{const sb=e.target.closest("button[data-sub]");if(sb){const id=sb.closest(".tk").dataset.id,t=items[id],i=+sb.dataset.sub;put(id,{...t,sub:t.sub.map((x,j)=>j===i?{...x,d:!x.d}:x)});$("board").querySelector(`[data-id="${id}"] [data-sub="${i}"]`)?.focus({preventScroll:true});return}
+  const b=e.target.closest("button[data-a]");if(!b)return;const id=b.closest(".tk").dataset.id,t=items[id];
   const i=COLS.findIndex(c=>c[0]===t.st);
   if(b.dataset.a==="l"&&i>0)moveTask(id,COLS[i-1][0]);
   if(b.dataset.a==="r"&&i<COLS.length-1)moveTask(id,COLS[i+1][0]);
-  if(b.dataset.a==="e"){editTask=id;$("kt1").value=t.title;$("kn").value=t.note||"";$("kd").value=t.due||"";$("kp").value=t.imp?"1":"";
+  if(b.dataset.a==="e"){editTask=id;$("kt1").value=t.title;$("kn").value=t.note||"";$("kd").value=t.due||"";$("kp").value=t.imp?"1":"";$("krp").value=t.rep||"";setSteps((t.sub||[]).map(x=>({...x})));
     $("kh").textContent=t_("Изменить задачу");$("ks").textContent=t_("Сохранить");$("kf").scrollIntoView({behavior:"smooth"});$("kt1").focus()}
   if(b.dataset.a==="x"){const body=items[id];del(id);toast(t_("Задача удалена"),()=>put(id,body))}};
 $("board").addEventListener("dragstart",e=>{const c=e.target.closest(".tk");if(c)e.dataTransfer.setData("text/plain",c.dataset.id)});
@@ -1110,7 +1180,7 @@ $("board").addEventListener("drop",e=>{const c=e.target.closest(".col");if(!c)re
 function renderTasks(){
   const q=$("kq").value.trim().toLowerCase(),fd=$("kfd").value,fp=$("kfp").value,td=today();
   const T=all("task").filter(t=>{
-    if(q&&!(t.title+" "+(t.note||"")).toLowerCase().includes(q))return false;
+    if(q&&!(t.title+" "+(t.note||"")+" "+(t.sub||[]).map(x=>x.t).join(" ")).toLowerCase().includes(q))return false;
     if(fp&&!t.imp)return false;
     if(fd==="none")return!t.due;
     if(fd&&!t.due)return false;
@@ -1125,7 +1195,7 @@ function renderTasks(){
     const L=T.filter(t=>(t.st||"todo")===s).sort((a,b)=>s==="done"||s==="arch"?(b.moved||b.ts)-(a.moved||a.ts):(!!b.imp-!!a.imp)||((a.due||"9999")).localeCompare(b.due||"9999")||a.ts-b.ts);
     return `<div class="col" data-s="${s}"><h3>${n}<span>${L.length}</span></h3>`+
     (L.length?L.map(t=>{const d=dlInfo(t);return `<div class="tk${t.imp?" imp":""}" draggable="true" data-id="${esc(t.id)}">
-      <div class="tt">${esc(t.title)}</div>${t.note?`<div class="tn">${esc(t.note)}</div>`:""}${d.s?`<div class="dl ${d.c}">${esc(d.s)}</div>`:""}
+      <div class="tt">${esc(t.title)}</div>${t.note?`<div class="tn">${esc(t.note)}</div>`:""}${d.s?`<div class="dl ${d.c}">${esc(d.s)}</div>`:""}${t.rep&&!t.rnx?`<div class="dl">↻ ${esc(t_({d:"каждый день",w:"каждую неделю",m:"каждый месяц"}[t.rep]))}</div>`:""}${t.sub?.length?`<div class="dl">${esc(t_("Шаги"))}: ${t.sub.filter(x=>x.d).length} ${esc(t_("из"))} ${t.sub.length}</div>`+(s==="todo"||s==="doing"?`<div class="sbl">${t.sub.map((x,i)=>`<button type="button" data-sub="${i}" aria-pressed="${!!x.d}"><i aria-hidden="true">${x.d?"✓":""}</i><span>${esc(x.t)}</span></button>`).join("")}</div>`:""):""}
       <div class="ac">${ci>0?`<button data-a="l" aria-label="Назад: ${COLS[ci-1][1]}" title="${COLS[ci-1][1]}">←</button>`:""}${ci<3?`<button data-a="r" aria-label="Дальше: ${COLS[ci+1][1]}" title="${COLS[ci+1][1]}">→</button>`:""}<button data-a="e" aria-label="Изменить" title="Изменить">✎</button><button data-a="x" aria-label="Удалить" title="Удалить">×</button></div></div>`}).join("")
     :`<div class="empty" style="padding:12px 0;font-size:14px">${s==="todo"&&!all("task").length?t_("Добавьте первую задачу выше"):t_("Пусто")}</div>`)+`</div>`}).join("");
 }
@@ -1400,7 +1470,7 @@ $("goadd").onclick=()=>{tab("prof");$("af").scrollIntoView({behavior:"smooth",bl
 if(location.hash==="#add")setTimeout(()=>{try{history.replaceState(null,"","#money")}catch(e){}openQuick()},0);
 const h=TABS.find(t=>"#"+HASH[t]===location.hash);if(h)tab(h);
 
-function render(){accOpts();catOpts();chips();renderMoney();renderAcc();renderCardsTotal();renderTasks();renderRem();renderForecast();renderYear();renderPlans();renderRates();if(!$("nmd").hidden)renderNamaz();
+function render(){accOpts();catOpts();chips();renderMoney();renderAcc();renderCardsTotal();renderTasks();renderRem();renderForecast();renderYear();renderPlans();renderRates();renderHabits();renderSeason();if(!$("ys").hidden)renderYS();if(!$("nmd").hidden)renderNamaz();
   if(LANG!=="ru")["cats","cb","feed","al","board","rl","fc","fy"].forEach(id=>tr($(id)))}
 $("lng").onchange=()=>{LANG=$("lng").value;setPref("lang",LANG);location.reload()};
 $("cur").onchange=()=>{CUR=$("cur").value;setPref("cur",CUR);$("acu").value=CUR;if(!editDebt)$("xdq").value=CUR;if(!editGoal)$("xgq").value=CUR;render()};
@@ -1441,31 +1511,53 @@ $("rsnz").onclick=()=>{const r=items[ringing];$("ring").hidden=true;ringing=null
   if(r){const d=new Date(Date.now()+10*60000);put(r.id,{...r,date:fmtD(d),time:pad(d.getHours())+":"+pad(d.getMinutes())})}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkAlarms()});
 
-/* ---------- время намаза в Ташкенте ----------
+/* ---------- время намаза ----------
    Считается по положению солнца, поэтому работает без интернета и на любой год.
-   Параметры подобраны по расписанию Ташкента namoz-vaqti.uz за 2026–2027 (расхождение до 1 минуты):
-   бомдод и хуфтон при солнце на 15,5° под горизонтом, аср по ханафитскому мазхабу, шом через 4 минуты после захода.
-   Дата и время всегда ташкентские (UTC+5), даже если часы устройства в другом поясе. */
-const NMZ=["Бомдод","Восход","Пешин","Аср","Шом","Хуфтон"],TZ=5*36e5,DAY=864e5;
+   Для Узбекистана параметры подобраны по расписанию Ташкента namoz-vaqti.uz за 2026–2027 (расхождение до 1 минуты):
+   бомдод и хуфтон при солнце на 15,5° под горизонтом, шом через 4 минуты после захода. В других странах углы местных
+   управлений мусульман. Аср везде по ханафитскому мазхабу. Дата и время всегда по часам выбранного города. */
+const NMZ=["Бомдод","Восход","Пешин","Аср","Шом","Хуфтон"],DAY=864e5;
+/* метод: [угол бомдода, угол хуфтона (или минуты после захода, если больше 30), минуты после захода для шома] */
+const MET={uz:[15.5,15.5,4],kz:[15,15,3],ru:[16,15,3],tr:[18,17,7],sa:[18.5,90,1],ae:[18.2,18.2,3],eg:[19.5,17.5,2],my:[20,18,2],w:[18,17,3]};
+/* город: [русское название, английское, узбекское, широта, долгота, пояс, метод] */
+const UZT="Asia/Tashkent",CITY=[["Ташкент","Tashkent","Toshkent",41.31,69.24,UZT,"uz"],["Андижан","Andijan","Andijon",40.78,72.34,UZT,"uz"],["Бухара","Bukhara","Buxoro",39.77,64.42,UZT,"uz"],["Гулистан","Gulistan","Guliston",40.49,68.78,UZT,"uz"],["Джизак","Jizzakh","Jizzax",40.12,67.84,UZT,"uz"],["Карши","Karshi","Qarshi",38.86,65.79,UZT,"uz"],["Навои","Navoi","Navoiy",40.10,65.37,UZT,"uz"],["Наманган","Namangan","Namangan",41.00,71.67,UZT,"uz"],["Нукус","Nukus","Nukus",42.46,59.60,UZT,"uz"],["Самарканд","Samarkand","Samarqand",39.65,66.96,UZT,"uz"],["Термез","Termez","Termiz",37.22,67.28,UZT,"uz"],["Ургенч","Urgench","Urganch",41.55,60.63,UZT,"uz"],["Фергана","Fergana","Farg‘ona",40.39,71.78,UZT,"uz"],["Хива","Khiva","Xiva",41.38,60.36,UZT,"uz"],
+  ["Алматы","Almaty","Olmaota",43.24,76.89,"Asia/Almaty","kz"],["Анталья","Antalya","Antalya",36.90,30.70,"Europe/Istanbul","tr"],["Астана","Astana","Ostona",51.17,71.43,"Asia/Almaty","kz"],["Берлин","Berlin","Berlin",52.52,13.40,"Europe/Berlin","w"],["Бишкек","Bishkek","Bishkek",42.87,74.59,"Asia/Bishkek","kz"],["Доха","Doha","Doha",25.29,51.53,"Asia/Qatar","sa"],["Дубай","Dubai","Dubay",25.20,55.27,"Asia/Dubai","ae"],["Душанбе","Dushanbe","Dushanbe",38.56,68.77,"Asia/Dushanbe","uz"],["Каир","Cairo","Qohira",30.04,31.24,"Africa/Cairo","eg"],["Казань","Kazan","Qozon",55.79,49.12,"Europe/Moscow","ru"],["Куала-Лумпур","Kuala Lumpur","Kuala-Lumpur",3.14,101.69,"Asia/Kuala_Lumpur","my"],["Лондон","London","London",51.51,-0.13,"Europe/London","w"],["Медина","Medina","Madina",24.47,39.61,"Asia/Riyadh","sa"],["Мекка","Mecca","Makka",21.4225,39.8262,"Asia/Riyadh","sa"],["Москва","Moscow","Moskva",55.755,37.617,"Europe/Moscow","ru"],["Нью-Йорк","New York","Nyu-York",40.71,-74.01,"America/New_York","w"],["Санкт-Петербург","Saint Petersburg","Sankt-Peterburg",59.94,30.31,"Europe/Moscow","ru"],["Сеул","Seoul","Seul",37.57,126.98,"Asia/Seoul","w"],["Стамбул","Istanbul","Istanbul",41.01,28.98,"Europe/Istanbul","tr"]];
+const cityN=c=>c[{ru:0,en:1,uz:2}[LANG]];
+let placeC=null;
+function place(){if(placeC)return placeC;const id=pref("city","Ташкент");
+  if(id==="geo")try{const [la,lo]=JSON.parse(pref("geo",""));if(isFinite(la)&&isFinite(lo)){const near=CITY.reduce((a,b)=>distKm(la,lo,b[3],b[4])<distKm(la,lo,a[3],a[4])?b:a);
+    return placeC={id,la,lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||UZT,m:near[6],n:t_("Моё местоположение")}}}catch(e){}
+  const c=CITY.find(c=>c[0]===id)||CITY[0];return placeC={id:c[0],la:c[3],lo:c[4],tz:c[5],m:c[6],n:cityN(c)}}
+/* сдвиг пояса от UTC в мс на заданный момент (учитывает летнее время) */
+const tzF={};
+function tzOff(tz,ms){if(tz===UZT)return 5*36e5;try{const f=tzF[tz]||(tzF[tz]=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"})),p={};
+  f.formatToParts(new Date(ms)).forEach(x=>p[x.type]=+x.value);return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(ms/6e4)*6e4}catch(e){return 5*36e5}}
 function sunAt(ms){const R=Math.PI/180,d=ms/DAY-10957.5,g=(357.529+.98560028*d)*R,q=280.459+.98564736*d,L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-3.6e-7*d)*R;
   let eq=q/15-Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;eq-=24*Math.round(eq/24);return [Math.asin(Math.sin(e)*Math.sin(L)),eq]}
-/* day — номер ташкентских суток от 1970-01-01; возвращает шесть моментов (мс), округлённых до минуты */
-function namaz(day){const R=Math.PI/180,la=41.31*R,lon=69.24,mid=day*DAY-TZ;
-  const at=(f,side,add=0)=>{let h=12;for(let i=0;i<4;i++){const [D,eq]=sunAt(mid+h*36e5),noon=17-lon/15-eq;
+/* day — номер суток выбранного города от 1970-01-01; возвращает шесть моментов (мс), округлённых до минуты.
+   Севернее 65° берём широту 65°. Где летом не бывает полной темноты, бомдод и хуфтон считаем долей ночи. */
+function namaz(day){const P=place(),[fa,ia,mg]=MET[P.m],R=Math.PI/180,la=Math.max(-65,Math.min(65,P.la))*R,off=tzOff(P.tz,day*DAY+12*36e5-Math.round(P.lo/15)*36e5),mid=day*DAY-off,mn=h=>Math.round(h*60)*6e4;
+  const at=(f,side,add=0)=>{let h=12;for(let i=0;i<4;i++){const [D,eq]=sunAt(mid+h*36e5),noon=12+off/36e5-P.lo/15-eq;
     h=side?noon+side*Math.acos((Math.sin(f(D))-Math.sin(la)*Math.sin(D))/(Math.cos(la)*Math.cos(D)))/R/15:noon}
-    return mid+(Math.round(h*60)+add)*60000};
-  return [at(()=>-15.5*R,-1),at(()=>-.833*R,-1),at(null,0),at(D=>Math.atan(1/(2+Math.tan(la-D))),1),at(()=>-.833*R,1,4),at(()=>-15.5*R,1)]}
-const tDay=()=>Math.floor((Date.now()+TZ)/DAY),tHM=ms=>new Date(ms+TZ).toISOString().slice(11,16);
-function nextNamaz(){const now=Date.now(),d=tDay();for(const k of [d,d+1]){const T=namaz(k),i=T.findIndex((t,n)=>n!==1&&t>now);if(i>=0)return {day:k,i,t:T[i]}}}
+    return mid+mn(h)+add*60000};
+  const sr=at(()=>-.833*R,-1),ss=at(()=>-.833*R,1),night=(DAY-(ss-sr))/36e5,f0=sr-mn(night*fa/60);let f=at(()=>-fa*R,-1),i;if(!(f>=f0))f=f0;
+  if(ia>30)i=ss+(mg+(isRam(day)?120:ia))*6e4;else{const i0=ss+mn(night*ia/60);i=at(()=>-ia*R,1);if(!(i<=i0))i=i0}
+  return [f,sr,at(null,0),at(D=>Math.atan(1/(2+Math.tan(Math.abs(la-D)))),1),ss+mg*6e4,i]}
+const tDay=()=>{const n=Date.now();return Math.floor((n+tzOff(place().tz,n))/DAY)},tHM=ms=>new Date(ms+tzOff(place().tz,ms)).toISOString().slice(11,16);
+function nextNamaz(){const now=Date.now(),d=tDay();for(const k of [d-1,d,d+1]){const T=namaz(k),i=T.findIndex((t,n)=>n!==1&&t>now);if(i>=0)return {day:k,i,t:T[i]}}}
 function leftTxt(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return t_("через")+" "+(h?h+" "+t_("ч")+(m%60?" ":""):"")+(m%60||!h?m%60+" "+t_("мин"):"")}
-let nmOff=0;
+let nmOff=0,nmH="";
 function renderNamaz(){const n=nextNamaz(),rm=ramNext(),pn=t_(NMZ[n.i])+" "+tHM(n.t),left=leftTxt(n.t-Date.now()),
     a=rm?t_(rm.l)+" "+tHM(rm.t):pn,b=rm?leftTxt(rm.t-Date.now())+(rm.t===n.t?"":" · "+pn):left;
   if($("nmt").textContent!==a)$("nmt").textContent=a;if($("nmc").textContent!==b)$("nmc").textContent=b;
-  $("nmz").setAttribute("aria-label",t_("Время намаза, Ташкент")+": "+a+", "+b);$("nmz").title=t_("Время намаза, Ташкент");
-  if($("nmd").hidden)return;
+  $("nmz").setAttribute("aria-label",t_("Время намаза")+", "+place().n+": "+a+", "+b);$("nmz").title=t_("Время намаза")+", "+place().n;
+  if($("nmd").hidden)return;if(nmTab==="q")return renderQaza();if(nmTab==="k")return renderQibla();
+  $("nmh2").textContent=t_("Рассчитано на устройстве, работает без интернета. Аср по ханафитскому мазхабу.")+" "+t_(place().m==="uz"?"С расписанием вашей мечети возможна разница в 1–2 минуты.":"За границей местное расписание может отличаться на несколько минут, сверяйте его с мечетью.");
   const day=tDay()+nmOff,now=Date.now();$("nmday").textContent=(nmOff===0?t_("Сегодня")+", ":nmOff===1?t_("Завтра")+", ":"")+dLong(new Date(day*DAY).toISOString().slice(0,10));
-  $("nml").innerHTML=namaz(day).map((t,i)=>{const nx=day===n.day&&i===n.i;return `<li class="${i===1?"sun ":""}${nx?"next":t<=now?"past":""}"><span>${t_(NMZ[i])}${nx?`<small>${left}</small>`:""}${isRam(day)&&(i===0||i===4)?`<small>${esc(t_(i?"ифтар":"конец сухура"))}</small>`:""}</span><b>${tHM(t)}</b></li>`}).join("");
+  const dd=dayOf(dayIso(day));let H=namaz(day).map((t,i)=>{const nx=day===n.day&&i===n.i;return `<li class="${i===1?"sun ":""}${nx?"next":t<=now?"past":""}"><span>${t_(NMZ[i])}${nx?`<small>${left}</small>`:""}${isRam(day)&&(i===0||i===4)?`<small>${esc(t_(i?"ифтар":"конец сухура"))}</small>`:""}</span><b>${tHM(t)}</b>${i===1?'<span class="mk"></span>':t<=now?MK(i,dd.n?.[i],t_(NMZ[i])):'<span class="mk"></span>'}</li>`}).join("");
+  if(isRam(day)&&day<=tDay())H+=`<li><span>${esc(t_("Пост"))}</span><b></b>${MK(6,dd.f,t_("Пост"))}</li>`;
+  /* перерисовываем только при изменениях, чтобы не сбивать нажатие */
+  if(H!==nmH||!$("nml").firstChild){nmH=H;$("nml").innerHTML=H}
   const R=ramadan();$("ramb").hidden=!R;if(!R)return;const td=dayIso(tDay()),dl=x=>parse(x).toLocaleDateString(LOC(),{day:"numeric",month:"long",...(x.slice(0,4)!==td.slice(0,4)?{year:"numeric"}:{})});
   $("ramb").innerHTML=td<R.start||!rm&&td>=R.end?`<b>${esc(t_("Рамадан"))}</b><span>${esc(t_(R.set?"Пост":"Ожидается"))}: ${esc(dl(R.start))} – ${esc(dl(R.end))}</span>${rm?`<b>${esc(t_(rm.l))} ${tHM(rm.t)}</b><span>${leftTxt(rm.t-Date.now())}</span>`:""}`
     :`<span>${esc(t_("Рамадан, день"))} ${dayNo(td)-dayNo(R.start)+1}</span>${rm?`<b>${esc(t_(rm.l))} ${tHM(rm.t)}</b><span>${leftTxt(rm.t-Date.now())}</span>`:""}`;
@@ -1488,8 +1580,8 @@ $("rams").onchange=()=>{const v=$("rams").value;if(!v)return;const R=ramadan();s
 $("rame").onchange=()=>{const v=$("rame").value,s=$("rams").value;if(v&&s)saveRam(s,v)};
 function saveRam(start,end){const n=dayNo(end)-dayNo(start);if(!(n>=27&&n<=30)){toast(t_("Проверьте даты: пост длится 29 или 30 дней"));document.activeElement?.blur();renderNamaz();return}
   put("s-ramadan",{k:"set",start,end,ts:Date.now()});document.activeElement?.blur();renderNamaz()}
-const nmClose=()=>{$("nmd").hidden=true;$("nmz").focus()};
-$("nmz").onclick=()=>{nmOff=0;$("nmd").hidden=false;renderNamaz();$("nmx").focus()};
+const nmClose=()=>{compassOff();$("nmd").hidden=true;$("nmz").focus()};
+$("nmz").onclick=()=>{nmOff=0;$("nmcm").textContent="";$("nmd").hidden=false;setNmTab("t");$("nmx").focus()};
 $("nmp").onclick=()=>{nmOff--;renderNamaz()};$("nmn").onclick=()=>{nmOff++;renderNamaz()};$("nmx").onclick=nmClose;
 $("nmd").onclick=e=>{if(e.target===$("nmd"))nmClose()};
 $("nmd").onkeydown=e=>{if(e.key==="Escape")nmClose()};
@@ -1514,9 +1606,9 @@ function autoRates(){const r=items["s-rates"]||{};if(!regOK||!navigator.onLine||
 /* ---------- окна: закрытие по фону и Escape ---------- */
 const back2={};
 function modal(id,first){back2[id]=document.activeElement;$(id).hidden=false;$(first).focus()}
-function shut(id){if($(id).hidden)return;$(id).hidden=true;back2[id]?.focus?.()}
-["qa","ck","cl"].forEach(id=>{$(id).onclick=e=>{if(e.target===$(id))shut(id)};$(id+"x").onclick=()=>shut(id)});
-addEventListener("keydown",e=>{if(e.key==="Escape")["qa","ck","cl"].forEach(shut)});
+function shut(id){if($(id).hidden)return;if(id==="qa")stopSay();$(id).hidden=true;back2[id]?.focus?.()}
+["qa","ck","cl","ys","bi"].forEach(id=>{$(id).onclick=e=>{if(e.target===$(id))shut(id)};$(id+"x").onclick=()=>shut(id)});
+addEventListener("keydown",e=>{if(e.key==="Escape")["qa","ck","cl","ys","bi"].forEach(shut)});
 
 /* ---------- быстрая запись ---------- */
 let qKind="out",qCat="";
@@ -1526,7 +1618,7 @@ function qChips(){const L=catList(qKind).map(c=>c.name);if(!L.includes(qCat))qCa
 const qCur=()=>{$("qac").textContent=inCur(curAcc($("qak").value))};
 const qSum=()=>{const v=$("qaa").value,r=calc(v);$("qav").textContent=/[+\-*/×÷−()]/.test(v.replace(/^\s*-/,""))&&r>0?"= "+rub(r,curAcc($("qak").value)||CUR):""};
 function openQuick(amt,note){qKind="out";qCat="";qChips();$("qak").innerHTML=accOf("Без карты");let l="";try{l=localStorage.getItem("koshelek-last-acc")||""}catch(e){}
-  $("qak").value=items[l]?l:accs()[0]?.id||"";if($("qak").selectedIndex<0)$("qak").value="";$("qaa").value=amt?String(amt).replace(".",","):"";$("qan").value=note||"";qCur();qSum();modal("qa","qaa")}
+  $("qak").value=items[l]?l:accs()[0]?.id||"";if($("qak").selectedIndex<0)$("qak").value="";$("qaa").value=amt?String(amt).replace(".",","):"";$("qan").value=note||"";$("qvt").value=$("qvm").textContent="";qCur();qSum();modal("qa","qaa")}
 $("fab").onclick=()=>openQuick();$("qao").onclick=()=>{qKind="out";qChips()};$("qai").onclick=()=>{qKind="in";qChips()};
 $("qat").onclick=e=>{const b=e.target.closest("[data-c]");if(b){qCat=qCat===b.dataset.c?"":b.dataset.c;qChips()}};
 $("qak").onchange=()=>{qCur();qSum()};$("qaa").oninput=qSum;
@@ -1630,7 +1722,243 @@ $("lkw").onsubmit=async e=>{e.preventDefault();$("lkm").textContent=t_("Загр
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hidAt=Date.now();return}if(lsGet(PK)&&hidAt&&Date.now()-hidAt>60000&&pm!=="in")lock()});
 pinState();if(lsGet(PK))lock();
 
-applyLook();greet();applyLang();renderNamaz();setMe("");setKind("out");render();init();ntfState();
+/* ---------- итоги года ---------- */
+let ysY="";
+const daysIn=y=>{const t=today();return y===t.slice(0,4)?Math.round((parse(t)-new Date(+y,0,1))/864e5)+1:y<t.slice(0,4)?Math.round((new Date(+y+1,0,1)-new Date(+y,0,1))/864e5):0};
+/* с 15 декабря показываем итоги уходящего года, в январе прошедшего */
+const seasonY=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()>=15?String(d.getFullYear()):d.getMonth()===0?String(d.getFullYear()-1):""};
+function renderSeason(){const y=seasonY(),on=!!y&&all("tx").some(t=>t.type!=="tr"&&String(t.date).startsWith(y+"-"));$("ysb").hidden=!on;if(on)$("ysb").firstElementChild.textContent=t_("Итоги года")+" "+y}
+function openYearSum(y){ysY=y;renderYS();modal("ys","ysx")}
+function renderYS(){const y=ysY,T=all("tx").filter(t=>t.type!=="tr"&&String(t.date).slice(0,4)===y),D=yearData(y),I=r2(D.reduce((s,d)=>s+d.i,0)),O=r2(D.reduce((s,d)=>s+d.o,0));
+  $("ysl").textContent=y;$("ysn").disabled=y>=today().slice(0,4);
+  if(!T.length)return $("ysc").innerHTML=`<div class="empty">${esc(t_("За этот год записей нет"))}</div>`;
+  const by={};T.forEach(t=>{if(t.type==="out"){const c=t.cat||t_("Без статьи");by[c]=(by[c]||0)+base(t)}});
+  const C=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5),M=D.map((d,m)=>({m,...d,n:r2(d.i-d.o)})).filter(d=>d.i||d.o),best=M.reduce((a,b)=>b.n>a.n?b:a),top=M.reduce((a,b)=>b.o>a.o?b:a),
+    big=T.filter(t=>t.type==="out").sort((a,b)=>base(b)-base(a))[0],P=yearData(String(+y-1)),PO=P.reduce((s,d)=>s+d.o,0),n=daysIn(y);
+  const row=(a,b,c="")=>`<div class="fcl"><span>${esc(t_(a))}</span><span style="color:var(--ink);text-align:right">${b}${c?`<br><small style="color:var(--mute)">${c}</small>`:""}</span></div>`,N=v=>`<span class="num">${rub(v)}</span>`;
+  $("ysc").innerHTML=`<p class="hint" style="margin:0">${esc(t_(I>=O?"За год удалось сохранить":"За год потрачено больше, чем получено"))}</p><div class="fcv num ${I>=O?"inc":"exp"}" style="text-align:left;white-space:normal">${rub(Math.abs(I-O))}</div>
+    <div class="tot2"><div><small>${esc(t_("Доходы"))}</small><div class="mid inc">${rub(I)}</div></div><div><small>${esc(t_("Расходы"))}</small><div class="mid exp">${rub(O)}</div></div></div>`+
+    (C.length?`<div class="cats"><b>${esc(t_("Самые большие статьи"))}</b>${C.map(([c,a])=>`<div class="r"><span>${esc(c)}</span><span class="num">${rub(a)} · ${Math.round(a/(O||1)*100)}%</span><div class="bar"><i style="width:${a/C[0][1]*100}%"></i></div></div>`).join("")}</div>`:"")+
+    (M.length>1?row("Лучший месяц",esc(mName(best.m)),(best.n>=0?"+":"")+N(best.n)):"")+(O&&M.length>1?row("Самый затратный месяц",esc(mName(top.m)),N(top.o)):"")+
+    (big?row("Самая крупная трата",N(base(big)),esc([big.cat||t_("Без статьи"),big.note,dShort(big.date)].filter(Boolean).join(" · "))):"")+
+    (O&&n?row("В среднем в день",N(Math.round(O/n))):"")+row("Записей за год",String(T.length))+(PO>0&&O>0?row("Расходы к прошлому году",(O>PO?"+":O<PO?"−":"")+Math.abs(Math.round((O-PO)/PO*100))+"%"):"")}
+$("ysb").onclick=()=>openYearSum(seasonY());$("yso").onclick=()=>openYearSum(ym.slice(0,4));
+$("ysp").onclick=()=>{ysY=String(+ysY-1);renderYS()};$("ysn").onclick=()=>{ysY=String(+ysY+1);renderYS()};
+
+/* ---------- подбор статьи по описанию: сначала как в прошлых записях, потом по названию статьи ---------- */
+const normN=s=>String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[\d*#№.,:;"'«»()/\\-]+/g," ").replace(/\s+/g," ").trim();
+const catHist=()=>{const h={};all("tx").filter(t=>t.note&&t.cat&&t.type!=="tr").sort((a,b)=>a.ts-b.ts).forEach(t=>{h[t.type+"|"+normN(t.note)]=t.cat});return h};
+const HINTS=[[/такси|taxi|метро|автобус|бензин|заправк|benzin|yandex ?go|яндекс ?go|mytaxi/,/транспорт|машин|авто|такси|transport|taxi/i],[/обед|ужин|завтрак|кофе|ресторан|плов|kafe|cafe|coffee|restoran|evos|kfc/,/кафе|ресторан|еда|cafe|kafe|food/i],
+  [/хлеб|молоко|овощ|мясо|фрукт|базар|korzinka|корзинка|makro|макро|havas/,/продукт|еда|grocer|oziq|food/i],[/аптек|лекарств|врач|клиник|apteka|dorixona|pharm/,/здоров|аптек|лекар|health|salomat/i],
+  [/интернет|телефон|beeline|ucell|uzmobile|mobiuz|билайн/,/связь|интернет|телефон|aloqa|phone/i],[/квартир|аренд|свет|газ|вода|коммунал/,/дом|жкх|жиль|аренд|коммунал|home|uy/i]];
+function findCat(note,type,H=catHist()){const n=normN(note),L=catList(type).map(c=>c.name);if(!n)return"";const h=H[type+"|"+n];if(h&&L.includes(h))return h;const W=n.split(" ");
+  const stem=w=>w.length<5?w:w.slice(0,Math.max(4,w.length-2));
+  return L.find(c=>normN(c).split(" ").some(w=>w.length>2&&W.some(x=>x.startsWith(stem(w)))))||(type==="out"&&HINTS.filter(([a])=>a.test(n)).map(([,b])=>L.find(c=>b.test(c))).find(Boolean))||""}
+
+/* ---------- запись голосом или фразой: «такси 25 тысяч» ---------- */
+const NW={};
+[["один одна одно bir one",1],["два две ikki two",2],["три uch three",3],["четыре to'rt four",4],["пять besh five",5],["шесть olti six",6],["семь yetti seven",7],["восемь sakkiz eight",8],["девять to'qqiz nine",9],["десять o'n ten",10],["одиннадцать eleven",11],["двенадцать twelve",12],["тринадцать thirteen",13],["четырнадцать fourteen",14],["пятнадцать fifteen",15],["шестнадцать sixteen",16],["семнадцать seventeen",17],["восемнадцать eighteen",18],["девятнадцать nineteen",19],["двадцать yigirma twenty",20],["тридцать o'ttiz thirty",30],["сорок qirq forty",40],["пятьдесят ellik fifty",50],["шестьдесят oltmish sixty",60],["семьдесят yetmish seventy",70],["восемьдесят sakson eighty",80],["девяносто to'qson ninety",90],["сто",100],["двести",200],["триста",300],["четыреста",400],["пятьсот",500],["шестьсот",600],["семьсот",700],["восемьсот",800],["девятьсот",900],["полтора полторы",1.5],["#half yarim",.5],["полмиллиона",5e5]].forEach(([w,v])=>w.split(" ").forEach(x=>NW[x]=v));
+const MUL=w=>/^(тысяч[аиу]?|тыс|к|k|ming|thousand)$/.test(w)?1e3:/^(миллион(а|ов)?|млн|mln|million|лям(а|ов)?)$/.test(w)?1e6:/^(миллиард(а|ов)?|млрд|mlrd|milliard|billion)$/.test(w)?1e9:0;
+const CW=w=>/^(доллар(а|ов|ы)?|бакс(а|ов)?|dollars?|dollar|\$)$/.test(w)?"$":/^(евро|euros?|yevro|€)$/.test(w)?"€":/^(рубл(ь|я|ей|и)|rubl|rubles?|₽)$/.test(w)?"₽":/^(тенге|tenge|₸)$/.test(w)?"₸":/^(сум(а|ов|ы)?|so'm|soums?|sum)$/.test(w)?"сум":"";
+function parseSay(src){const s=" "+String(src).toLowerCase().replace(/ё/g,"е").replace(/[‘’ʻʼ`´]/g,"'").replace(/(\d)[\s\u00a0\u202f]+(?=\d{3}(?!\d))/g,"$1").replace(/(\d)([a-zа-я$€₽₸])/g,"$1 $2").replace(/([$€₽₸])(\d)/g,"$1 $2").replace(/ с половиной/g," #half")+" ";
+  const O=[];let seg=null,cu="",last="";const end=()=>{if(seg){seg.v=seg.tot+seg.cur;O.push(seg);seg=null}last=""},add=w=>{seg=seg||{tot:0,cur:0,w:[]};seg.w.push(w)};
+  for(const raw of s.split(/\s+/)){const w=raw.replace(/^[,.;:!?«»"]+|[,.;:!?«»"]+$/g,"");if(!w)continue;const m=MUL(w);
+    if(/^\d{1,3}(,\d{3})+$/.test(w)||/^\d+([.,]\d+)?$/.test(w)){if(last==="d")end();add(w);seg.cur+=/^\d{1,3}(,\d{3})+$/.test(w)?+w.replace(/,/g,""):+w.replace(",",".");last="d"}
+    else if(w in NW&&(w!=="#half"||seg)){add(w);seg.cur+=NW[w];last="w"}
+    else if(w==="yuz"||w==="hundred"){add(w);seg.cur=(seg.cur||1)*100;last="w"}
+    else if(m&&(seg||m>1e3||/^(тысяч|thousand|ming)/.test(w))){add(w);seg.tot+=(seg.cur||1)*m;seg.cur=0;last="m"}
+    else if(CW(w)){end();cu=cu||CW(w)}
+    else{end();O.push(w)}}
+  end();const S=O.filter(x=>x.v>0),A=S.length?S.reduce((a,b)=>b.v>a.v?b:a):null;
+  let W=O.filter(x=>x!==A).flatMap(x=>x.w?x.w.filter(w=>w!=="#half"):[x]),kd="";
+  const IN=/^(доход|получил[аи]?|пришл[аои]|заработал[аи]?|kirim|income|received|oldim)$/,OUT=/^(расход|потратил[аи]?|купил[аи]?|заплатил[аи]?|оплатил[аи]?|chiqim|spent|paid|bought|expense)$/,SKIP=/^(запиши|добавь|за|на|в|и|for|on|and|the)$/;
+  W=W.filter(w=>{if(IN.test(w)){kd="in";return false}if(OUT.test(w)){kd="out";return false}return true});
+  while(W.length&&SKIP.test(W[0]))W.shift();while(W.length&&SKIP.test(W[W.length-1]))W.pop();
+  let note=W.join(" ").slice(0,120);const H=catHist();
+  if(!kd){const o=findCat(note,"out",H),i=findCat(note,"in",H);kd=/зарплат|аванс|oylik|maosh|salary/.test(note)||i&&!o?"in":"out"}
+  const c=findCat(note,kd,H);if(note&&c&&normN(c)===normN(note))note="";
+  return{amt:A?r2(A.v):0,note:note?note[0].toUpperCase()+note.slice(1):"",kind:kd,cat:c,cur:cu}}
+function applySay(s){const r=parseSay(s);qKind=r.kind;qCat=r.cat;qChips();$("qaa").value=r.amt?String(r.amt).replace(".",","):"";$("qan").value=r.note;let m="";
+  if(r.cur&&(curAcc($("qak").value)||CUR)!==r.cur){const a=accs().find(a=>curA(a)===r.cur);if(a)$("qak").value=a.id;else if(r.cur===CUR)$("qak").value="";else m=t_("Нет карты в этой валюте")+": "+r.cur+". "+t_("Проверьте сумму.")}
+  qCur();qSum();$("qvm").textContent=m||(!r.amt&&s.trim()?t_("Не расслышал сумму, добавьте её."):"")}
+$("qvt").oninput=()=>applySay($("qvt").value);
+$("qvt").onkeydown=e=>{if(e.key==="Enter"&&!(calc($("qaa").value)>0))e.preventDefault()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+const DICT=()=>t_("Нажмите сюда и продиктуйте через микрофон на клавиатуре телефона.");
+const recOff=()=>{$("qvb").setAttribute("aria-pressed","false")};
+function stopSay(){if(rec){const r=rec;rec=null;r.onresult=r.onerror=r.onend=null;try{r.abort()}catch(e){}}recOff()}
+$("qvb").onclick=()=>{if(rec){try{rec.stop()}catch(e){stopSay()}return}
+  if(!SR){$("qvm").textContent=DICT();$("qvt").focus();return}
+  if(navigator.onLine===false){$("qvm").textContent=t_("Для голоса нужен интернет. Фразу можно написать.");return}
+  const r=rec=new SR();let got=false,bad=false;r.lang={ru:"ru-RU",uz:"uz-UZ",en:"en-US"}[LANG];r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{const s=[...e.results].map(x=>x[0].transcript).join(" ").trim();if(!s)return;got=true;$("qvt").value=s;applySay(s)};
+  r.onerror=e=>{bad=true;$("qvm").textContent=e.error==="not-allowed"?t_("Нет доступа к микрофону. Разрешите его в настройках браузера.")+" "+DICT():e.error==="no-speech"?t_("Ничего не услышал, попробуйте ещё раз."):e.error==="network"?t_("Для голоса нужен интернет. Фразу можно написать."):t_("Голос здесь не сработал.")+" "+DICT()};
+  r.onend=()=>{rec=null;recOff();if(!got&&!bad)$("qvm").textContent=t_("Ничего не услышал, попробуйте ещё раз.");else if(got&&calc($("qaa").value)>0&&!$("qvm").textContent.startsWith(t_("Нет карты в этой валюте")))$("qvm").textContent=t_("Проверьте и нажмите «Добавить».")};
+  try{r.start();$("qvb").setAttribute("aria-pressed","true");$("qvm").textContent=t_("Говорите…")}catch(e){stopSay();$("qvm").textContent=DICT()}};
+
+/* ---------- разделение чека ----------
+   Каждая часть — обычная запись со своей статьёй, поэтому лимиты и итоги считаются сами. Части связывает grp. */
+let sp=[];
+const spSum=()=>r2(sp.reduce((s,p)=>s+(calc(p.a)>0?calc(p.a):0),0));
+const spOpts=()=>`<option value="">${esc(t_("Без статьи"))}</option>`+catList("out").map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+function setSplit(L){sp=L;$("spr").innerHTML=sp.map((p,i)=>`<div class="spl"><select data-i="${i}" aria-label="${esc(t_("Статья"))}">${spOpts()}</select><input data-i="${i}" inputmode="decimal" placeholder="0" autocomplete="off" value="${esc(p.a)}" aria-label="${esc(t_("Сумма"))}"><button type="button" class="x" data-i="${i}" aria-label="${esc(t_("Удалить"))}">×</button></div>`).join("");
+  $("spr").querySelectorAll("select").forEach((s,i)=>s.value=sp[i].c);splitInfo()}
+function splitInfo(){$("spb").textContent=t_(sp.length?"+ Ещё статья":"Разделить чек на статьи");$("spi").hidden=!sp.length;if(!sp.length)return;const o=spOpts();$("spr").querySelectorAll("select").forEach((s,i)=>{if(s.options.length!==catList("out").length+1){s.innerHTML=o;s.value=sp[i].c;if(s.selectedIndex<0)s.value=sp[i].c=""}});
+  const a=calc($("amt").value),left=r2((a>0?a:0)-spSum()),c=curAcc($("ac").value)||CUR;$("spi").innerHTML=left<0?`<b style="color:var(--mag)">${esc(t_("Части больше суммы чека на"))} <span class="num">${rub(-left,c)}</span></b>`:`${esc(t_("Остальное пойдёт в статью"))} «${esc(cat||t_("Без статьи"))}»: <b class="num">${rub(left,c)}</b>`}
+$("spb").onclick=()=>{const used=[cat,...sp.map(p=>p.c)];setSplit([...sp,{c:catList("out").map(c=>c.name).find(n=>!used.includes(n))||"",a:""}]);$("spr").querySelector(".spl:last-child input")?.focus()};
+$("spr").oninput=e=>{const p=sp[e.target.dataset.i];if(!p)return;p[e.target.tagName==="SELECT"?"c":"a"]=e.target.value;splitInfo()};
+$("spr").onclick=e=>{const b=e.target.closest("button");if(b)setSplit(sp.filter((_,i)=>i!==+b.dataset.i))};
+$("amt").addEventListener("input",splitInfo);$("ac").addEventListener("change",splitInfo);
+/* проверка частей; возвращает null, если что-то заполнено неверно */
+function splitParts(total){const L=[];for(let i=0;i<sp.length;i++){const a=calc(sp[i].a);if(!(a>0)){$("spr").querySelectorAll("input")[i]?.focus();toast(t_("Укажите сумму для каждой статьи"));return null}L.push({cat:sp[i].c,amt:a})}
+  if(L.length&&spSum()>=total){$("spr").querySelector("input")?.focus();toast(t_("Сумма частей должна быть меньше всего чека"));return null}return L}
+
+/* ---------- импорт выписки из банка: CSV, Excel (.xlsx) или таблица HTML ---------- */
+let bRows=[],bMap={},bOps=[],bHead=-1;
+const bDate=v=>{const s=String(v??"").trim();let m=s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?!\d)/),y,mo,d;if(m)[,y,mo,d]=m;else if(m=s.match(/^(\d{1,2})[-./](\d{1,2})[-./](\d{4}|\d{2})(?!\d)/)){[,d,mo,y]=m;if(y.length===2)y="20"+y}
+  else if(/^\d{5}(\.\d+)?$/.test(s)&&+s>36000&&+s<73000)return new Date(Math.floor(+s-25569)*DAY).toISOString().slice(0,10);else return"";
+  const r=y+"-"+pad(+mo)+"-"+pad(+d),t=new Date(+y,mo-1,+d);return fmtD(t)===r?r:""};
+const bNum=v=>{let s=String(v??"").replace(/[−–]/g,"-").replace(/[\s\u00a0\u202f']/g,"");const neg=/^\(.*\)$/.test(s)||/^[^\d]*-/.test(s)||/\d-$/.test(s);const m=s.match(/\d[\d.,]*/);if(!m)return NaN;s=m[0].replace(/[.,]+$/,"");
+  const c=s.lastIndexOf(","),p=s.lastIndexOf(".");if(c>=0&&p>=0)s=c>p?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");else if(c>=0)s=/^\d{1,3}(,\d{3})+$/.test(s)?s.replace(/,/g,""):s.replace(",",".");else if((s.match(/\./g)||[]).length>1)s=s.replace(/\./g,"");
+  const n=parseFloat(s);return neg?-n:n};
+function parseCSV(s){s=s.replace(/^\ufeff/,"").replace(/^sep=.\r?\n/i,"");const top=s.split(/\r?\n/).filter(l=>l.trim()).slice(0,30),cnt=d=>top.map(l=>l.split(d).length-1).sort((a,b)=>a-b)[top.length>>1]??0,D=[";","\t",",","|"].reduce((a,b)=>cnt(b)>cnt(a)?b:a);
+  const R=[];let r=[],c="",q=false;for(let i=0;i<s.length;i++){const h=s[i];if(q){if(h==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=h}else if(h==='"'&&!c.trim()){q=true;c=""}else if(h===D){r.push(c);c=""}else if(h==="\n"){r.push(c);R.push(r);r=[];c=""}else if(h!=="\r")c+=h}
+  if(c||r.length){r.push(c);R.push(r)}return R}
+async function readXlsx(buf){const v=new DataView(buf),n=buf.byteLength;let e=n-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+  const F={};let o=v.getUint32(e+16,true);for(let i=v.getUint16(e+10,true);i>0;i--){if(v.getUint32(o,true)!==0x02014b50)break;const l=v.getUint16(o+28,true);F[new TextDecoder().decode(new Uint8Array(buf,o+46,l)).replace(/\\/g,"/")]={m:v.getUint16(o+10,true),s:v.getUint32(o+20,true),p:v.getUint32(o+42,true)};o+=46+l+v.getUint16(o+30,true)+v.getUint16(o+32,true)}
+  const get=async f=>{const x=F[f];if(!x)return null;const st=x.p+30+v.getUint16(x.p+26,true)+v.getUint16(x.p+28,true),b=new Uint8Array(buf,st,x.s);
+    const t=x.m===0?new TextDecoder().decode(b):await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();return new DOMParser().parseFromString(t,"application/xml")};
+  const txt=el=>[...el.getElementsByTagNameNS("*","t")].filter(t=>t.parentNode.localName!=="rPh").map(t=>t.textContent).join(""),ss=await get("xl/sharedStrings.xml"),S=ss?[...ss.getElementsByTagNameNS("*","si")].map(txt):[];let best=[];
+  /* берём лист, где больше всего строк */
+  for(const f of Object.keys(F).filter(f=>/^xl\/worksheets\/[^/]+\.xml$/.test(f)).slice(0,10)){const d=await get(f),R=[...d.getElementsByTagNameNS("*","row")].map(r=>{const a=[];[...r.children].forEach((c,i)=>{const ref=(c.getAttribute("r")||"").replace(/\d/g,"");let k=i;if(ref){k=0;for(const h of ref)k=k*26+h.charCodeAt(0)-64;k--}if(k>200)return;
+      const ty=c.getAttribute("t"),val=c.getElementsByTagNameNS("*","v")[0]?.textContent??"";a[k]=ty==="s"?S[+val]??"":ty==="inlineStr"?txt(c):val});return Array.from(a,x=>x??"")});if(R.length>best.length)best=R}
+  return best}
+async function readBank(f){if(f.size>15e6)throw t_("Файл слишком большой.");const buf=await f.arrayBuffer(),b=new Uint8Array(buf);
+  if(b[0]===0x25&&b[1]===0x50)throw t_("PDF прочитать не получится. Скачайте в банке выписку в Excel или CSV.");
+  if(b[0]===0xd0&&b[1]===0xcf)throw t_("Это старый формат Excel. Откройте файл и сохраните его как .xlsx или CSV.");
+  if(b[0]===0x50&&b[1]===0x4b){try{return await readXlsx(buf)}catch(e){throw t_("Не удалось прочитать Excel. Сохраните файл как CSV и попробуйте снова.")}}
+  let s;if(b[0]===0xff&&b[1]===0xfe)s=new TextDecoder("utf-16le").decode(buf);else try{s=new TextDecoder("utf-8",{fatal:true}).decode(buf)}catch(e){s=new TextDecoder("windows-1251").decode(buf)}
+  if(/^\s*</.test(s)){const d=new DOMParser().parseFromString(s,"text/html");return [...d.querySelectorAll("tr")].map(r=>[...r.children].map(c=>c.textContent.trim()))}
+  return parseCSV(s)}
+const BK=[["date",/дата|date|sana/i],["type",/^\s*тип|вид опер|^type|^turi/i],["out",/расход|списан|дебет|debit|chiqim|withdraw/i],["in",/приход|зачисл|поступ|кредит|credit|kirim|deposit/i],["amt",/сумма|amount|summa|miqdor/i],["note",/описан|назначен|детал|коммент|наименован|получател|операц|descr|detail|merchant|izoh|mazmun|maqsad/i]];
+function guessMap(){bHead=-1;bMap={};const lim=Math.min(bRows.length,40);
+  for(let i=0;i<lim&&bHead<0;i++){const m={};BK.forEach(([k,re])=>{const j=bRows[i].findIndex((c,j)=>re.test(c)&&String(c).length<60&&!Object.values(m).includes(j));if(j>=0)m[k]=j});if(m.date!=null&&(m.amt!=null||m.out!=null||m.in!=null)){bHead=i;bMap=m}}
+  if(bHead>=0){if(bMap.out!=null&&bMap.in!=null)delete bMap.amt;if(bMap.amt!=null){delete bMap.out;delete bMap.in}return}
+  /* заголовка нет: смотрим на содержимое */
+  const B=bRows.slice(0,200),w=Math.max(0,...B.map(r=>r.length)),col=[...Array(w).keys()],cn=(f)=>col.map(j=>B.filter(r=>f(r[j])).length),mx=(a,x=[])=>{let k=-1;a.forEach((v,j)=>{if(v&&!x.includes(j)&&(k<0||v>a[k]))k=j});return k};
+  const d=mx(cn(v=>bDate(v)));if(d<0)return;bMap.date=d;const a=mx(cn(v=>!bDate(v)&&/^[-+−(]?[\d\s.,\u00a0]+\)?\s*[a-zа-я$€₽']{0,4}$/i.test(String(v??"").trim())&&bNum(v)),[d]);if(a>=0)bMap.amt=a;
+  const len=col.map(j=>B.reduce((s,r)=>s+(/[a-zа-я]/i.test(r[j]??"")?String(r[j]).length:0),0)),t=mx(len,[d,a]);if(t>=0)bMap.note=t}
+const BL={date:"Дата",amt:"Сумма",out:"Расход",in:"Доход",type:"Тип",note:"Описание"};
+function bankSetup(){const w=Math.max(0,...bRows.slice(0,200).map(r=>r.length)),ex=bRows.slice(bHead+1),nm=j=>bHead>=0&&String(bRows[bHead][j]??"").trim()||t_("Столбец")+" "+(j+1),sm=j=>{const v=ex.find(r=>String(r[j]??"").trim());return v?String(v[j]).trim():""};
+  $("bim").innerHTML=Object.keys(BL).map(k=>`<div><label for="bm-${k}">${esc(t_(BL[k]))}</label><select id="bm-${k}" data-m="${k}"><option value="">${esc(t_("Нет"))}</option>${[...Array(w).keys()].map(j=>`<option value="${j}"${bMap[k]===j?" selected":""}>${esc((nm(j)+(sm(j)?" · "+sm(j):"")).slice(0,60))}</option>`).join("")}</select></div>`).join("");
+  bankOps()}
+function bankOps(){const acc=$("bia").value,sg=$("bis").value,H=catHist(),ex={};bOps=[];let bad=0;
+  all("tx").forEach(t=>{const k=[t.date,t.type,r2(t.amt),t.acc||""].join("|");ex[k]=(ex[k]||0)+1;if(t.type==="tr"&&t.to===acc&&acc){const q=[t.date,"in",r2(t.amt2??t.amt),acc].join("|");ex[q]=(ex[q]||0)+1}if(t.type==="tr"){const q=[t.date,"out",r2(t.amt),t.acc||""].join("|");ex[q]=(ex[q]||0)+1}});
+  const g=(r,k)=>bMap[k]==null?"":r[bMap[k]]??"";
+  bRows.slice(bHead+1).forEach(r=>{if(!r.some(c=>String(c??"").trim()))return;const date=bDate(g(r,"date"));let v=NaN,type="";
+    if(bMap.amt!=null){v=bNum(g(r,"amt"));type=sg==="out"||sg==="in"?sg:v<0?"out":"in";if(!sg&&bMap.type!=null){const t=String(g(r,"type"));if(/расход|спис|дебет|debit|chiqim|оплат|покуп|expense/i.test(t))type="out";else if(/доход|приход|зачис|поступ|кредит|credit|kirim|income/i.test(t))type="in"}}
+    else{const o=Math.abs(bNum(g(r,"out"))),i=Math.abs(bNum(g(r,"in")));if(o>0){v=o;type="out"}else if(i>0){v=i;type="in"}}
+    if(!date||!(Math.abs(v)>0)){bad++;return}
+    const amt=r2(Math.abs(v)),note=String(g(r,"note")).replace(/\s+/g," ").trim().slice(0,120),k=[date,type,amt,acc].join("|"),dup=ex[k]>0;if(dup)ex[k]--;
+    bOps.push({date,type,amt,note,cat:findCat(note,type,H),dup,on:!dup})});
+  if(bOps.length>2000)bOps.length=2000;
+  const dn=bOps.filter(o=>o.dup).length;$("bii").textContent=t_("Найдено операций")+": "+bOps.length+(dn?". "+t_("Уже есть в приложении, сняты с отметки")+": "+dn:"")+(bad?". "+t_("Пропущено строк без даты или суммы")+": "+bad:"")+".";
+  /* в файле одни положительные суммы: нужно понять, что это */
+  $("biw").hidden=!(bMap.amt!=null&&!sg&&bMap.type==null&&bOps.length&&bOps.every(o=>o.type==="in"));renderBank()}
+function renderBank(){const c=curAcc($("bia").value)||CUR,op=k=>`<option value="">${esc(t_("Без статьи"))}</option>`+catList(k).map(x=>`<option>${esc(x.name)}</option>`).join(""),O={in:op("in"),out:op("out")};
+  $("bil").innerHTML=bOps.map((o,i)=>`<div class="bio${o.on?"":" off"}"><input type="checkbox" data-i="${i}"${o.on?" checked":""} aria-label="${esc(o.note||o.date)}"><div><div class="t">${esc(o.note||t_(o.type==="in"?"Доход":"Расход"))}</div><div class="s">${esc(dShort(o.date))}${o.dup?" · "+esc(t_("уже есть")):""}</div></div><b class="num" style="color:${o.type==="in"?"var(--grn)":"inherit"}">${o.type==="in"?"+":"−"}${rub(o.amt,c)}</b><select data-i="${i}" aria-label="${esc(t_("Статья"))}">${O[o.type]}</select></div>`).join("");
+  $("bil").querySelectorAll("select").forEach(s=>s.value=bOps[s.dataset.i].cat);bankBtn()}
+const bankBtn=()=>{const n=bOps.filter(o=>o.on).length;$("big").textContent=t_("Добавить записей")+": "+n;$("big").disabled=!n};
+$("bib").onclick=()=>{bRows=[];bOps=[];$("bi2").hidden=true;$("bie").textContent="";$("bis").value="";$("bia").innerHTML=accOf("Без карты");$("bia").value=accs()[0]?.id||"";modal("bi","bif")};
+$("bif").onclick=()=>$("bifi").click();
+$("bifi").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("bie").textContent=t_("Загрузка…");$("bi2").hidden=true;
+  try{bRows=(await readBank(f)).map(r=>r.map(c=>String(c??"").trim())).filter(r=>r.some(Boolean));if(!bRows.length)throw t_("В файле нет строк.");guessMap();$("bie").textContent=f.name;$("bi2").hidden=false;bankSetup()}
+  catch(er){$("bie").textContent=typeof er==="string"?er:t_("Не удалось прочитать файл.")}};
+$("bim").onchange=e=>{const k=e.target.dataset.m;if(!k)return;const v=e.target.value;if(v==="")delete bMap[k];else{bMap[k]=+v;if(k==="amt"){delete bMap.out;delete bMap.in}if(k==="out"||k==="in")delete bMap.amt}bankSetup();$("bm-"+k).focus()};
+$("bia").onchange=$("bis").onchange=()=>bankOps();
+$("bil").onchange=e=>{const i=+e.target.dataset.i,o=bOps[i];if(!o)return;if(e.target.type==="checkbox"){o.on=e.target.checked;e.target.closest(".bio").classList.toggle("off",!o.on);return bankBtn()}
+  /* одинаковым описаниям ставим ту же статью */
+  o.cat=e.target.value;bOps.forEach((x,j)=>{if(x!==o&&x.type===o.type&&o.note&&normN(x.note)===normN(o.note)){x.cat=o.cat;$("bil").querySelector(`select[data-i="${j}"]`).value=o.cat}})};
+$("big").onclick=()=>{const acc=$("bia").value,L=bOps.filter(o=>o.on);if(!L.length)return;const up={},n0=Date.now();
+  L.forEach((o,i)=>{up[nid("t")+i.toString(36)]={k:"tx",type:o.type,amt:o.amt,cat:o.cat,note:o.note,date:o.date,acc,imp:1,ts:n0+i,...stamp(acc)}});
+  const m=L.map(o=>o.date).sort().pop().slice(0,7);from=to="";ym=m;shut("bi");putMany(up);toast(t_("Добавлено записей")+": "+L.length,()=>delMany(Object.keys(up)))};
+function delMany(ids){ids.forEach(i=>delete items[i]);saveLocal();render();
+  if(fbCol){for(let i=0;i<ids.length;i+=400){const b=fbFs.batch();ids.slice(i,i+400).forEach(x=>b.delete(fbCol.doc(x)));b.commit().catch(()=>status(t_("Сервер отклонил запись")))}return}
+  if(!local)ids.forEach(i=>col.doc(i).delete().catch(()=>{}))}
+
+/* ---------- отметки по дням: привычки, намаз, пост ----------
+   j-ГГГГММДД {k:"day", d, h:{привычка:1}, n:{0..5: 1 совершён | 2 восполнить}, f: 1 | 2} */
+const dayId=iso=>"j-"+iso.replace(/-/g,""),dayOf=iso=>items[dayId(iso)]||{k:"day",d:iso};
+const setDay=(iso,p)=>put(dayId(iso),{...dayOf(iso),...p,ts:Date.now()});
+const plur=(n,a,b,c)=>{const x=n%100,y=n%10;return LANG==="en"?t_(n===1?a:c):t_(x>10&&x<20?c:y===1?a:y>1&&y<5?b:c)},daysW=n=>n+" "+plur(n,"день","дня","дней");
+
+/* ---------- привычки ---------- */
+let editHab=null;
+$("tkseg").onclick=e=>{const b=e.target.closest("[data-tk]");if(!b)return;$("tkseg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("tk-list").hidden=b.dataset.tk!=="list";$("tk-hab").hidden=b.dataset.tk!=="hab"};
+const habOn=(id,iso)=>!!dayOf(iso).h?.[id];
+function streak(id){let d=today(),n=0;if(!habOn(id,d))d=addD(d,-1);while(habOn(id,d)){n++;d=addD(d,-1)}return n}
+function bestStreak(id){let b=0,n=0,p="";all("day").filter(x=>x.h?.[id]).map(x=>x.d).sort().forEach(d=>{n=p&&addD(p,1)===d?n+1:1;p=d;b=Math.max(b,n)});return b}
+function endHab(){editHab=null;editing("hf",false,"Новая привычка","hfh","hfs","hfx");$("hfn").value=""}
+$("hfx").onclick=endHab;
+$("hf").onsubmit=e=>{e.preventDefault();const name=$("hfn").value.trim();if(!name)return;const old=items[editHab];put(old?editHab:nid("h"),old?{...old,name}:{k:"hab",name,ts:Date.now()});endHab()};
+$("hl").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d){const id=b.dataset.h,iso=b.dataset.d,h={...dayOf(iso).h};if(h[id])delete h[id];else h[id]=1;setDay(iso,{h});$("hl").querySelector(`[data-h="${id}"][data-d="${iso}"]`)?.focus({preventScroll:true});return}
+  if(b.dataset.x){const id=b.dataset.x,o=items[id];if(editHab===id)endHab();del(id);toast(t_("Привычка удалена"),()=>put(id,o));return}
+  const o=items[b.dataset.e];if(o){editHab=b.dataset.e;$("hfn").value=o.name;editing("hf",true,"Изменить привычку","hfh","hfs","hfx")}};
+function renderHabits(){const L=all("hab").sort((a,b)=>a.ts-b.ts),td=today(),W=Array.from({length:7},(_,i)=>addD(td,i-6));
+  $("hl").innerHTML=L.length?L.map(h=>{const s=streak(h.id),b=bestStreak(h.id);return `<div class="pl"><div class="h"><span class="t">${esc(h.name)}</span><span class="num" style="filter:none">${s?esc(daysW(s)):"0"}</span></div>
+    <div class="s">${s?esc(t_("подряд"))+(b>s?" · "+esc(t_("рекорд"))+" "+esc(daysW(b)):""):b?esc(t_("Рекорд"))+": "+esc(daysW(b)):esc(t_("Отметьте первый день"))}</div>
+    <div class="hw">${W.map(d=>{const on=habOn(h.id,d);return `<button type="button" data-h="${esc(h.id)}" data-d="${d}" aria-pressed="${on}" class="${d===td?"td":""}" aria-label="${esc(h.name)}, ${esc(dShort(d))}"><small>${esc(parse(d).toLocaleDateString(LOC(),{weekday:"short"}))}</small><b>${on?"✓":+d.slice(8)}</b></button>`}).join("")}</div><div class="ft">${ACTS(h.id)}</div></div>`}).join("")
+    :`<div class="empty">${esc(t_("Привычек пока нет. Добавьте первую: например, читать 20 минут."))}</div>`}
+
+/* ---------- намаз: отметки, восполнение, кибла ----------
+   s-qaza {a:[бомдод, пешин, аср, шом, хуфтон, витр, пост]}: поправка к числу отметок «восполнить»
+   (плюс — старые долги, минус — уже восполнено). */
+const QZ=["Бомдод","Пешин","Аср","Шом","Хуфтон","Витр","Пост"],QN=[0,2,3,4,5];
+const qzAdj=()=>Array.from({length:7},(_,i)=>Number(items["s-qaza"]?.a?.[i])||0);
+const qzMiss=i=>i===5?0:all("day").filter(d=>i===6?d.f===2:d.n?.[QN[i]]===2).length,qzCnt=i=>Math.max(0,qzMiss(i)+qzAdj()[i]);
+function qzAdd(i,v){const a=qzAdj();a[i]=Math.max(-qzMiss(i),a[i]+v);put("s-qaza",{k:"set",a,ts:Date.now()})}
+/* если сняли отметку «восполнить», которую уже восполнили, счётчик не должен уйти в минус */
+const qzFix=i=>{if(qzMiss(i)+qzAdj()[i]<0)qzAdd(i,0)};
+function mark(iso,i,v){if(i===6){const o=dayOf(iso);setDay(iso,{f:o.f===v?0:v});return qzFix(6)}
+  const n={...dayOf(iso).n};if(n[i]===v)delete n[i];else n[i]=v;setDay(iso,{n});qzFix(QN.indexOf(i))}
+const MK=(i,v,nm)=>`<span class="mk"><button type="button" data-mk="${i}" data-v="1" aria-pressed="${v===1}" aria-label="${esc(nm)}: ${esc(t_(i===6?"пост соблюдён":"совершён"))}" title="${esc(t_(i===6?"Пост соблюдён":"Совершён"))}">✓</button><button type="button" class="q" data-mk="${i}" data-v="2" aria-pressed="${v===2}" aria-label="${esc(nm)}: ${esc(t_("нужно восполнить"))}" title="${esc(t_("Нужно восполнить"))}">↺</button></span>`;
+$("nml").onclick=e=>{const b=e.target.closest("[data-mk]");if(!b)return;mark(dayIso(tDay()+nmOff),+b.dataset.mk,+b.dataset.v);$("nml").querySelector(`[data-mk="${b.dataset.mk}"][data-v="${b.dataset.v}"]`)?.focus()};
+let nmTab="t";
+function setNmTab(t){nmTab=t;$("nmseg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.nt===t));["t","q","k"].forEach(x=>$("nt-"+x).hidden=x!==t);if(t!=="k")compassOff();renderNamaz()}
+$("nmseg").onclick=e=>{const b=e.target.closest("[data-nt]");if(b)setNmTab(b.dataset.nt)};
+function renderQaza(){const tot=[0,1,2,3,4,5].reduce((s,i)=>s+qzCnt(i),0),f=qzCnt(6);
+  $("qzl").innerHTML=QZ.map((n,i)=>`<li><span>${esc(t_(n))}</span><span class="st"><button type="button" data-qz="${i}" data-v="-1" aria-label="${esc(t_(n))}: ${esc(t_("восполнил один"))}"${qzCnt(i)?"":" disabled"}>−</button><b>${qzCnt(i)}</b><button type="button" data-qz="${i}" data-v="1" aria-label="${esc(t_(n))}: ${esc(t_("добавить один"))}">+</button></span></li>`).join("");
+  $("qzs").textContent=tot||f?t_("Осталось восполнить")+": "+[tot?tot+" "+plur(tot,"намаз","намаза","намазов"):"",f?daysW(f)+" "+t_("поста"):""].filter(Boolean).join(", "):t_("Восполнять нечего.")}
+$("qzl").onclick=e=>{const b=e.target.closest("[data-qz]");if(!b)return;const i=+b.dataset.qz,v=+b.dataset.v;qzAdd(i,v);const x=$("qzl").querySelector(`[data-qz="${i}"][data-v="${v}"]`);(x.disabled?$("qzl").querySelector(`[data-qz="${i}"][data-v="1"]`):x).focus()};
+
+const KB=[21.4225,39.8262];
+function qibla(la,lo){const R=Math.PI/180,a=la*R,b=KB[0]*R,d=(KB[1]-lo)*R;return(Math.atan2(Math.sin(d)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(d))/R+360)%360}
+function distKm(a,b,c,d){const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+let hdg=null,cmpOn=false,cmpT=0;
+const side8=b=>t_(["север","северо-восток","восток","юго-восток","юг","юго-запад","запад","северо-запад"][Math.round(b/45)%8]);
+function renderQibla(){const P=place(),km=distKm(P.la,P.lo,...KB);if(km<5){$("qbt").textContent=t_("Вы рядом с Каабой, ориентируйтесь на неё.");$("qbs").hidden=true;$("qbc").hidden=true;return}
+  const b=qibla(P.la,P.lo);$("qbs").hidden=false;$("qbd").setAttribute("transform",`rotate(${-(hdg||0)} 100 100)`);$("qba").setAttribute("transform",`rotate(${b} 100 100)`);
+  const df=hdg==null?null:((b-hdg+540)%360)-180,ok=df!=null&&Math.abs(df)<=5;$("qbs").classList.toggle("ok",ok);
+  $("qbt").textContent=hdg==null?Math.round(b)+"° "+t_("от севера по часовой стрелке")+", "+side8(b)+". "+t_("До Мекки")+" "+Math.round(km).toLocaleString(LOC())+" "+t_("км")+".":ok?t_("Кибла прямо перед вами"):t_(df>0?"Повернитесь вправо на":"Повернитесь влево на")+" "+Math.abs(Math.round(df))+"°";
+  $("qbc").hidden=cmpOn}
+function onHead(e){let h=null;if(typeof e.webkitCompassHeading==="number"&&e.webkitCompassHeading>=0)h=e.webkitCompassHeading;else if((e.absolute||e.type==="deviceorientationabsolute")&&e.alpha!=null)h=360-e.alpha;if(h==null)return;
+  clearTimeout(cmpT);hdg=(h+(screen.orientation?.angle??window.orientation??0)+360)%360;$("qbm").textContent=t_("Держите телефон ровно, экраном вверх, подальше от металла и магнитов. Точность компаса несколько градусов.");renderQibla()}
+function compassOff(){clearTimeout(cmpT);if(cmpOn)["deviceorientation","deviceorientationabsolute"].forEach(n=>removeEventListener(n,onHead));cmpOn=false;hdg=null}
+$("qbc").onclick=async()=>{const D=window.DeviceOrientationEvent,no=()=>{compassOff();$("qbm").textContent=t_("На этом устройстве компас недоступен. Поверните стрелку «С» на север по карте или обычному компасу.");renderQibla()};if(!D)return no();
+  try{if(D.requestPermission&&await D.requestPermission()!=="granted"){$("qbm").textContent=t_("Нет доступа к датчикам. Закройте приложение, откройте снова и разрешите движение и ориентацию.");return}}catch(e){return no()}
+  cmpOn=true;$("qbm").textContent=t_("Ищу север…");["deviceorientation","deviceorientationabsolute"].forEach(n=>addEventListener(n,onHead));cmpT=setTimeout(no,3000);renderQibla()};
+
+/* город: только на этом устройстве, чтобы в поездке телефон и компьютер могли отличаться */
+function fillCity(){const g=(t,f)=>`<optgroup label="${esc(t_(t))}">${CITY.filter(f).map(c=>`<option value="${esc(c[0])}">${esc(cityN(c))}</option>`).join("")}</optgroup>`;
+  $("nmcity").innerHTML=g("Узбекистан",c=>c[6]==="uz")+g("Другие страны",c=>c[6]!=="uz")+`<option value="geo">${esc(t_("Моё местоположение"))}</option>`;$("nmcity").value=pref("city","Ташкент");if($("nmcity").selectedIndex<0)$("nmcity").value="Ташкент"}
+const cityDone=m=>{placeC=null;nmOff=0;$("nmcm").textContent=m||"";renderNamaz();render()};
+$("nmcity").onchange=()=>{const v=$("nmcity").value;if(v!=="geo"){setPref("city",v);return cityDone()}
+  const fail=()=>{$("nmcity").value=place().id;$("nmcm").textContent=t_("Не удалось узнать местоположение. Разрешите доступ к геолокации или выберите город.")};if(!navigator.geolocation)return fail();
+  $("nmcm").textContent=t_("Определяю место…");navigator.geolocation.getCurrentPosition(p=>{setPref("geo",JSON.stringify([+p.coords.latitude.toFixed(3),+p.coords.longitude.toFixed(3)]));setPref("city","geo");cityDone(t_("Координаты остаются на этом устройстве."))},fail,{timeout:15000,maximumAge:6e5})};
+fillCity();
+
+applyLook();greet();applyLang();renderNamaz();setMe("");setKind("out");setSplit([]);render();init();ntfState();
 setInterval(()=>{renderRem();renderTasks();renderForecast();runReg()},60000);
 setInterval(checkAlarms,15000);setInterval(autoRates,60000);setTimeout(checkAlarms,3000);
 addEventListener("online",()=>status(fbCol?t_("Синхронизация…"):t_("Сохранено на этом устройстве")));
